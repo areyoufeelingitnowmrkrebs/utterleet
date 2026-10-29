@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=UtterLEET
+Comment=1% jet-black glass + 90s hacker green & RGB/CMY window decoration
+Type=Service
+X-KDE-ServiceTypes=aurorae
+X-KDE-PluginInfo-Author=UtterLEET
+X-KDE-PluginInfo-Name=UtterLEET
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-License=GPL
+X-KDE-PluginInfo-EnabledByDefault=true

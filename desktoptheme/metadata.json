@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "UtterLEET"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "EnabledByDefault": true,
+        "Name": "UtterLEET",
+        "Description": "1% jet-black glass + 90s hacker green & RGB/CMY Plasma style",
+        "Id": "UtterLEET",
+        "Version": "1.0",
+        "License": "GPL-2.0+"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
