@@ -8,7 +8,7 @@
   </g>
   <g id="pressed-center">
     <circle cx="12" cy="2" r="2" fill="#00ffff"/>
-    <circle cx="12" cy="2" r="1" fill="#000000"/>
+    <circle cx="12" cy="2" r="1" fill="#ffffff"/>
   </g>
   <g id="inactive-center">
     <circle cx="17" cy="2" r="2" fill="#770000"/>

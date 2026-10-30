@@ -1,28 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="172" height="86" viewBox="0 0 172 86">
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="96" viewBox="0 0 192 96">
     <g fill="#000000" opacity="0.1">
-        <path id="decoration-topleft" d="M 0,10 A 10,10 0 0 1 10,0 H 18 V 18 H 0 Z"/>
-        <path id="decoration-topright" d="M 68,0 H 76 A 10,10 0 0 1 86,10 V 18 H 68 Z"/>
-        <path id="decoration-bottomleft" d="M 0,68 H 18 V 86 H 10 A 10,10 0 0 1 0,76 Z"/>
-        <path id="decoration-bottomright" d="M 68,68 H 86 V 76 A 10,10 0 0 1 76,86 H 68 Z"/>
-        <rect id="decoration-top" x="18" y="0" width="50" height="18"/>
-        <rect id="decoration-bottom" x="18" y="68" width="50" height="18"/>
-        <rect id="decoration-left" x="0" y="18" width="18" height="50"/>
-        <rect id="decoration-right" x="68" y="18" width="18" height="50"/>
-        <rect id="decoration-center" x="18" y="18" width="50" height="50"/>
+        <path id="decoration-topleft" d="M 0,10 A 10,10 0 0 1 10,0 H 24 V 24 H 0 Z"/>
+        <path id="decoration-topright" d="M 72,0 H 86 A 10,10 0 0 1 96,10 V 24 H 72 Z"/>
+        <path id="decoration-bottomleft" d="M 0,72 H 24 V 96 H 10 A 10,10 0 0 1 0,86 Z"/>
+        <path id="decoration-bottomright" d="M 72,72 H 96 V 86 A 10,10 0 0 1 86,96 H 72 Z"/>
+        <rect id="decoration-top" x="24" y="0" width="48" height="24"/>
+        <rect id="decoration-bottom" x="24" y="72" width="48" height="24"/>
+        <rect id="decoration-left" x="0" y="24" width="24" height="48"/>
+        <rect id="decoration-right" x="72" y="24" width="24" height="48"/>
+        <rect id="decoration-center" x="24" y="24" width="48" height="48"/>
     </g>
-    <rect id="hint-top-margin" x="39" y="0" width="8" height="18" fill="#000000" opacity="0"/>
-    <rect id="hint-bottom-margin" x="39" y="68" width="8" height="18" fill="#000000" opacity="0"/>
-    <rect id="hint-left-margin" x="0" y="39" width="18" height="8" fill="#000000" opacity="0"/>
-    <rect id="hint-right-margin" x="68" y="39" width="18" height="8" fill="#000000" opacity="0"/>
+    <rect id="hint-top-margin" x="24" y="0" width="48" height="24" fill="#000000" opacity="0"/>
+    <rect id="hint-bottom-margin" x="24" y="72" width="48" height="24" fill="#000000" opacity="0"/>
+    <rect id="hint-left-margin" x="0" y="24" width="24" height="48" fill="#000000" opacity="0"/>
+    <rect id="hint-right-margin" x="72" y="24" width="24" height="48" fill="#000000" opacity="0"/>
     <g fill="#000000">
-        <path id="mask-topleft" d="M 86,10 A 10,10 0 0 1 96,0 H 104 V 18 H 86 Z"/>
-        <path id="mask-topright" d="M 154,0 H 162 A 10,10 0 0 1 172,10 V 18 H 154 Z"/>
-        <path id="mask-bottomleft" d="M 86,68 H 104 V 86 H 96 A 10,10 0 0 1 86,76 Z"/>
-        <path id="mask-bottomright" d="M 154,68 H 172 V 76 A 10,10 0 0 1 162,86 H 154 Z"/>
-        <rect id="mask-top" x="104" y="0" width="50" height="18"/>
-        <rect id="mask-bottom" x="104" y="68" width="50" height="18"/>
-        <rect id="mask-left" x="86" y="18" width="18" height="50"/>
-        <rect id="mask-right" x="154" y="18" width="18" height="50"/>
-        <rect id="mask-center" x="104" y="18" width="50" height="50"/>
+        <path id="mask-topleft" d="M 96,10 A 10,10 0 0 1 106,0 H 120 V 24 H 96 Z"/>
+        <path id="mask-topright" d="M 168,0 H 182 A 10,10 0 0 1 192,10 V 24 H 168 Z"/>
+        <path id="mask-bottomleft" d="M 96,72 H 120 V 96 H 106 A 10,10 0 0 1 96,86 Z"/>
+        <path id="mask-bottomright" d="M 168,72 H 192 V 86 A 10,10 0 0 1 182,96 H 168 Z"/>
+        <rect id="mask-top" x="120" y="0" width="48" height="24"/>
+        <rect id="mask-bottom" x="120" y="72" width="48" height="24"/>
+        <rect id="mask-left" x="96" y="24" width="24" height="48"/>
+        <rect id="mask-right" x="168" y="24" width="24" height="48"/>
+        <rect id="mask-center" x="120" y="24" width="48" height="48"/>
     </g>
+    <rect id="mask-hint-top-margin" x="120" y="0" width="48" height="24" fill="#000000" opacity="0"/>
+    <rect id="mask-hint-bottom-margin" x="120" y="72" width="48" height="24" fill="#000000" opacity="0"/>
+    <rect id="mask-hint-left-margin" x="96" y="24" width="24" height="48" fill="#000000" opacity="0"/>
+    <rect id="mask-hint-right-margin" x="168" y="24" width="24" height="48" fill="#000000" opacity="0"/>
 </svg>
