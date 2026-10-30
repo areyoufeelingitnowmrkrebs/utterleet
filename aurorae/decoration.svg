@@ -1,51 +1,28 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="svg3642" width="106" height="106" version="1">
-  <!-- 10% Jet-Black Window Glass -->
-  <rect style="opacity:0.10;fill:#000000" id="decoration-center" width="50" height="50" x="28" y="28" />
-
-  <g id="decoration-left" transform="matrix(2.588233,0,0,0.9999985,-16.00002,11.000119)">
-    <path style="opacity:0.10;fill:#000000" id="path71" d="m 10.045471,16.999925 v 50 l 6.954552,10e-6 v -50 z" />
-  </g>
-  <g id="decoration-right" transform="matrix(2.5882345,0,0,0.9999987,-95.411699,11.000087)">
-    <path style="opacity:0.10;fill:#000000" id="path79" d="m 73.954543,16.999935 v 50 l -6.954548,1e-5 v -50 z" />
-  </g>
-  <g id="decoration-bottom" transform="matrix(0.9999995,0,0,2.5882306,11.000036,-95.41145)">
-    <path style="opacity:0.10;fill:#000000" id="path95" d="m 16.999975,73.954623 h 50.00002 v -6.954558 h -50.00001 z" />
-  </g>
-  <g id="decoration-top" transform="matrix(0.9999995,0,0,2.5882353,11.000009,-15.999861)">
-    <path style="opacity:0.10;fill:#000000" id="path111" d="m 16.999975,10.045401 h 50.00002 v 6.954545 h -50.00001 z" />
-  </g>
-  <g id="decoration-topleft" transform="scale(2.5881974,2.5882345)">
-    <path style="opacity:0.10;fill:#000000" id="path63" d="M 10.81834,3.8636375 V 10.818186 H 3.8636929 V 7.7474835 c 0,0 0,-1.5656634 1.1591079,-2.7247547 C 6.1819087,3.8636375 7.7475162,3.8636375 7.7475162,3.8636375 Z" />
-  </g>
-  <use x="0" y="0" xlink:href="#decoration-topleft" id="decoration-topright" transform="rotate(90,52.999956,53.000044)" />
-  <use x="0" y="0" xlink:href="#decoration-topleft" id="decoration-bottomright" transform="rotate(180,53,53)" />
-  <use x="0" y="0" xlink:href="#decoration-topleft" id="decoration-bottomleft" transform="rotate(-90,53,53)" />
-
-  <!-- Layout Margin Hints -->
-  <rect style="opacity:1;fill:#8a24b9" id="hint-left-margin" width="27.999979" height="8" x="0" y="49" />
-  <use x="0" y="0" xlink:href="#hint-left-margin" id="hint-right-margin" transform="translate(78.00001)" />
-  <use x="0" y="0" xlink:href="#hint-left-margin" id="hint-top-margin" transform="matrix(0,0.99999919,-1,0,106,1.4410861e-5)" />
-  <use x="0" y="0" xlink:href="#hint-top-margin" id="hint-bottom-margin" transform="translate(0,78)" />
-
-  <!-- Complete Blur Mask (Tells KWin to Apply Blur Here) -->
-  <rect id="mask-center" width="50" height="50" x="134" y="28" />
-  <g id="mask-left" transform="matrix(2.588233,0,0,0.9999985,89.999982,11.000119)">
-    <path id="path71-6" d="m 10.045471,16.999925 v 50 l 6.954552,10e-6 v -50 z" />
-  </g>
-  <g id="mask-right" transform="matrix(2.5882345,0,0,0.9999987,10.588303,11.000087)">
-    <path id="path79-7" d="m 73.954543,16.999935 v 50 l -6.954548,1e-5 v -50 z" />
-  </g>
-  <g id="mask-bottom" transform="matrix(0.9999995,0,0,2.5882306,117.00004,-95.411446)">
-    <path id="path95-3" d="m 16.999975,73.954623 h 50.00002 v -6.954558 h -50.00001 z" />
-  </g>
-  <g id="mask-top" transform="matrix(0.9999995,0,0,2.5882353,117.00001,-15.999861)">
-    <path id="path111-2" d="m 16.999975,10.045401 h 50.00002 v 6.954545 h -50.00001 z" />
-  </g>
-  <g id="mask-topleft" transform="matrix(2.5881974,0,0,2.5882345,106,0)">
-    <path id="path63-7" d="M 10.81834,3.8636375 V 10.818186 H 3.8636929 V 7.7474835 c 0,0 0,-1.5656634 1.1591079,-2.7247547 C 6.1819087,3.8636375 7.7475162,3.8636375 7.7475162,3.8636375 Z" />
-  </g>
-  <use x="0" y="0" xlink:href="#mask-topleft" id="mask-topright" transform="rotate(90,158.99995,53.000044)" />
-  <use x="0" y="0" xlink:href="#mask-topleft" id="mask-bottomright" transform="rotate(180,159,53)" />
-  <use x="0" y="0" xlink:href="#mask-topleft" id="mask-bottomleft" transform="rotate(-90,159,53.000002)" />
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="86" viewBox="0 0 172 86">
+    <g fill="#000000" opacity="0.1">
+        <path id="decoration-topleft" d="M 0,10 A 10,10 0 0 1 10,0 H 18 V 18 H 0 Z"/>
+        <path id="decoration-topright" d="M 68,0 H 76 A 10,10 0 0 1 86,10 V 18 H 68 Z"/>
+        <path id="decoration-bottomleft" d="M 0,68 H 18 V 86 H 10 A 10,10 0 0 1 0,76 Z"/>
+        <path id="decoration-bottomright" d="M 68,68 H 86 V 76 A 10,10 0 0 1 76,86 H 68 Z"/>
+        <rect id="decoration-top" x="18" y="0" width="50" height="18"/>
+        <rect id="decoration-bottom" x="18" y="68" width="50" height="18"/>
+        <rect id="decoration-left" x="0" y="18" width="18" height="50"/>
+        <rect id="decoration-right" x="68" y="18" width="18" height="50"/>
+        <rect id="decoration-center" x="18" y="18" width="50" height="50"/>
+    </g>
+    <rect id="hint-top-margin" x="39" y="0" width="8" height="18" fill="#000000" opacity="0"/>
+    <rect id="hint-bottom-margin" x="39" y="68" width="8" height="18" fill="#000000" opacity="0"/>
+    <rect id="hint-left-margin" x="0" y="39" width="18" height="8" fill="#000000" opacity="0"/>
+    <rect id="hint-right-margin" x="68" y="39" width="18" height="8" fill="#000000" opacity="0"/>
+    <g fill="#000000">
+        <path id="mask-topleft" d="M 86,10 A 10,10 0 0 1 96,0 H 104 V 18 H 86 Z"/>
+        <path id="mask-topright" d="M 154,0 H 162 A 10,10 0 0 1 172,10 V 18 H 154 Z"/>
+        <path id="mask-bottomleft" d="M 86,68 H 104 V 86 H 96 A 10,10 0 0 1 86,76 Z"/>
+        <path id="mask-bottomright" d="M 154,68 H 172 V 76 A 10,10 0 0 1 162,86 H 154 Z"/>
+        <rect id="mask-top" x="104" y="0" width="50" height="18"/>
+        <rect id="mask-bottom" x="104" y="68" width="50" height="18"/>
+        <rect id="mask-left" x="86" y="18" width="18" height="50"/>
+        <rect id="mask-right" x="154" y="18" width="18" height="50"/>
+        <rect id="mask-center" x="104" y="18" width="50" height="50"/>
+    </g>
 </svg>
