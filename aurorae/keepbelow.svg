@@ -7,13 +7,13 @@
     <circle cx="7" cy="2" r="1" fill="#000000"/>
   </g>
   <g id="pressed-center">
-    <circle cx="12" cy="2" r="2" fill="#007fff"/>
+    <circle cx="12" cy="2" r="2" fill="#0080ff"/>
     <circle cx="12" cy="2" r="1" fill="#ffffff"/>
   </g>
   <g id="inactive-center">
-    <circle cx="17" cy="2" r="2" fill="#773b00"/>
+    <circle cx="17" cy="2" r="2" fill="#804000"/>
   </g>
   <g id="deactivated-center">
-    <circle cx="22" cy="2" r="2" fill="#3b3b3b"/>
+    <circle cx="22" cy="2" r="2" fill="#404040"/>
   </g>
 </svg>
