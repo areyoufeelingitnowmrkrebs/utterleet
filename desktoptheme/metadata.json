@@ -7,12 +7,12 @@
             }
         ],
         "Category": "Plasma Theme",
-        "EnabledByDefault": true,
-        "Name": "UtterLEET",
         "Description": "1% jet-black glass + 90s hacker green & RGB/CMY Plasma style",
+        "EnabledByDefault": true,
         "Id": "UtterLEET",
-        "Version": "1.0",
-        "License": "GPL-2.0+"
+        "License": "GPL-2.0+",
+        "Name": "UtterLEET",
+        "Version": "1.0"
     },
-    "X-Plasma-API-Minimum-Version": "6.0"
+    "X-Plasma-API": "6.0"
 }

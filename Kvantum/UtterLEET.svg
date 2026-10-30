@@ -1121,7 +1121,7 @@
      y="560"
      width="40"
      height="40"
-     style="fill:#000000;fill-opacity:0.01"
+     style="fill:#000000;fill-opacity:0.10"
      x="0" />
   <rect
      id="grip-pressed"
@@ -1277,14 +1277,14 @@
      y="490.00043"
      width="30"
      height="30"
-     style="opacity:0.8;fill:#000000;fill-opacity:0.01" />
+     style="opacity:0.8;fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-focused-left"
      x="340.00266"
      y="490.00043"
      width="5"
      height="30"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-focused-top"
      transform="rotate(-90)"
@@ -1292,28 +1292,28 @@
      y="345.00266"
      width="5"
      height="30"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-focused-topleft"
      x="340.00266"
      y="485.00043"
      width="5"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-focused-topright"
      x="375.00266"
      y="485.00043"
      width="5"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-focused-right"
      x="375.00266"
      y="490.00043"
      width="5"
      height="30"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-focused-bottom"
      transform="rotate(-90)"
@@ -1321,35 +1321,35 @@
      y="345.00266"
      width="5"
      height="30"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-focused-bottomright"
      x="375.00266"
      y="520.00043"
      width="5"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-focused-bottomleft"
      x="340.00266"
      y="520.00043"
      width="5"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-normal-left"
      x="295.00266"
      y="490.00043"
      width="5"
      height="30"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-normal-topleft"
      x="295.00266"
      y="485.00043"
      width="5"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-normal-top"
      transform="rotate(90)"
@@ -1357,28 +1357,28 @@
      y="-330.00266"
      width="5"
      height="30"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-normal-topright"
      x="330.00266"
      y="485.00043"
      width="5"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-normal-right"
      x="330.00266"
      y="490.00043"
      width="5"
      height="30"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-normal-bottomright"
      x="330.00266"
      y="520.00043"
      width="5"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-normal-bottom"
      transform="rotate(-90)"
@@ -1386,21 +1386,21 @@
      y="300.00266"
      width="5"
      height="30"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-normal-bottomleft"
      x="295.00266"
      y="520.00043"
      width="5"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="dock-focused"
      x="345.00266"
      y="490.00043"
      width="30"
      height="30"
-     style="color:#000000;opacity:0.8;fill:#000000;fill-opacity:0.01" />
+     style="color:#000000;opacity:0.8;fill:#000000;fill-opacity:0.10" />
   <g
      id="mdi-close-normal"
      transform="translate(151.00264,56.970003)">
@@ -1692,12 +1692,12 @@
   <path
      id="titlebar-normal"
      d="m 170.00264,520 v 30 h 30 v -30 z"
-     style="fill:#000000;fill-opacity:0.01"
+     style="fill:#000000;fill-opacity:0.10"
      inkscape:connector-curvature="0" />
   <path
      id="titlebar-focused"
      d="m 170.00264,485 v 30 h 30 v -30 z"
-     style="fill:#000000;fill-opacity:0.01"
+     style="fill:#000000;fill-opacity:0.10"
      inkscape:connector-curvature="0" />
   <path
      id="header-normal-left"
@@ -2762,7 +2762,7 @@
      y="342"
      width="20"
      height="20"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="menubar-normal-left"
      transform="rotate(90)"
@@ -2770,7 +2770,7 @@
      y="-221.00264"
      width="20"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="menubar-normal-topleft"
      transform="rotate(90)"
@@ -2778,14 +2778,14 @@
      y="-221.00264"
      width="5"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="menubar-normal-top"
      x="221.00264"
      y="337"
      width="20"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="menubar-normal-right"
      transform="rotate(90)"
@@ -2793,7 +2793,7 @@
      y="-246.00264"
      width="20"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="menubar-normal-topright"
      transform="rotate(90)"
@@ -2801,7 +2801,7 @@
      y="-246.00264"
      width="5"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="menubar-normal-bottomleft"
      transform="rotate(90)"
@@ -2809,14 +2809,14 @@
      y="-221.00264"
      width="5"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="menubar-normal-bottom"
      x="221.00264"
      y="362"
      width="20"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <rect
      id="menubar-normal-bottomright"
      transform="rotate(90)"
@@ -2824,7 +2824,7 @@
      y="-246.00264"
      width="5"
      height="5"
-     style="fill:#000000;fill-opacity:0.01" />
+     style="fill:#000000;fill-opacity:0.10" />
   <g
      id="menuitem-tearoff-focused"
      transform="translate(-45.497356,-315.5)">
@@ -6411,14 +6411,14 @@
   <path
      id="menu-normal"
      d="M 77.999999,336 H 88 v 10 H 77.999999 Z"
-     style="opacity:0.01;fill:#000000;" />
+     style="opacity:0.10;fill:#000000;" />
   <g
      id="menu-normal-left"
      transform="matrix(2.6666666,0,0,0.20833333,-248.02666,189.38542)"
      style="opacity:1;fill:#000000;fill-opacity:1;stroke-width:1.34164">
     <path
        d="m 116.26,703.75 h 6 v 48 h -6 z"
-       style="opacity:0.01;fill:#000000;"
+       style="opacity:0.10;fill:#000000;"
        id="path59170" />
   </g>
   <g
@@ -6428,7 +6428,7 @@
     <path
        id="path3597"
        d="m 122.26,698.75 c -3.3229,10e-4 -5.9977,2.6768 -5.9977,6 h 6 z"
-       style="opacity:0.01;fill:#000000;" />
+       style="opacity:0.10;fill:#000000;" />
   </g>
   <use
      id="menu-normal-top"
@@ -6524,7 +6524,7 @@
      transform="matrix(0.2,0,0,1,13.45,-559.4478)"
      id="menu-shadow-top">
     <g
-       style="opacity:0.01;fill:#000000;"
+       style="opacity:0.10;fill:#000000;"
        transform="matrix(1,0,0,1.5238096,-127.25,495.44779)"
        id="top">
       <path
@@ -6560,7 +6560,7 @@
       <path
          d="m 14.5,37.44 a 16,16 0 0 0 -15.9999999,16 H 14.5 Z"
          id="path4714-2"
-         style="opacity:0.01;fill:#000000;" />
+         style="opacity:0.10;fill:#000000;" />
     </g>
   </g>
   <g
@@ -6574,7 +6574,7 @@
       <path
          d="m 247,259 v 50 l -10.5,10e-6 v -50 z"
          id="path4396"
-         style="opacity:0.01;fill:#000000;" />
+         style="opacity:0.10;fill:#000000;" />
     </g>
     <g
        transform="matrix(1,0,0,-1,-167.2498,1190.5)"
@@ -6601,7 +6601,7 @@
       <path
          d="m 183,259 v 50 l 10.5,10e-6 v -50 z"
          id="path4418"
-         style="opacity:0.01;fill:#000000;" />
+         style="opacity:0.10;fill:#000000;" />
     </g>
     <g
        transform="rotate(180,173.38,595.23)"
@@ -6628,7 +6628,7 @@
       <path
          d="m 190,252.09144 h 50 v 10.5 h -50 z"
          id="path4382-9"
-         style="opacity:0.01;fill:#000000;" />
+         style="opacity:0.10;fill:#000000;" />
     </g>
     <g
        transform="rotate(90,-139.85,509.6)"
@@ -7284,11 +7284,11 @@
   <path
      id="tooltip-normal"
      d="m 153,598.99999 h 10 v 10 h -10 z"
-     style="opacity:0.01;fill:#000000;" />
+     style="opacity:0.10;fill:#000000;" />
   <g
      id="tooltip-normal-left"
      transform="matrix(2.6666666,0,0,0.20833333,-173.02666,452.38541)"
-     style="opacity:0.01;fill:#000000;">
+     style="opacity:0.10;fill:#000000;">
     <path
        d="m 116.26,703.75 h 6 v 48 h -6 z"
        style="fill:#000000;fill-opacity:1;stroke-width:1.34164"
@@ -7297,7 +7297,7 @@
   <g
      id="tooltip-normal-topleft"
      transform="matrix(2.6666667,0,0,2.6666667,-173.0328,-1280.3333)"
-     style="opacity:0.01;fill:#000000;">
+     style="opacity:0.10;fill:#000000;">
     <path
        id="path3597-6"
        d="m 122.26,698.75 c -3.3229,10e-4 -5.9977,2.6768 -5.9977,6 h 6 z"
@@ -7362,7 +7362,7 @@
       <path
          d="m 190,252 h 50 v 10.5 h -50 z"
          id="path4382-5-2"
-         style="opacity:0.01;fill:#000000;" />
+         style="opacity:0.10;fill:#000000;" />
     </g>
     <g
        transform="matrix(0,-1,-1,0,369.75,1168.5)"
@@ -7392,7 +7392,7 @@
       <path
          d="m 14.5,37.44 a 16,16 0 0 0 -15.9999999,16 H 14.5 Z"
          id="path4714-2-9"
-         style="opacity:0.01;fill:#000000;" />
+         style="opacity:0.10;fill:#000000;" />
     </g>
   </g>
   <g
@@ -7405,7 +7405,7 @@
       <path
          d="m 247,259 v 50 l -10.5,10e-6 v -50 z"
          id="path4396-8"
-         style="opacity:0.01;fill:#000000;" />
+         style="opacity:0.10;fill:#000000;" />
     </g>
     <g
        transform="matrix(1,0,0,-1,-167.2498,1190.5)"
@@ -7431,7 +7431,7 @@
       <path
          d="m 183,259 v 50 l 10.5,10e-6 v -50 z"
          id="path4418-1"
-         style="opacity:0.01;fill:#000000;" />
+         style="opacity:0.10;fill:#000000;" />
     </g>
     <g
        transform="rotate(180,173.38,595.23)"
@@ -7458,7 +7458,7 @@
       <path
          d="m 190,252.09144 h 50 v 10.5 h -50 z"
          id="path4382-9-9"
-         style="opacity:0.01;fill:#000000;" />
+         style="opacity:0.10;fill:#000000;" />
     </g>
     <g
        transform="rotate(90,-139.85,509.6)"

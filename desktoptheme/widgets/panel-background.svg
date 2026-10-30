@@ -82,21 +82,21 @@
     <linearGradient inkscape:collect="always" xlink:href="#linearGradient7333" id="linearGradient7321" x1="34.999977" y1="916.35986" x2="34.999977" y2="905.35992" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1,0,0,4.3800273,-8,-3060.1413)" />
   </defs>
   <g transform="matrix(0.625,0,0,1.3333299,14.125139,-1203.8101)" id="top">
-    <rect transform="matrix(0,-1,-1,0,0,0)" x="-922.35999" y="-51" width="12.000014" height="32" id="rect42" fill="#000000" opacity="0.01" />
+    <rect transform="matrix(0,-1,-1,0,0,0)" x="-922.35999" y="-51" width="12.000014" height="32" id="rect42" fill="#000000" opacity="0.10" />
   </g>
   <g transform="matrix(1.7777778,0,0,1.7777778,-7.7776384,-1603.0844)" id="topleft">
-    <path id="path55" d="m 19,907.36 c -4.986,0 -9,4.014 -9,9 h 6 1.5 1.5 v -1.5 -6 z" inkscape:connector-curvature="0" fill="#000000" opacity="0.01" />
+    <path id="path55" d="m 19,907.36 c -4.986,0 -9,4.014 -9,9 h 6 1.5 1.5 v -1.5 -6 z" inkscape:connector-curvature="0" fill="#000000" opacity="0.10" />
   </g>
   <g transform="matrix(0.625,0,0,1.3333353,14.125139,-1210.4818)" id="bottom">
-    <rect transform="rotate(90)" x="942.35999" y="-51" width="11.999986" height="32" id="rect69" fill="#000000" opacity="0.01" />
+    <rect transform="rotate(90)" x="942.35999" y="-51" width="11.999986" height="32" id="rect69" fill="#000000" opacity="0.10" />
   </g>
   <g transform="matrix(1.3333304,0,0,0.62499908,-0.66650439,-546.7241)" id="left">
-    <rect transform="scale(-1,1)" x="-20.000015" y="916.35999" width="12.000014" height="32" id="rect96" fill="#000000" opacity="0.01" />
+    <rect transform="scale(-1,1)" x="-20.000015" y="916.35999" width="12.000014" height="32" id="rect96" fill="#000000" opacity="0.10" />
   </g>
   <g transform="matrix(1.3333344,0,0,0.62499908,-13.999922,-546.7241)" id="right">
-    <rect x="45" y="916.35999" width="12" height="32" id="rect101" fill="#000000" opacity="0.01" />
+    <rect x="45" y="916.35999" width="12" height="32" id="rect101" fill="#000000" opacity="0.10" />
   </g>
-  <rect x="26.000154" y="26.000055" width="19.999971" height="19.999971" id="center" fill="#000000" opacity="0.01" />
+  <rect x="26.000154" y="26.000055" width="19.999971" height="19.999971" id="center" fill="#000000" opacity="0.10" />
   <rect height="4.9998922" width="4.0000153" y="10.000108" x="34.000118" id="hint-top-margin" style="fill:#ff00ff;stroke-width:1" />
   <rect height="5.0000381" width="3.9999847" y="57" x="34.000134" id="hint-bottom-margin" style="fill:#ff00ff;stroke-width:1" />
   <rect height="5.0001259" width="4.0000191" y="-62.000126" x="34.000031" transform="rotate(90)" id="hint-right-margin" style="fill:#ff00ff;stroke-width:0.999999" />

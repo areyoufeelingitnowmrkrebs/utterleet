@@ -6,15 +6,12 @@
                 "Name": "UtterLEET"
             }
         ],
-        "Category": "Plasma 6 Window Decorations",
+        "Category": "Window Decoration",
         "Description": "1% jet-black glass + 90s hacker green & RGB/CMY window decoration",
         "EnabledByDefault": true,
         "Id": "UtterLEET",
         "License": "GPL-2.0+",
         "Name": "UtterLEET",
-        "ServiceTypes": [
-            "aurorae"
-        ],
         "Version": "1.0"
     }
 }

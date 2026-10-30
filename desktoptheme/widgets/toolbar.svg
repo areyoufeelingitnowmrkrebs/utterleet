@@ -3,15 +3,15 @@
   <defs id="defs20" />
   <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:window-width="1366" inkscape:window-height="734" id="namedview18" showgrid="false" inkscape:current-layer="svg2" inkscape:showpageshadow="2" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:zoom="5.5507882" inkscape:cx="-3.6931692" inkscape:cy="25.491875" inkscape:window-x="0" inkscape:window-y="0" inkscape:window-maximized="1" />
   <rect id="hint-tile-center" fill="#4e9a06" height="2" rx="0" ry="2" width="2" x="-2" y="-2" />
-  <rect id="center" height="32" width="32" x="4" y="4" fill="#000000" style="opacity:0.01" />
-  <rect id="right" height="32" width="4" x="36" y="4" fill="#000000" style="opacity:0.01" />
-  <rect id="top" height="4" width="32" x="4" y="0" fill="#000000" style="opacity:0.01" />
-  <rect id="left" height="32" width="4" x="0" y="4" fill="#000000" style="opacity:0.01" />
-  <rect id="bottom" height="4" width="32" x="4" y="36" fill="#000000" style="opacity:0.01" />
-  <rect id="topleft" height="4" width="4" x="0" y="0" fill="#000000" style="opacity:0.01" />
-  <rect id="topright" height="4" width="4" x="36" y="0" fill="#000000" style="opacity:0.01" />
-  <rect id="bottomright" height="4" width="4" x="36" y="36" fill="#000000" style="opacity:0.01" />
-  <rect id="bottomleft" height="4" width="4" x="0" y="36" fill="#000000" style="opacity:0.01" />
+  <rect id="center" height="32" width="32" x="4" y="4" fill="#000000" style="opacity:0.10" />
+  <rect id="right" height="32" width="4" x="36" y="4" fill="#000000" style="opacity:0.10" />
+  <rect id="top" height="4" width="32" x="4" y="0" fill="#000000" style="opacity:0.10" />
+  <rect id="left" height="32" width="4" x="0" y="4" fill="#000000" style="opacity:0.10" />
+  <rect id="bottom" height="4" width="32" x="4" y="36" fill="#000000" style="opacity:0.10" />
+  <rect id="topleft" height="4" width="4" x="0" y="0" fill="#000000" style="opacity:0.10" />
+  <rect id="topright" height="4" width="4" x="36" y="0" fill="#000000" style="opacity:0.10" />
+  <rect id="bottomright" height="4" width="4" x="36" y="36" fill="#000000" style="opacity:0.10" />
+  <rect id="bottomleft" height="4" width="4" x="0" y="36" fill="#000000" style="opacity:0.10" />
   <path id="hint-top-margin" d="m20 0h2v4h-2z" fill="#00f" fill-rule="evenodd" />
   <path id="hint-left-margin" d="m0 18h4v2h-4z" fill="#00f" fill-rule="evenodd" />
   <path id="hint-bottom-margin" d="m20 36h2v4h-2z" fill="#00f" fill-rule="evenodd" />
