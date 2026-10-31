@@ -68,9 +68,11 @@ dialog_button_layout=0
 drag_from_buttons=true
 intensity=1.00
 menu_blur_radius=14
+menu_shadow_depth=0
 saturation=1.00
 shadowless_popup=true
 tooltip_blur_radius=14
+tooltip_shadow_depth=0
 
 [GeneralColors]
 window.color=#1a000000
