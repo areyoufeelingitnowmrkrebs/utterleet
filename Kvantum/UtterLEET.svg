@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="380" height="640" viewBox="0 0 380 640">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="380" height="635" viewBox="0 0 380 635">
   <defs>
     <g id="glyph-right"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 2,1 L 7,4 L 2,7 Z" fill="#ffffff"/></g>
     <g id="glyph-left"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 6,1 L 1,4 L 6,7 Z" fill="#ffffff"/></g>
@@ -10,7 +10,6 @@
   <rect id="window-normal" x="0" y="560" width="40" height="40" fill="#000000" opacity="0.1"/>
   <rect id="titlebar-focused" x="170" y="485" width="30" height="30" fill="#000000" opacity="0.1"/>
   <rect id="titlebar-normal" x="170" y="520" width="30" height="30" fill="#000000" opacity="0.1"/>
-  <rect id="expand-button-normal" x="0" y="0" width="10" height="10" opacity="0"/>
   <rect id="button-default-indicator" x="225" y="15" width="10" height="10" opacity="0"/>
   <path id="button-normal-topleft" d="M 15,6 A 6,6 0 0 1 21,0 V 6 H 15 Z" fill="#00ff00" opacity="0.1"/>
   <rect id="button-normal-top" x="21" y="0" width="32" height="6" fill="#00ff00" opacity="0.1"/>
@@ -57,16 +56,15 @@
   <path id="focus-bottomleft" d="M 250,34 H 260 V 44 A 10,10 0 0 1 250,34 Z" fill="#00ff00" opacity="0.2"/>
   <rect id="focus-bottom" x="260" y="34" width="24" height="10" fill="#00ff00" opacity="0.2"/>
   <path id="focus-bottomright" d="M 284,34 H 294 A 10,10 0 0 1 284,44 V 34 Z" fill="#00ff00" opacity="0.2"/>
-  <path id="expand-button-default-topleft" d="M 339,21 A 7,7 0 0 1 346,14 V 21 H 339 Z" fill="#00ff00" opacity="0.1"/>
-  <rect id="expand-button-default-top" x="346" y="14" width="17" height="7" fill="#00ff00" opacity="0.1"/>
-  <path id="expand-button-default-topright" d="M 363,14 A 7,7 0 0 1 370,21 H 363 V 14 Z" fill="#00ff00" opacity="0.1"/>
-  <rect id="expand-button-default-left" x="339" y="21" width="7" height="12" fill="#00ff00" opacity="0.1"/>
-  <rect id="expand-button-default" x="346" y="21" width="17" height="12" fill="#00ff00" opacity="0.1"/>
-  <rect id="expand-button-default-right" x="363" y="21" width="7" height="12" fill="#00ff00" opacity="0.1"/>
-  <path id="expand-button-default-bottomleft" d="M 339,33 H 346 V 40 A 7,7 0 0 1 339,33 Z" fill="#00ff00" opacity="0.1"/>
-  <rect id="expand-button-default-bottom" x="346" y="33" width="17" height="7" fill="#00ff00" opacity="0.1"/>
-  <path id="expand-button-default-bottomright" d="M 363,33 H 370 A 7,7 0 0 1 363,40 V 33 Z" fill="#00ff00" opacity="0.1"/>
-  <rect id="expand-combo-normal" x="0" y="55" width="10" height="10" opacity="0"/>
+  <path id="button-default-topleft" d="M 330,6 A 6,6 0 0 1 336,0 V 6 H 330 Z" fill="#00ff00" opacity="0.2"/>
+  <rect id="button-default-top" x="336" y="0" width="32" height="6" fill="#00ff00" opacity="0.2"/>
+  <path id="button-default-topright" d="M 368,0 A 6,6 0 0 1 374,6 H 368 V 0 Z" fill="#00ff00" opacity="0.2"/>
+  <rect id="button-default-left" x="330" y="6" width="6" height="32" fill="#00ff00" opacity="0.2"/>
+  <rect id="button-default" x="336" y="6" width="32" height="32" fill="#00ff00" opacity="0.2"/>
+  <rect id="button-default-right" x="368" y="6" width="6" height="32" fill="#00ff00" opacity="0.2"/>
+  <path id="button-default-bottomleft" d="M 330,38 H 336 V 44 A 6,6 0 0 1 330,38 Z" fill="#00ff00" opacity="0.2"/>
+  <rect id="button-default-bottom" x="336" y="38" width="32" height="6" fill="#00ff00" opacity="0.2"/>
+  <path id="button-default-bottomright" d="M 368,38 H 374 A 6,6 0 0 1 368,44 V 38 Z" fill="#00ff00" opacity="0.2"/>
   <path id="combo-normal-topleft" d="M 15,61 A 6,6 0 0 1 21,55 V 61 H 15 Z" fill="#00ff00" opacity="0.1"/>
   <rect id="combo-normal-top" x="21" y="55" width="32" height="6" fill="#00ff00" opacity="0.1"/>
   <path id="combo-normal-topright" d="M 53,55 A 6,6 0 0 1 59,61 H 53 V 55 Z" fill="#00ff00" opacity="0.1"/>
@@ -103,7 +101,6 @@
   <path id="combo-toggled-bottomleft" d="M 165,93 H 171 V 99 A 6,6 0 0 1 165,93 Z" fill="#00ff00" opacity="0.3"/>
   <rect id="combo-toggled-bottom" x="171" y="93" width="32" height="6" fill="#00ff00" opacity="0.3"/>
   <path id="combo-toggled-bottomright" d="M 203,93 H 209 A 6,6 0 0 1 203,99 V 93 Z" fill="#00ff00" opacity="0.3"/>
-  <rect id="expand-lineedit-normal" x="220" y="55" width="10" height="10" opacity="0"/>
   <path id="lineedit-normal-topleft" d="M 235,61 A 6,6 0 0 1 241,55 V 61 H 235 Z" fill="#000000" opacity="0.4"/>
   <rect id="lineedit-normal-top" x="241" y="55" width="32" height="6" fill="#000000" opacity="0.4"/>
   <path id="lineedit-normal-topright" d="M 273,55 A 6,6 0 0 1 279,61 H 273 V 55 Z" fill="#000000" opacity="0.4"/>
@@ -172,18 +169,36 @@
   <path id="expand-progress-pattern-normal-bottomleft" d="M 278,215 H 283 V 220 A 5,5 0 0 1 278,215 Z" fill="#00ff00" opacity="1"/>
   <rect id="expand-progress-pattern-normal-bottom" x="283" y="215" width="5" height="5" fill="#00ff00" opacity="1"/>
   <path id="expand-progress-pattern-normal-bottomright" d="M 288,215 H 293 A 5,5 0 0 1 288,220 V 215 Z" fill="#00ff00" opacity="1"/>
+  <use id="progress-pattern-normal-topleft" xlink:href="#expand-progress-pattern-normal-topleft"/>
+  <use id="progress-pattern-normal-top" xlink:href="#expand-progress-pattern-normal-top"/>
+  <use id="progress-pattern-normal-topright" xlink:href="#expand-progress-pattern-normal-topright"/>
+  <use id="progress-pattern-normal-bottomleft" xlink:href="#expand-progress-pattern-normal-bottomleft"/>
+  <use id="progress-pattern-normal-bottom" xlink:href="#expand-progress-pattern-normal-bottom"/>
+  <use id="progress-pattern-normal-bottomright" xlink:href="#expand-progress-pattern-normal-bottomright"/>
   <path id="expand-progress-normal-topleft" d="M 298,215 A 5,5 0 0 1 303,210 V 215 H 298 Z" fill="#000000" opacity="0.2"/>
   <rect id="expand-progress-normal-top" x="303" y="210" width="5" height="5" fill="#000000" opacity="0.2"/>
   <path id="expand-progress-normal-topright" d="M 308,210 A 5,5 0 0 1 313,215 H 308 V 210 Z" fill="#000000" opacity="0.2"/>
   <path id="expand-progress-normal-bottomleft" d="M 298,215 H 303 V 220 A 5,5 0 0 1 298,215 Z" fill="#000000" opacity="0.2"/>
   <rect id="expand-progress-normal-bottom" x="303" y="215" width="5" height="5" fill="#000000" opacity="0.2"/>
   <path id="expand-progress-normal-bottomright" d="M 308,215 H 313 A 5,5 0 0 1 308,220 V 215 Z" fill="#000000" opacity="0.2"/>
+  <use id="progress-normal-topleft" xlink:href="#expand-progress-normal-topleft"/>
+  <use id="progress-normal-top" xlink:href="#expand-progress-normal-top"/>
+  <use id="progress-normal-topright" xlink:href="#expand-progress-normal-topright"/>
+  <use id="progress-normal-bottomleft" xlink:href="#expand-progress-normal-bottomleft"/>
+  <use id="progress-normal-bottom" xlink:href="#expand-progress-normal-bottom"/>
+  <use id="progress-normal-bottomright" xlink:href="#expand-progress-normal-bottomright"/>
   <path id="expand-progress-pattern-disabled-topleft" d="M 318,215 A 5,5 0 0 1 323,210 V 215 H 318 Z" fill="#000000" opacity="1"/>
   <rect id="expand-progress-pattern-disabled-top" x="323" y="210" width="5" height="5" fill="#000000" opacity="1"/>
   <path id="expand-progress-pattern-disabled-topright" d="M 328,210 A 5,5 0 0 1 333,215 H 328 V 210 Z" fill="#000000" opacity="1"/>
   <path id="expand-progress-pattern-disabled-bottomleft" d="M 318,215 H 323 V 220 A 5,5 0 0 1 318,215 Z" fill="#000000" opacity="1"/>
   <rect id="expand-progress-pattern-disabled-bottom" x="323" y="215" width="5" height="5" fill="#000000" opacity="1"/>
   <path id="expand-progress-pattern-disabled-bottomright" d="M 328,215 H 333 A 5,5 0 0 1 328,220 V 215 Z" fill="#000000" opacity="1"/>
+  <use id="progress-pattern-disabled-topleft" xlink:href="#expand-progress-pattern-disabled-topleft"/>
+  <use id="progress-pattern-disabled-top" xlink:href="#expand-progress-pattern-disabled-top"/>
+  <use id="progress-pattern-disabled-topright" xlink:href="#expand-progress-pattern-disabled-topright"/>
+  <use id="progress-pattern-disabled-bottomleft" xlink:href="#expand-progress-pattern-disabled-bottomleft"/>
+  <use id="progress-pattern-disabled-bottom" xlink:href="#expand-progress-pattern-disabled-bottom"/>
+  <use id="progress-pattern-disabled-bottomright" xlink:href="#expand-progress-pattern-disabled-bottomright"/>
   <rect id="dial" x="0" y="260" width="45" height="45" rx="22.5" ry="22.5" fill="#00ff00" opacity="0.1"/>
   <circle id="dial-handle" cx="55" cy="265" r="5" fill="#00ff00"/>
   <rect id="slider-tick-normal" x="115" y="260" width="5" height="1" fill="#000000"/>
@@ -197,28 +212,16 @@
   <path id="menu-normal-bottomleft" d="M 62,346 H 78 V 362 A 16,16 0 0 1 62,346 Z" fill="#000000" opacity="0.1"/>
   <rect id="menu-normal-bottom" x="78" y="346" width="10" height="16" fill="#000000" opacity="0.1"/>
   <path id="menu-normal-bottomright" d="M 88,346 H 104 A 16,16 0 0 1 88,362 V 346 Z" fill="#000000" opacity="0.1"/>
-  <path id="menu-shadow-topleft" d="M 0,326 A 16,16 0 0 1 16,310 V 326 H 0 Z" fill="#000000" opacity="0.1"/>
-  <rect id="menu-shadow-top" x="16" y="310" width="10" height="16" fill="#000000" opacity="0.1"/>
-  <path id="menu-shadow-topright" d="M 26,310 A 16,16 0 0 1 42,326 H 26 V 310 Z" fill="#000000" opacity="0.1"/>
-  <rect id="menu-shadow-left" x="0" y="326" width="16" height="10" fill="#000000" opacity="0.1"/>
-  <rect id="menu-shadow" x="16" y="326" width="10" height="10" fill="#000000" opacity="0.1"/>
-  <rect id="menu-shadow-right" x="26" y="326" width="16" height="10" fill="#000000" opacity="0.1"/>
-  <path id="menu-shadow-bottomleft" d="M 0,336 H 16 V 352 A 16,16 0 0 1 0,336 Z" fill="#000000" opacity="0.1"/>
-  <rect id="menu-shadow-bottom" x="16" y="336" width="10" height="16" fill="#000000" opacity="0.1"/>
-  <path id="menu-shadow-bottomright" d="M 26,336 H 42 A 16,16 0 0 1 26,352 V 336 Z" fill="#000000" opacity="0.1"/>
-  <rect id="menu-shadow-hint-top" x="30" y="310" width="2.5" height="10" fill="#00ff00" opacity="0"/>
-  <rect id="menu-shadow-hint-bottom" x="30" y="362" width="2.5" height="10" fill="#00ff00" opacity="0"/>
-  <rect id="menu-shadow-hint-left" x="0" y="340" width="10" height="2.5" fill="#00ff00" opacity="0"/>
-  <rect id="menu-shadow-hint-right" x="52" y="340" width="10" height="2.5" fill="#00ff00" opacity="0"/>
-  <path id="menuitem-normal-topleft" d="M 179.5,345.5 A 4,4 0 0 1 183.5,341.5 V 345.5 H 179.5 Z" fill="#00ff00" opacity="0.5"/>
-  <rect id="menuitem-normal-top" x="183.5" y="341.5" width="8" height="4" fill="#00ff00" opacity="0.5"/>
-  <path id="menuitem-normal-topright" d="M 191.5,341.5 A 4,4 0 0 1 195.5,345.5 H 191.5 V 341.5 Z" fill="#00ff00" opacity="0.5"/>
-  <rect id="menuitem-normal-left" x="179.5" y="345.5" width="4" height="8" fill="#00ff00" opacity="0.5"/>
-  <rect id="menuitem-normal" x="183.5" y="345.5" width="8" height="8" fill="#00ff00" opacity="0.5"/>
-  <rect id="menuitem-normal-right" x="191.5" y="345.5" width="4" height="8" fill="#00ff00" opacity="0.5"/>
-  <path id="menuitem-normal-bottomleft" d="M 179.5,353.5 H 183.5 V 357.5 A 4,4 0 0 1 179.5,353.5 Z" fill="#00ff00" opacity="0.5"/>
-  <rect id="menuitem-normal-bottom" x="183.5" y="353.5" width="8" height="4" fill="#00ff00" opacity="0.5"/>
-  <path id="menuitem-normal-bottomright" d="M 191.5,353.5 H 195.5 A 4,4 0 0 1 191.5,357.5 V 353.5 Z" fill="#00ff00" opacity="0.5"/>
+  <path id="menuitem-focused-topleft" d="M 180,346 A 4,4 0 0 1 184,342 V 346 H 180 Z" fill="#00ff00" opacity="0.5"/>
+  <rect id="menuitem-focused-top" x="184" y="342" width="8" height="4" fill="#00ff00" opacity="0.5"/>
+  <path id="menuitem-focused-topright" d="M 192,342 A 4,4 0 0 1 196,346 H 192 V 342 Z" fill="#00ff00" opacity="0.5"/>
+  <rect id="menuitem-focused-left" x="180" y="346" width="4" height="8" fill="#00ff00" opacity="0.5"/>
+  <rect id="menuitem-focused" x="184" y="346" width="8" height="8" fill="#00ff00" opacity="0.5"/>
+  <rect id="menuitem-focused-right" x="192" y="346" width="4" height="8" fill="#00ff00" opacity="0.5"/>
+  <path id="menuitem-focused-bottomleft" d="M 180,354 H 184 V 358 A 4,4 0 0 1 180,354 Z" fill="#00ff00" opacity="0.5"/>
+  <rect id="menuitem-focused-bottom" x="184" y="354" width="8" height="4" fill="#00ff00" opacity="0.5"/>
+  <path id="menuitem-focused-bottomright" d="M 192,354 H 196 A 4,4 0 0 1 192,358 V 354 Z" fill="#00ff00" opacity="0.5"/>
+  <rect id="menuitem-separator" x="180" y="362" width="16" height="2" fill="#ffffff" opacity="0.2"/>
   <g id="menuitem-tearoff-focused" transform="translate(175,371)"><rect x="0" y="0" width="9" height="7" opacity="0"/><path d="M 0,2.5 H 3 V 4.5 H 0 Z M 5,2.5 H 8 V 4.5 H 5 Z" fill="#ffffff" opacity="0.2"/></g>
   <g id="menuitem-tearoff-normal" transform="translate(190,371)"><rect x="0" y="0" width="9" height="7" opacity="0"/><path d="M 0,2.5 H 3 V 4.5 H 0 Z M 5,2.5 H 8 V 4.5 H 5 Z" fill="#ffffff" opacity="0.2"/></g>
   <path id="menubar-normal-topleft" d="M 216,342 A 5,5 0 0 1 221,337 V 342 H 216 Z" fill="#000000" opacity="0.1"/>
@@ -258,6 +261,7 @@
   <rect id="menubaritem-pressed-bottom" x="334" y="361" width="18" height="6" fill="#00ff00" opacity="0.3"/>
   <path id="menubaritem-pressed-bottomright" d="M 352,361 H 358 A 6,6 0 0 1 352,367 V 361 Z" fill="#00ff00" opacity="0.3"/>
   <circle id="toolbar-handle" cx="371" cy="342" r="5" fill="#00ff00" opacity="0.2"/>
+  <rect id="toolbar-separator" x="370" y="355" width="2" height="18" fill="#ffffff" opacity="0.2"/>
   <path id="tabframe-normal-topleft" d="M 1,402 A 8,8 0 0 1 9,394 V 402 H 1 Z" fill="#000000" opacity="0.4"/>
   <rect id="tabframe-normal-top" x="9" y="394" width="24" height="8" fill="#000000" opacity="0.4"/>
   <path id="tabframe-normal-topright" d="M 33,394 A 8,8 0 0 1 41,402 H 33 V 394 Z" fill="#000000" opacity="0.4"/>
@@ -267,17 +271,14 @@
   <path id="tabframe-normal-bottomleft" d="M 1,426 H 9 V 434 A 8,8 0 0 1 1,426 Z" fill="#000000" opacity="0.4"/>
   <rect id="tabframe-normal-bottom" x="9" y="426" width="24" height="8" fill="#000000" opacity="0.4"/>
   <path id="tabframe-normal-bottomright" d="M 33,426 H 41 A 8,8 0 0 1 33,434 V 426 Z" fill="#000000" opacity="0.4"/>
-  <rect id="tabframe-normal-top-leftjunct" x="45" y="406" width="4" height="4" opacity="0"/>
-  <rect id="tabframe-normal-top-rightjunct" x="45" y="406" width="4" height="4" opacity="0"/>
-  <rect id="tabframe-normal-right-leftjunct" x="45" y="406" width="4" height="4" opacity="0"/>
-  <rect id="tabframe-normal-right-rightjunct" x="45" y="406" width="4" height="4" opacity="0"/>
-  <rect id="tabframe-normal-left-leftjunct" x="45" y="406" width="4" height="4" opacity="0"/>
-  <rect id="tabframe-normal-left-rightjunct" x="45" y="406" width="4" height="4" opacity="0"/>
-  <rect id="tabframe-normal-bottom-leftjunct" x="45" y="406" width="4" height="4" opacity="0"/>
-  <rect id="tabframe-normal-bottom-rightjunct" x="45" y="406" width="4" height="4" opacity="0"/>
-  <rect id="tabBarFrame-normal-bottom" x="55" y="412" width="4" height="4" opacity="0"/>
-  <rect id="tabBarFrame-normal-bottomleft" x="55" y="412" width="4" height="4" opacity="0"/>
-  <rect id="tabBarFrame-normal-bottomright" x="55" y="412" width="4" height="4" opacity="0"/>
+  <rect id="tabframe-normal-top-leftjunct" x="45" y="406" width="8" height="8" opacity="0"/>
+  <rect id="tabframe-normal-top-rightjunct" x="45" y="406" width="8" height="8" opacity="0"/>
+  <rect id="tabframe-normal-right-leftjunct" x="45" y="406" width="8" height="8" opacity="0"/>
+  <rect id="tabframe-normal-right-rightjunct" x="45" y="406" width="8" height="8" opacity="0"/>
+  <rect id="tabframe-normal-left-leftjunct" x="45" y="406" width="8" height="8" opacity="0"/>
+  <rect id="tabframe-normal-left-rightjunct" x="45" y="406" width="8" height="8" opacity="0"/>
+  <rect id="tabframe-normal-bottom-leftjunct" x="45" y="406" width="8" height="8" opacity="0"/>
+  <rect id="tabframe-normal-bottom-rightjunct" x="45" y="406" width="8" height="8" opacity="0"/>
   <path id="tab-normal-topleft" d="M 65,405 A 10,10 0 0 1 75,395 V 405 H 65 Z" fill="#000000" opacity="0.02"/>
   <rect id="tab-normal-top" x="75" y="395" width="10" height="10" fill="#000000" opacity="0.02"/>
   <path id="tab-normal-topright" d="M 85,395 A 10,10 0 0 1 95,405 H 85 V 395 Z" fill="#000000" opacity="0.02"/>
@@ -373,7 +374,7 @@
   <path id="header-toggled-bottomleft" d="M 60,495 H 65 V 500 A 5,5 0 0 1 60,495 Z" fill="#00ff00" opacity="0.3"/>
   <rect id="header-toggled-bottom" x="65" y="495" width="5" height="5" fill="#00ff00" opacity="0.3"/>
   <path id="header-toggled-bottomright" d="M 70,495 H 75 A 5,5 0 0 1 70,500 V 495 Z" fill="#00ff00" opacity="0.3"/>
-  <rect id="header-separator" x="80" y="485" width="5" height="5" fill="#00ff00" opacity="0.5"/>
+  <rect id="header-separator" x="80" y="485" width="5" height="15" fill="#00ff00" opacity="0.5"/>
   <path id="itemview-focused-topleft" d="M 99,489 A 4,4 0 0 1 103,485 V 489 H 99 Z" fill="#00ff00" opacity="0.5"/>
   <rect id="itemview-focused-top" x="103" y="485" width="8" height="4" fill="#00ff00" opacity="0.5"/>
   <path id="itemview-focused-topright" d="M 111,485 A 4,4 0 0 1 115,489 H 111 V 485 Z" fill="#00ff00" opacity="0.5"/>
@@ -445,19 +446,6 @@
   <path id="tooltip-normal-bottomleft" d="M 137,609 H 153 V 625 A 16,16 0 0 1 137,609 Z" fill="#000000" opacity="0.1"/>
   <rect id="tooltip-normal-bottom" x="153" y="609" width="10" height="16" fill="#000000" opacity="0.1"/>
   <path id="tooltip-normal-bottomright" d="M 163,609 H 179 A 16,16 0 0 1 163,625 V 609 Z" fill="#000000" opacity="0.1"/>
-  <path id="tooltip-shadow-topleft" d="M 75,589 A 16,16 0 0 1 91,573 V 589 H 75 Z" fill="#000000" opacity="0.1"/>
-  <rect id="tooltip-shadow-top" x="91" y="573" width="10" height="16" fill="#000000" opacity="0.1"/>
-  <path id="tooltip-shadow-topright" d="M 101,573 A 16,16 0 0 1 117,589 H 101 V 573 Z" fill="#000000" opacity="0.1"/>
-  <rect id="tooltip-shadow-left" x="75" y="589" width="16" height="10" fill="#000000" opacity="0.1"/>
-  <rect id="tooltip-shadow" x="91" y="589" width="10" height="10" fill="#000000" opacity="0.1"/>
-  <rect id="tooltip-shadow-right" x="101" y="589" width="16" height="10" fill="#000000" opacity="0.1"/>
-  <path id="tooltip-shadow-bottomleft" d="M 75,599 H 91 V 615 A 16,16 0 0 1 75,599 Z" fill="#000000" opacity="0.1"/>
-  <rect id="tooltip-shadow-bottom" x="91" y="599" width="10" height="16" fill="#000000" opacity="0.1"/>
-  <path id="tooltip-shadow-bottomright" d="M 101,599 H 117 A 16,16 0 0 1 101,615 V 599 Z" fill="#000000" opacity="0.1"/>
-  <rect id="tooltip-shadow-hint-top" x="105" y="573" width="2.5" height="10" fill="#00ff00" opacity="0"/>
-  <rect id="tooltip-shadow-hint-bottom" x="105" y="625" width="2.5" height="10" fill="#00ff00" opacity="0"/>
-  <rect id="tooltip-shadow-hint-left" x="75" y="603" width="10" height="2.5" fill="#00ff00" opacity="0"/>
-  <rect id="tooltip-shadow-hint-right" x="127" y="603" width="10" height="2.5" fill="#00ff00" opacity="0"/>
   <g id="mdi-close-normal" transform="translate(205,485)"><rect x="0" y="0" width="16" height="16" opacity="0"/><path d="M 4,4 L 12,12 M 12,4 L 4,12" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></g>
   <g id="mdi-close-focused" transform="translate(205,501)"><rect x="0" y="0" width="16" height="16" opacity="0"/><path d="M 4,4 L 12,12 M 12,4 L 4,12" stroke="#ff0000" stroke-width="2" stroke-linecap="round"/></g>
   <g id="mdi-close-pressed" transform="translate(205,517)"><rect x="0" y="0" width="16" height="16" opacity="0"/><path d="M 4,4 L 12,12 M 12,4 L 4,12" stroke="#ff0000" stroke-width="2" stroke-linecap="round" opacity="0.6"/></g>
@@ -560,17 +548,20 @@
   <use id="spin-minus-focused" xlink:href="#glyph-minus" transform="translate(230,150)"/>
   <use id="spin-minus-pressed" xlink:href="#glyph-minus" transform="translate(240,150)"/>
   <use id="spin-minus-disabled" xlink:href="#glyph-minus" transform="translate(250,150)" opacity="0.25"/>
-  <use id="spin-up-normal" xlink:href="#glyph-plus" transform="translate(220,160)"/>
-  <use id="spin-up-focused" xlink:href="#glyph-plus" transform="translate(230,160)"/>
-  <use id="spin-up-pressed" xlink:href="#glyph-plus" transform="translate(240,160)"/>
-  <use id="spin-up-disabled" xlink:href="#glyph-plus" transform="translate(250,160)" opacity="0.25"/>
-  <use id="spin-down-normal" xlink:href="#glyph-minus" transform="translate(220,170)"/>
-  <use id="spin-down-focused" xlink:href="#glyph-minus" transform="translate(230,170)"/>
-  <use id="spin-down-pressed" xlink:href="#glyph-minus" transform="translate(240,170)"/>
-  <use id="spin-down-disabled" xlink:href="#glyph-minus" transform="translate(250,170)" opacity="0.25"/>
+  <use id="spin-up-normal" xlink:href="#glyph-up" transform="translate(220,160)"/>
+  <use id="spin-up-focused" xlink:href="#glyph-up" transform="translate(230,160)"/>
+  <use id="spin-up-pressed" xlink:href="#glyph-up" transform="translate(240,160)"/>
+  <use id="spin-up-disabled" xlink:href="#glyph-up" transform="translate(250,160)" opacity="0.25"/>
+  <use id="spin-down-normal" xlink:href="#glyph-down" transform="translate(220,170)"/>
+  <use id="spin-down-focused" xlink:href="#glyph-down" transform="translate(230,170)"/>
+  <use id="spin-down-pressed" xlink:href="#glyph-down" transform="translate(240,170)"/>
+  <use id="spin-down-disabled" xlink:href="#glyph-down" transform="translate(250,170)" opacity="0.25"/>
   <rect id="spin-separator-top-normal" x="265" y="140" width="2" height="6" fill="#000000"/>
   <rect id="spin-separator-normal" x="265" y="146" width="2" height="6" fill="#000000"/>
   <rect id="spin-separator-bottom-normal" x="265" y="152" width="2" height="6" fill="#000000"/>
+  <rect id="spin-separator-top-focused" x="270" y="140" width="2" height="6" fill="#00ff00" opacity="0.3"/>
+  <rect id="spin-separator-focused" x="270" y="146" width="2" height="6" fill="#00ff00" opacity="0.3"/>
+  <rect id="spin-separator-bottom-focused" x="270" y="152" width="2" height="6" fill="#00ff00" opacity="0.3"/>
   <rect id="spin-separator-top-pressed" x="275" y="140" width="2" height="6" fill="#00ff00" opacity="0.5"/>
   <rect id="spin-separator-pressed" x="275" y="146" width="2" height="6" fill="#00ff00" opacity="0.5"/>
   <rect id="spin-separator-bottom-pressed" x="275" y="152" width="2" height="6" fill="#00ff00" opacity="0.5"/>

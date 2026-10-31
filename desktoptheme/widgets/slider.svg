@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="76" height="66" viewBox="0 0 76 66">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="72" height="63" viewBox="0 0 72 63">
   <rect id="hint-tile-center" x="0" y="0" width="4" height="4" fill="#00ff00" opacity="0"/>
   <circle id="hint-handle-size" cx="12" cy="12" r="10" fill="#00ff00" opacity="0"/>
   <g id="vertical-slider-handle">
@@ -18,7 +18,7 @@
   <use id="horizontal-slider-handle" xlink:href="#vertical-slider-handle" transform="translate(0,24)"/>
   <use id="horizontal-slider-hover" xlink:href="#vertical-slider-hover" transform="translate(0,24)"/>
   <use id="horizontal-slider-focus" xlink:href="#vertical-slider-focus" transform="translate(0,24)"/>
-  <path id="groove-topleft" d="M 1,59 A 3,3 0 0 1 4,56 H 4 V 59 H 1 Z" fill="#00ff00" opacity="0.2"/>
+  <path id="groove-topleft" d="M 1,59 A 3,3 0 0 1 4,56 V 59 H 1 Z" fill="#00ff00" opacity="0.2"/>
   <rect id="groove-top" x="4" y="56" width="3" height="3" fill="#00ff00" opacity="0.2"/>
   <path id="groove-topright" d="M 7,56 A 3,3 0 0 1 10,59 H 7 V 56 Z" fill="#00ff00" opacity="0.2"/>
   <rect id="groove-left" x="1" y="59" width="3" height="1" fill="#00ff00" opacity="0.2"/>
@@ -27,7 +27,7 @@
   <path id="groove-bottomleft" d="M 1,60 H 4 V 63 A 3,3 0 0 1 1,60 Z" fill="#00ff00" opacity="0.2"/>
   <rect id="groove-bottom" x="4" y="60" width="3" height="3" fill="#00ff00" opacity="0.2"/>
   <path id="groove-bottomright" d="M 7,60 H 10 A 3,3 0 0 1 7,63 V 60 Z" fill="#00ff00" opacity="0.2"/>
-  <path id="groove-highlight-topleft" d="M 16,59 A 3,3 0 0 1 19,56 H 19 V 59 H 16 Z" fill="#00ff00" opacity="1"/>
+  <path id="groove-highlight-topleft" d="M 16,59 A 3,3 0 0 1 19,56 V 59 H 16 Z" fill="#00ff00" opacity="1"/>
   <rect id="groove-highlight-top" x="19" y="56" width="3" height="3" fill="#00ff00" opacity="1"/>
   <path id="groove-highlight-topright" d="M 22,56 A 3,3 0 0 1 25,59 H 22 V 56 Z" fill="#00ff00" opacity="1"/>
   <rect id="groove-highlight-left" x="16" y="59" width="3" height="1" fill="#00ff00" opacity="1"/>
