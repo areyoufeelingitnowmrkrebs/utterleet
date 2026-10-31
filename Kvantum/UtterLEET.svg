@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="1520" viewBox="0 0 600 1520">
     <defs>
-        <!-- Neutral Base Glyphs -->
         <g id="glyph-right"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 2,1 L 7,4 L 2,7 Z" fill="#ffffff"/></g>
         <g id="glyph-left"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 6,1 L 1,4 L 6,7 Z" fill="#ffffff"/></g>
         <g id="glyph-up"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 1,6 L 4,1 L 7,6 Z" fill="#ffffff"/></g>
@@ -8,8 +7,6 @@
         <g id="glyph-plus"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 3,0 H 5 V 3 H 8 V 5 H 5 V 8 H 3 V 5 H 0 V 3 H 3 Z" fill="#ffffff"/></g>
         <g id="glyph-minus"><rect x="0" y="0" width="8" height="8" opacity="0"/><rect x="0" y="3" width="8" height="2" fill="#ffffff"/></g>
         <g id="glyph-shade"><rect x="0" y="0" width="16" height="16" opacity="0"/><path d="M 3,4 H 13 V 6 H 3 Z M 8,8 L 4,12 H 12 Z" fill="#00ffff"/></g>
-
-        <!-- Primary Accent (Green #00ff00) & Inverted (Magenta #ff00ff) Glyphs -->
         <g id="glyph-right-green"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 2,1 L 7,4 L 2,7 Z" fill="#00ff00"/></g>
         <g id="glyph-right-magenta"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 2,1 L 7,4 L 2,7 Z" fill="#ff00ff"/></g>
         <g id="glyph-left-green"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 6,1 L 1,4 L 6,7 Z" fill="#00ff00"/></g>
@@ -18,8 +15,6 @@
         <g id="glyph-up-magenta"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 1,6 L 4,1 L 7,6 Z" fill="#ff00ff"/></g>
         <g id="glyph-down-green"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 1,2 L 4,7 L 7,2 Z" fill="#00ff00"/></g>
         <g id="glyph-down-magenta"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 1,2 L 4,7 L 7,2 Z" fill="#ff00ff"/></g>
-
-        <!-- KeepAbove (Yellow #ffff00 -> Blue #0000ff) & Minimize (Blue #0000ff -> Yellow #ffff00) Glyphs -->
         <g id="glyph-up-yellow"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 1,6 L 4,1 L 7,6 Z" fill="#ffff00"/></g>
         <g id="glyph-up-blue"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 1,6 L 4,1 L 7,6 Z" fill="#0000ff"/></g>
         <g id="glyph-down-blue"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 1,2 L 4,7 L 7,2 Z" fill="#0000ff"/></g>
@@ -28,8 +23,6 @@
         <g id="glyph-plus-blue"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 3,0 H 5 V 3 H 8 V 5 H 5 V 8 H 3 V 5 H 0 V 3 H 3 Z" fill="#0000ff"/></g>
         <g id="glyph-minus-blue"><rect x="0" y="0" width="8" height="8" opacity="0"/><rect x="0" y="3" width="8" height="2" fill="#0000ff"/></g>
         <g id="glyph-minus-yellow"><rect x="0" y="0" width="8" height="8" opacity="0"/><rect x="0" y="3" width="8" height="2" fill="#ffff00"/></g>
-
-        <!-- Shade (Cyan #00ffff -> Red #ff0000) & Disabled (#3b3b3b) Glyphs -->
         <g id="glyph-shade-red"><rect x="0" y="0" width="16" height="16" opacity="0"/><path d="M 3,4 H 13 V 6 H 3 Z M 8,8 L 4,12 H 12 Z" fill="#ff0000"/></g>
         <g id="glyph-shade-disabled"><rect x="0" y="0" width="16" height="16" opacity="0"/><path d="M 3,4 H 13 V 6 H 3 Z M 8,8 L 4,12 H 12 Z" fill="#3b3b3b"/></g>
         <g id="glyph-right-disabled"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 2,1 L 7,4 L 2,7 Z" fill="#3b3b3b"/></g>
@@ -39,8 +32,6 @@
         <g id="glyph-plus-disabled"><rect x="0" y="0" width="8" height="8" opacity="0"/><path d="M 3,0 H 5 V 3 H 8 V 5 H 5 V 8 H 3 V 5 H 0 V 3 H 3 Z" fill="#3b3b3b"/></g>
         <g id="glyph-minus-disabled"><rect x="0" y="0" width="8" height="8" opacity="0"/><rect x="0" y="3" width="8" height="2" fill="#3b3b3b"/></g>
     </defs>
-
-    <!-- BUTTONS: Normal=10% Black w/ Green rim, Focused=Green, Pressed=Inverted Magenta, Toggled=AllDesktops Magenta, Default=KeepAbove Yellow -->
     <rect id="button-default-indicator" x="225" y="15" width="10" height="10" fill="#ffff00" opacity="0"/>
     <rect id="flat-button-default-indicator" x="225" y="30" width="10" height="10" fill="#ffff00" opacity="0"/>
     <path id="button-normal-topleft" d="M 15,6 A 6,6 0 0 1 21,0 V 6 H 15 Z" fill="#00ff00" opacity="0.15"/>
@@ -142,8 +133,6 @@
     <path id="focus-bottomleft" d="M 250,34 H 260 V 44 A 10,10 0 0 1 250,34 Z" fill="#00ff00" opacity="0.2"/>
     <rect id="focus-bottom" x="260" y="34" width="24" height="10" fill="#00ff00" opacity="0.2"/>
     <path id="focus-bottomright" d="M 284,34 H 294 A 10,10 0 0 1 284,44 V 34 Z" fill="#00ff00" opacity="0.2"/>
-
-    <!-- COMBOBOX: Follows Button Color Inversion -->
     <path id="combo-normal-topleft" d="M 15,61 A 6,6 0 0 1 21,55 V 61 H 15 Z" fill="#00ff00" opacity="0.15"/>
     <rect id="combo-normal-top" x="21" y="55" width="32" height="6" fill="#00ff00" opacity="0.15"/>
     <path id="combo-normal-topright" d="M 53,55 A 6,6 0 0 1 59,61 H 53 V 55 Z" fill="#00ff00" opacity="0.15"/>
@@ -189,8 +178,6 @@
     <path id="combo-disabled-bottomleft" d="M 65,678 H 71 V 684 A 6,6 0 0 1 65,678 Z" fill="#3b3b3b" opacity="0.2"/>
     <rect id="combo-disabled-bottom" x="71" y="678" width="32" height="6" fill="#3b3b3b" opacity="0.2"/>
     <path id="combo-disabled-bottomright" d="M 103,678 H 109 A 6,6 0 0 1 103,684 V 678 Z" fill="#3b3b3b" opacity="0.2"/>
-
-    <!-- LINEEDIT: 10% Black background, Green focus, Magenta pressed -->
     <path id="lineedit-normal-topleft" d="M 235,61 A 6,6 0 0 1 241,55 V 61 H 235 Z" fill="#000000" opacity="0.1"/>
     <rect id="lineedit-normal-top" x="241" y="55" width="32" height="6" fill="#000000" opacity="0.1"/>
     <path id="lineedit-normal-topright" d="M 273,55 A 6,6 0 0 1 279,61 H 273 V 55 Z" fill="#000000" opacity="0.1"/>
@@ -236,8 +223,6 @@
     <path id="lineedit-toggled-bottomleft" d="M 215,678 H 221 V 684 A 6,6 0 0 1 215,678 Z" fill="#ff00ff" opacity="0.25"/>
     <rect id="lineedit-toggled-bottom" x="221" y="678" width="32" height="6" fill="#ff00ff" opacity="0.25"/>
     <path id="lineedit-toggled-bottomright" d="M 253,678 H 259 A 6,6 0 0 1 253,684 V 678 Z" fill="#ff00ff" opacity="0.25"/>
-
-    <!-- CHECKBOXES: Checked=Green->Magenta, Tristate=KeepBelow Orange (#ff8000) -> Azure (#007fff) -->
     <g id="checkbox-normal" transform="translate(90,110)"><rect x="0" y="0" width="16" height="16" rx="2" fill="#000000" opacity="0.1"/><rect x="0.5" y="0.5" width="15" height="15" rx="1.5" fill="none" stroke="#00ff00" stroke-width="1" opacity="0.4"/></g>
     <g id="checkbox-focused" transform="translate(110,110)"><rect x="0" y="0" width="16" height="16" rx="2" fill="#00ff00"/><rect x="2" y="2" width="12" height="12" rx="1" fill="#000000"/></g>
     <g id="checkbox-pressed" transform="translate(15,1045)"><rect x="0" y="0" width="16" height="16" rx="2" fill="#ff00ff"/><rect x="3" y="3" width="10" height="10" rx="1" fill="#ffffff"/></g>
@@ -250,8 +235,6 @@
     <g id="checkbox-tristate-focused" transform="translate(190,110)"><rect x="0" y="0" width="16" height="16" rx="2" fill="#ff8000"/><rect x="2" y="2" width="12" height="12" rx="1" fill="#000000"/><path d="M 7,3 H 9 V 7 H 13 V 9 H 9 V 13 H 7 V 9 H 3 V 7 H 7 Z" fill="#ff8000"/></g>
     <g id="checkbox-tristate-pressed" transform="translate(95,1045)"><rect x="0" y="0" width="16" height="16" rx="2" fill="#007fff"/><path d="M 7,3 H 9 V 7 H 13 V 9 H 9 V 13 H 7 V 9 H 3 V 7 H 7 Z" fill="#ffffff"/></g>
     <g id="checkbox-tristate-disabled" transform="translate(115,1045)"><rect x="0" y="0" width="16" height="16" rx="2" fill="#3b3b3b"/><path d="M 7,3 H 9 V 7 H 13 V 9 H 9 V 13 H 7 V 9 H 3 V 7 H 7 Z" fill="#000000"/></g>
-
-    <!-- RADIO BUTTONS: Direct concentric bullseye mapping from maximize.svg -->
     <g id="radio-normal" transform="translate(0,110)"><circle cx="8" cy="8" r="8" fill="#000000" opacity="0.1"/><circle cx="8" cy="8" r="7.5" fill="none" stroke="#00ff00" stroke-width="1" opacity="0.4"/></g>
     <g id="radio-focused" transform="translate(20,110)"><circle cx="8" cy="8" r="8" fill="#00ff00"/><circle cx="8" cy="8" r="4" fill="#000000"/></g>
     <g id="radio-pressed" transform="translate(140,1045)"><circle cx="8" cy="8" r="8" fill="#ff00ff"/><circle cx="8" cy="8" r="4" fill="#ffffff"/></g>
@@ -260,8 +243,6 @@
     <g id="radio-checked-focused" transform="translate(60,110)"><circle cx="8" cy="8" r="8" fill="#00ff00"/><circle cx="8" cy="8" r="4" fill="#000000"/></g>
     <g id="radio-checked-pressed" transform="translate(180,1045)"><circle cx="8" cy="8" r="8" fill="#ff00ff"/><circle cx="8" cy="8" r="4" fill="#ffffff"/></g>
     <g id="radio-checked-disabled" transform="translate(200,1045)"><circle cx="8" cy="8" r="8" fill="#3b3b3b"/><circle cx="8" cy="8" r="4" fill="#000000"/></g>
-
-    <!-- SLIDERS: 10% Black empty groove, Green active track, Bullseye cursor w/ Magenta inversion -->
     <path id="slider-normal-topleft" d="M 0,216 A 6,6 0 0 1 6,210 V 216 H 0 Z" fill="#000000" opacity="0.1"/>
     <rect id="slider-normal-top" x="6" y="210" width="6" height="6" fill="#000000" opacity="0.1"/>
     <path id="slider-normal-topright" d="M 12,210 A 6,6 0 0 1 18,216 H 12 V 210 Z" fill="#000000" opacity="0.1"/>
@@ -324,8 +305,6 @@
     <g id="slidercursor-focused-tickless" transform="translate(195,1140)"><rect x="0" y="0" width="22" height="22" opacity="0"/><circle cx="11" cy="11" r="8" fill="#00ff00"/><circle cx="11" cy="11" r="4" fill="#000000"/></g>
     <g id="slidercursor-pressed-tickless" transform="translate(220,1140)"><rect x="0" y="0" width="22" height="22" opacity="0"/><circle cx="11" cy="11" r="8" fill="#ff00ff"/><circle cx="11" cy="11" r="4" fill="#ffffff"/></g>
     <g id="slidercursor-disabled-tickless" transform="translate(245,1140)"><rect x="0" y="0" width="22" height="22" opacity="0"/><circle cx="11" cy="11" r="6" fill="#3b3b3b"/></g>
-
-    <!-- SCROLLBARS: Green normal/hover, Inverted Magenta when pressed -->
     <path id="scrollbarslider-normal-topleft" d="M 166,212 A 6,6 0 0 1 172,206 V 212 H 166 Z" fill="#00ff00" opacity="0.5"/>
     <rect id="scrollbarslider-normal-top" x="172" y="206" width="6" height="6" fill="#00ff00" opacity="0.5"/>
     <path id="scrollbarslider-normal-topright" d="M 178,206 A 6,6 0 0 1 184,212 H 178 V 206 Z" fill="#00ff00" opacity="0.5"/>
@@ -409,8 +388,6 @@
     <path id="tscrollbarslider-pressed-bottomleft" d="M 242,899 H 248 V 905 A 6,6 0 0 1 242,899 Z" fill="#ff00ff" opacity="1"/>
     <rect id="tscrollbarslider-pressed-bottom" x="248" y="899" width="6" height="6" fill="#ff00ff" opacity="1"/>
     <path id="tscrollbarslider-pressed-bottomright" d="M 254,899 H 260 A 6,6 0 0 1 254,905 V 899 Z" fill="#ff00ff" opacity="1"/>
-
-    <!-- PROGRESS BARS: 10% Black groove, Cyan (#00ffff) / Green (#00ff00) active fill -->
     <path id="expand-progress-pattern-normal-topleft" d="M 240,215 A 5,5 0 0 1 245,210 V 215 H 240 Z" fill="#00ffff" opacity="1"/>
     <rect id="expand-progress-pattern-normal-top" x="245" y="210" width="5" height="5" fill="#00ffff" opacity="1"/>
     <path id="expand-progress-pattern-normal-topright" d="M 250,210 A 5,5 0 0 1 255,215 H 250 V 210 Z" fill="#00ffff" opacity="1"/>
@@ -519,14 +496,10 @@
     <path id="expand-progress-pattern-toggled-bottomleft" d="M 285,935 H 290 V 940 A 5,5 0 0 1 285,935 Z" fill="#ff00ff" opacity="1"/>
     <rect id="expand-progress-pattern-toggled-bottom" x="290" y="935" width="5" height="5" fill="#ff00ff" opacity="1"/>
     <path id="expand-progress-pattern-toggled-bottomright" d="M 295,935 H 300 A 5,5 0 0 1 295,940 V 935 Z" fill="#ff00ff" opacity="1"/>
-
-    <!-- DIAL -->
     <rect id="dial" x="0" y="260" width="45" height="45" rx="22.5" ry="22.5" fill="#000000" opacity="0.1"/>
     <circle id="dial-handle" cx="55" cy="265" r="5" fill="#00ff00"/>
     <rect id="slider-tick-normal" x="115" y="260" width="5" height="1" fill="#007700"/>
     <g id="dial-notches" transform="translate(65,260)"><rect x="0" y="0" width="45" height="45" opacity="0"/><circle cx="22.5" cy="22.5" r="20" fill="none" stroke="#00ff00" stroke-width="1" stroke-dasharray="2 4" opacity="0.4"/></g>
-
-    <!-- MENUS & TOOLTIPS: 10% Black backgrounds, Green hover, Magenta pressed/toggled, Cyan tearoff -->
     <path id="menu-normal-topleft" d="M 62,328 A 8,8 0 0 1 70,320 V 328 H 62 Z" fill="#000000" opacity="0.1"/>
     <rect id="menu-normal-top" x="70" y="320" width="18" height="8" fill="#000000" opacity="0.1"/>
     <path id="menu-normal-topright" d="M 88,320 A 8,8 0 0 1 96,328 H 88 V 320 Z" fill="#000000" opacity="0.1"/>
@@ -599,8 +572,6 @@
     <use id="menuitem-left-normal" xlink:href="#glyph-left" transform="translate(125,1140)"/>
     <use id="menuitem-left-focused" xlink:href="#glyph-left-green" transform="translate(137,1140)"/>
     <use id="menuitem-left-disabled" xlink:href="#glyph-left-disabled" transform="translate(149,1140)"/>
-
-    <!-- MENUBAR & TOOLBAR: 10% Black backgrounds, Orange handle -->
     <path id="menubar-normal-topleft" d="M 216,342 A 5,5 0 0 1 221,337 V 342 H 216 Z" fill="#000000" opacity="0.1"/>
     <rect id="menubar-normal-top" x="221" y="337" width="20" height="5" fill="#000000" opacity="0.1"/>
     <path id="menubar-normal-topright" d="M 241,337 A 5,5 0 0 1 246,342 H 241 V 337 Z" fill="#000000" opacity="0.1"/>
@@ -657,8 +628,6 @@
     <path id="menubaritem-disabled-bottomright" d="M 214,839 H 220 A 6,6 0 0 1 214,845 V 839 Z" opacity="0"/>
     <circle id="toolbar-handle" cx="371" cy="342" r="5" fill="#ff8000" opacity="0.6"/>
     <rect id="toolbar-separator" x="370" y="355" width="2" height="18" fill="#00ff00" opacity="0.25"/>
-
-    <!-- TOOLBUTTONS & TOOLBAR LINEEDITS -->
     <path id="tbutton-normal-topleft" d="M 15,706 A 6,6 0 0 1 21,700 V 706 H 15 Z" fill="#000000" opacity="0.1"/>
     <rect id="tbutton-normal-top" x="21" y="700" width="32" height="6" fill="#000000" opacity="0.1"/>
     <path id="tbutton-normal-topright" d="M 53,700 A 6,6 0 0 1 59,706 H 53 V 700 Z" fill="#000000" opacity="0.1"/>
@@ -731,8 +700,6 @@
     <path id="tlineedit-disabled-bottomleft" d="M 365,738 H 371 V 744 A 6,6 0 0 1 365,738 Z" fill="#3b3b3b" opacity="0.2"/>
     <rect id="tlineedit-disabled-bottom" x="371" y="738" width="32" height="6" fill="#3b3b3b" opacity="0.2"/>
     <path id="tlineedit-disabled-bottomright" d="M 403,738 H 409 A 6,6 0 0 1 403,744 V 738 Z" fill="#3b3b3b" opacity="0.2"/>
-
-    <!-- TABS & TABFRAMES: 10% Black backgrounds, Toggled=Magenta (#ff00ff), Pressed=Green/Magenta, Close=Red (#ff0000) -> Cyan (#00ffff) -->
     <path id="tabframe-normal-topleft" d="M 1,402 A 8,8 0 0 1 9,394 V 402 H 1 Z" fill="#000000" opacity="0.1"/>
     <rect id="tabframe-normal-top" x="9" y="394" width="24" height="8" fill="#000000" opacity="0.1"/>
     <path id="tabframe-normal-topright" d="M 33,394 A 8,8 0 0 1 41,402 H 33 V 394 Z" fill="#000000" opacity="0.1"/>
@@ -823,7 +790,6 @@
     <rect id="tab-toggled-inactive-bottom" x="215" y="1290" width="10" height="10" fill="#770077" opacity="0.3"/>
     <path id="tab-toggled-inactive-bottomright" d="M 225,1290 H 235 A 10,10 0 0 1 225,1300 V 1290 Z" fill="#770077" opacity="0.3"/>
     <rect id="tab-tear" x="280" y="395" width="15" height="15" opacity="0"/>
-    <!-- Tab Close: Close.svg Red (#ff0000) -> Pressed Cyan (#00ffff) -> Toggled AllDesktops Magenta/Green -->
     <g id="tab-close-normal" transform="translate(180,395)"><rect x="0" y="0" width="18" height="18" opacity="0"/><path d="M 4,4 L 14,14 M 14,4 L 4,14" stroke="#770000" stroke-width="2.5" stroke-linecap="round"/></g>
     <g id="tab-close-focused" transform="translate(205,395)"><rect x="0" y="0" width="18" height="18" opacity="0"/><path d="M 4,4 L 14,14 M 14,4 L 4,14" stroke="#ff0000" stroke-width="2.5" stroke-linecap="round"/></g>
     <g id="tab-close-pressed" transform="translate(230,395)"><rect x="0" y="0" width="18" height="18" opacity="0"/><path d="M 4,4 L 14,14 M 14,4 L 4,14" stroke="#00ffff" stroke-width="2.5" stroke-linecap="round"/></g>
@@ -874,8 +840,6 @@
     <path id="floating-tab-disabled-bottomleft" d="M 175,780 H 185 V 790 A 10,10 0 0 1 175,780 Z" opacity="0"/>
     <rect id="floating-tab-disabled-bottom" x="185" y="780" width="10" height="10" opacity="0"/>
     <path id="floating-tab-disabled-bottomright" d="M 195,780 H 205 A 10,10 0 0 1 195,790 V 780 Z" opacity="0"/>
-
-    <!-- HEADERS & ITEMVIEWS: Green hover, Magenta pressed/toggled, Dark Magenta inactive -->
     <path id="header-normal-topleft" d="M 0,490 A 5,5 0 0 1 5,485 V 490 H 0 Z" fill="#000000" opacity="0.1"/>
     <rect id="header-normal-top" x="5" y="485" width="5" height="5" fill="#000000" opacity="0.1"/>
     <path id="header-normal-topright" d="M 10,485 A 5,5 0 0 1 15,490 H 10 V 485 Z" fill="#000000" opacity="0.1"/>
@@ -976,8 +940,6 @@
     <path id="itemview-toggled-inactive-bottomleft" d="M 55,827 H 59 V 831 A 4,4 0 0 1 55,827 Z" fill="#770077" opacity="0.3"/>
     <rect id="itemview-toggled-inactive-bottom" x="59" y="827" width="8" height="4" fill="#770077" opacity="0.3"/>
     <path id="itemview-toggled-inactive-bottomright" d="M 67,827 H 71 A 4,4 0 0 1 67,831 V 827 Z" fill="#770077" opacity="0.3"/>
-
-    <!-- TITLEBAR & MDI/DOCK BUTTONS: Direct 1:1 match with Aurorae window buttons -->
     <rect id="titlebar-focused" x="311" y="986" width="18" height="18" fill="#000000" opacity="0.1"/>
     <rect id="titlebar-normal" x="271" y="986" width="18" height="18" fill="#000000" opacity="0.1"/>
     <path id="titlebar-normal-topleft" d="M 265,986 A 6,6 0 0 1 271,980 V 986 H 265 Z" fill="#000000" opacity="0.1"/>
@@ -996,36 +958,28 @@
     <path id="titlebar-focused-bottomleft" d="M 305,1004 H 311 V 1010 A 6,6 0 0 1 305,1004 Z" fill="#00ff00" opacity="0.2"/>
     <rect id="titlebar-focused-bottom" x="311" y="1004" width="18" height="6" fill="#00ff00" opacity="0.2"/>
     <path id="titlebar-focused-bottomright" d="M 329,1004 H 335 A 6,6 0 0 1 329,1010 V 1004 Z" fill="#00ff00" opacity="0.2"/>
-    <!-- MDI Close: close.svg (#ff0000 -> #00ffff) -->
     <g id="mdi-close-normal" transform="translate(205,485)"><rect x="0" y="0" width="16" height="16" opacity="0"/><path d="M 4,4 L 12,12 M 12,4 L 4,12" stroke="#ff0000" stroke-width="2" stroke-linecap="round"/></g>
     <g id="mdi-close-focused" transform="translate(205,501)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="7" fill="#ff0000"/><path d="M 4,4 L 12,12 M 12,4 L 4,12" stroke="#000000" stroke-width="2" stroke-linecap="round"/></g>
     <g id="mdi-close-pressed" transform="translate(205,517)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="7" fill="#00ffff"/><path d="M 4,4 L 12,12 M 12,4 L 4,12" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></g>
     <g id="mdi-close-disabled" transform="translate(205,533)"><rect x="0" y="0" width="16" height="16" opacity="0"/><path d="M 4,4 L 12,12 M 12,4 L 4,12" stroke="#3b3b3b" stroke-width="2" stroke-linecap="round"/></g>
-    <!-- MDI Minimize: minimize.svg (#0000ff -> #ffff00) -->
     <g id="mdi-minimize-normal" transform="translate(221,485)"><rect x="0" y="0" width="16" height="16" opacity="0"/><rect x="4" y="7" width="8" height="2" fill="#0000ff"/></g>
     <g id="mdi-minimize-focused" transform="translate(221,501)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="7" fill="#0000ff"/><rect x="4" y="7" width="8" height="2" fill="#000000"/></g>
     <g id="mdi-minimize-pressed" transform="translate(221,517)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="7" fill="#ffff00"/><rect x="4" y="7" width="8" height="2" fill="#ffffff"/></g>
     <g id="mdi-minimize-disabled" transform="translate(221,533)"><rect x="0" y="0" width="16" height="16" opacity="0"/><rect x="4" y="7" width="8" height="2" fill="#3b3b3b"/></g>
-    <!-- MDI Maximize: maximize.svg (#00ff00 -> #ff00ff) -->
     <g id="mdi-maximize-normal" transform="translate(237,485)"><rect x="0" y="0" width="16" height="16" opacity="0"/><path d="M 7,4 H 9 V 7 H 12 V 9 H 9 V 12 H 7 V 9 H 4 V 7 H 7 Z" fill="#00ff00"/></g>
     <g id="mdi-maximize-focused" transform="translate(237,501)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="7" fill="#00ff00"/><path d="M 7,4 H 9 V 7 H 12 V 9 H 9 V 12 H 7 V 9 H 4 V 7 H 7 Z" fill="#000000"/></g>
     <g id="mdi-maximize-pressed" transform="translate(237,517)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="7" fill="#ff00ff"/><path d="M 7,4 H 9 V 7 H 12 V 9 H 9 V 12 H 7 V 9 H 4 V 7 H 7 Z" fill="#ffffff"/></g>
     <g id="mdi-maximize-disabled" transform="translate(237,533)"><rect x="0" y="0" width="16" height="16" opacity="0"/><path d="M 7,4 H 9 V 7 H 12 V 9 H 9 V 12 H 7 V 9 H 4 V 7 H 7 Z" fill="#3b3b3b"/></g>
-    <!-- MDI Restore: restore.svg (#00ff00 -> #ff00ff) -->
     <g id="mdi-restore-normal" transform="translate(253,485)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="3" fill="none" stroke="#00ff00" stroke-width="2"/></g>
     <g id="mdi-restore-focused" transform="translate(253,501)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="7" fill="#00ff00"/><circle cx="8" cy="8" r="3" fill="none" stroke="#000000" stroke-width="2"/></g>
     <g id="mdi-restore-pressed" transform="translate(253,517)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="7" fill="#ff00ff"/><circle cx="8" cy="8" r="3" fill="none" stroke="#ffffff" stroke-width="2"/></g>
     <g id="mdi-restore-disabled" transform="translate(253,533)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="3" fill="none" stroke="#3b3b3b" stroke-width="2"/></g>
-    <!-- MDI Menu: alldesktops.svg (#ff00ff) -->
     <g id="mdi-menu-normal" transform="translate(269,485)"><rect x="0" y="0" width="16" height="16" opacity="0"/><path d="M 4,4 H 12 V 6 H 4 Z M 4,7 H 12 V 9 H 4 Z M 4,10 H 12 V 12 H 4 Z" fill="#ff00ff"/></g>
-    <!-- MDI Shade: shade.svg (#00ffff -> #ff0000) -->
     <use id="mdi-shade-normal" xlink:href="#glyph-shade" transform="translate(225,1045)"/>
     <use id="mdi-shade-focused" xlink:href="#glyph-shade" transform="translate(245,1045)" opacity="0.8"/>
     <use id="mdi-shade-pressed" xlink:href="#glyph-shade-red" transform="translate(265,1045)"/>
     <use id="mdi-shade-disabled" xlink:href="#glyph-shade-disabled" transform="translate(285,1045)"/>
     <use id="mdi-shade-toggled" xlink:href="#glyph-shade-red" transform="translate(305,1045)"/>
-
-    <!-- DOCKS: 10% Black background, Close=Red->Cyan, Restore=Green->Magenta -->
     <path id="dock-normal-topleft" d="M 295,490 A 5,5 0 0 1 300,485 V 490 H 295 Z" fill="#000000" opacity="0.1"/>
     <rect id="dock-normal-top" x="300" y="485" width="30" height="5" fill="#000000" opacity="0.1"/>
     <path id="dock-normal-topright" d="M 330,485 A 5,5 0 0 1 335,490 H 330 V 485 Z" fill="#000000" opacity="0.1"/>
@@ -1052,8 +1006,6 @@
     <g id="dock-restore-focused" transform="translate(115,1070)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="3" fill="none" stroke="#00ff00" stroke-width="2"/></g>
     <g id="dock-restore-pressed" transform="translate(135,1070)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="3" fill="none" stroke="#ff00ff" stroke-width="2"/></g>
     <g id="dock-restore-disabled" transform="translate(155,1070)"><rect x="0" y="0" width="16" height="16" opacity="0"/><circle cx="8" cy="8" r="3" fill="none" stroke="#3b3b3b" stroke-width="2"/></g>
-
-    <!-- WINDOWS & DIALOGS: Standardized to #000000 at 0.1 opacity to match decoration.svg -->
     <rect id="window-normal" x="23" y="988" width="24" height="24" fill="#000000" opacity="0.1"/>
     <path id="window-normal-topleft" d="M 15,988 A 8,8 0 0 1 23,980 V 988 H 15 Z" fill="#000000" opacity="0.1"/>
     <rect id="window-normal-top" x="23" y="980" width="24" height="8" fill="#000000" opacity="0.1"/>
@@ -1099,8 +1051,6 @@
     <path id="dialogtranslucent-normal-bottomleft" d="M 215,1012 H 223 V 1020 A 8,8 0 0 1 215,1012 Z" fill="#000000" opacity="0.1"/>
     <rect id="dialogtranslucent-normal-bottom" x="223" y="1012" width="24" height="8" fill="#000000" opacity="0.1"/>
     <path id="dialogtranslucent-normal-bottomright" d="M 247,1012 H 255 A 8,8 0 0 1 247,1020 V 1012 Z" fill="#000000" opacity="0.1"/>
-
-    <!-- SPLITTERS & GROUPS: KeepBelow Orange (#ff8000) -> Pressed Azure (#007fff) -->
     <g id="splitter-grip-normal" transform="translate(55,510)"><rect x="0" y="0" width="8" height="32" opacity="0"/><rect x="3" y="0" width="2" height="32" fill="#773b00" opacity="0.6"/></g>
     <g id="splitter-grip-focused" transform="translate(70,510)"><rect x="0" y="0" width="8" height="32" opacity="0"/><rect x="3" y="0" width="2" height="32" fill="#ff8000" opacity="0.8"/></g>
     <g id="splitter-grip-pressed" transform="translate(85,510)"><rect x="0" y="0" width="8" height="32" opacity="0"/><rect x="3" y="0" width="2" height="32" fill="#007fff" opacity="1"/></g>
@@ -1163,8 +1113,6 @@
     <rect id="grip-pressed" x="85" y="550" width="10" height="10" opacity="0"/>
     <g id="resize-grip-normal" transform="translate(0,605)"><rect x="0" y="0" width="25" height="25" opacity="0"/></g>
     <g id="resize-grip-focused" transform="translate(30,605)"><rect x="0" y="0" width="25" height="25" opacity="0"/></g>
-
-    <!-- ARROWS, TREES, & SPINBOX GLYPHS: Mapped to semantic Aurorae inversions -->
     <use id="tarrow-right-normal" xlink:href="#glyph-right" transform="translate(0,140)"/>
     <use id="tarrow-right-focused" xlink:href="#glyph-right-green" transform="translate(10,140)"/>
     <use id="tarrow-right-pressed" xlink:href="#glyph-right-magenta" transform="translate(20,140)"/>
@@ -1255,7 +1203,6 @@
     <use id="flat-carrow-pressed" xlink:href="#glyph-down-magenta" transform="translate(39,1140)"/>
     <use id="flat-carrow-toggled" xlink:href="#glyph-down-magenta" transform="translate(51,1140)"/>
     <use id="flat-carrow-disabled" xlink:href="#glyph-down-disabled" transform="translate(63,1140)"/>
-    <!-- Spinboxes: Up/Plus = KeepAbove Yellow->Blue; Down/Minus = Minimize Blue->Yellow -->
     <use id="spin-plus-normal" xlink:href="#glyph-plus-yellow" transform="translate(220,140)"/>
     <use id="spin-plus-focused" xlink:href="#glyph-plus-yellow" transform="translate(230,140)"/>
     <use id="spin-plus-pressed" xlink:href="#glyph-plus-blue" transform="translate(240,140)"/>
@@ -1286,8 +1233,6 @@
     <use id="spin-right-pressed" xlink:href="#glyph-right-magenta" transform="translate(99,1115)"/>
     <use id="spin-right-toggled" xlink:href="#glyph-right-magenta" transform="translate(111,1115)"/>
     <use id="spin-right-disabled" xlink:href="#glyph-right-disabled" transform="translate(123,1115)"/>
-
-    <!-- SEPARATORS & SHADOWS -->
     <rect id="spin-separator-top-normal" x="265" y="140" width="2" height="6" fill="#007700" opacity="0.4"/>
     <rect id="spin-separator-normal" x="265" y="146" width="2" height="6" fill="#007700" opacity="0.4"/>
     <rect id="spin-separator-bottom-normal" x="265" y="152" width="2" height="6" fill="#007700" opacity="0.4"/>

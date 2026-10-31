@@ -10,7 +10,6 @@
         "Description": "Terminal green on smoked glass.",
         "EnabledByDefault": true,
         "Id": "UtterLEET",
-        "License": "GPL-2.0+",
         "Name": "UtterLEET",
         "Version": "1.0"
     },
