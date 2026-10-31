@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="40" viewBox="0 0 60 40">
+  <circle id="hint-size" cx="10" cy="10" r="8" fill="#00ff00" opacity="0"/>
+  <g id="normal">
+    <circle cx="10" cy="10" r="8" fill="#000000"/>
+  </g>
+  <g id="symbol">
+    <circle cx="30" cy="10" r="4" fill="#000000"/>
+  </g>
+  <g id="shadow">
+    <rect x="39" y="0" width="20" height="20" opacity="0"/>
+  </g>
+  <g id="checked">
+    <circle cx="10" cy="30" r="8" fill="#00ff00"/>
+  </g>
+  <g id="hover">
+    <circle cx="29" cy="30" r="8" fill="#00ff00" opacity="0.5"/>
+  </g>
+  <g id="focus">
+    <circle cx="50" cy="30" r="10" fill="#00ff00" opacity="0.3"/>
+    <circle cx="50" cy="30" r="8" fill="#00ff00"/>
+  </g>
+</svg>

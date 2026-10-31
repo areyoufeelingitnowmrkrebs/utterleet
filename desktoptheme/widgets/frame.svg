@@ -1,51 +1,42 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" id="svg2" width="68" height="68" version="1.0">
-  <!-- Plain / Flat Glass Frame (Used by ScrollViews) -->
-  <g id="g2005" fill="#000000" opacity="0.10" transform="translate(40)">
-    <rect id="plain-center" width="16" height="16" x="6" y="6" />
-    <rect id="plain-top" width="16" height="6" x="6" y="0" />
-    <rect id="plain-bottom" width="16" height="6" x="6" y="22" />
-    <rect id="plain-left" width="16" height="6" x="-22" y="0" transform="rotate(-90)" />
-    <rect id="plain-right" width="16" height="6" x="-22" y="22" transform="rotate(-90)" />
-    <path d="M 0,6 C 0,3 3,0 6,0 v 6 z" id="plain-topleft" />
-    <path d="m 22,0 c 3,0 6,3 6,6 h -6 z" id="plain-topright" />
-    <path d="m 28,22 c 0,3 -3,6 -6,6 v -6 z" id="plain-bottomright" />
-    <path d="M 6,28 C 3,28 0,25 0,22 h 6 z" id="plain-bottomleft" />
-  </g>
-
-  <!-- Sunken Frame (1% Glass) -->
-  <g id="g14030" transform="translate(6.01)" fill="#000000" opacity="0.10">
-    <rect id="sunken-center" width="16" height="16" x="6" y="6" />
-    <g id="sunken-topleft"><path d="M 0,6 C 0,3 3,0 6,0 v 6 z" /></g>
-    <g id="sunken-left"><rect width="16" height="6" x="-22" y="0" transform="rotate(-90)" /></g>
-    <g id="sunken-topright"><path d="m 22,0 c 3,0 6,3 6,6 h -6 z" /></g>
-    <g id="sunken-bottomright"><path d="m 28,22 c 0,3 -3,6 -6,6 v -6 z" /></g>
-    <g id="sunken-bottomleft"><path d="M 6,28 C 3,28 0,25 0,22 h 6 z" /></g>
-    <g id="sunken-right"><rect width="16" height="6" x="-22" y="22" transform="rotate(-90)" /></g>
-    <g id="sunken-top"><rect width="16" height="6" x="6" y="0" /></g>
-    <g id="sunken-bottom"><rect width="16" height="6" x="6" y="22" /></g>
-  </g>
-
-  <!-- Raised Frame (1% Glass) -->
-  <g id="g15122" transform="translate(6)" fill="#000000" opacity="0.10">
-    <rect id="raised-center" width="16" height="16" x="6" y="40" />
-    <g id="raised-topleft"><path d="m 0,40 c 0,-3 3,-6 6,-6 v 6 z" /></g>
-    <g id="raised-left"><rect width="16" height="6" x="-56" y="0" transform="rotate(-90)" /></g>
-    <g id="raised-topright"><path d="m 22,34 c 3,0 6,3 6,6 h -6 z" /></g>
-    <g id="raised-bottomright"><path d="m 28,56 c 0,3 -3,6 -6,6 v -6 z" /></g>
-    <g id="raised-bottomleft"><path d="M 6,62 C 3,62 0,59 0,56 h 6 z" /></g>
-    <g id="raised-right"><rect width="16" height="6" x="-56" y="22" transform="rotate(-90)" /></g>
-    <g id="raised-top"><rect width="16" height="6" x="6" y="34" /></g>
-    <g id="raised-bottom"><rect width="16" height="6" x="6" y="56" /></g>
-  </g>
-
-  <!-- Hints -->
-  <rect y="0" x="53" height="3" width="2" id="plain-hint-top-margin" style="fill:#4e9a06" />
-  <rect style="fill:#4e9a06" id="plain-hint-bottom-margin" width="2" height="3" x="53" y="25" />
-  <rect style="fill:#4e9a06" id="plain-hint-left-margin" width="3" height="2" x="40" y="13" />
-  <rect y="13" x="65" height="2" width="3" id="plain-hint-right-margin" style="fill:#4e9a06" />
-  <rect style="fill:#4e9a06" id="sunken-hint-top-margin" width="2" height="6" x="19" y="0" />
-  <rect y="22" x="19" height="6" width="2" id="sunken-hint-bottom-margin" style="fill:#4e9a06" />
-  <rect y="13" x="6" height="2" width="6" id="sunken-hint-left-margin" style="fill:#4e9a06" />
-  <rect style="fill:#4e9a06" id="sunken-hint-right-margin" width="6" height="2" x="22" y="13" />
+<svg xmlns="http://www.w3.org/2000/svg" width="68" height="68" viewBox="0 0 68 68">
+  <path id="plain-topleft" d="M 40,6 A 6,6 0 0 1 46,0 H 46 V 6 H 40 Z" fill="#000000" opacity="0.1"/>
+  <rect id="plain-top" x="46" y="0" width="16" height="6" fill="#000000" opacity="0.1"/>
+  <path id="plain-topright" d="M 62,0 A 6,6 0 0 1 68,6 H 62 V 0 Z" fill="#000000" opacity="0.1"/>
+  <rect id="plain-left" x="40" y="6" width="6" height="16" fill="#000000" opacity="0.1"/>
+  <rect id="plain-center" x="46" y="6" width="16" height="16" fill="#000000" opacity="0.1"/>
+  <rect id="plain-right" x="62" y="6" width="6" height="16" fill="#000000" opacity="0.1"/>
+  <path id="plain-bottomleft" d="M 40,22 H 46 V 28 A 6,6 0 0 1 40,22 Z" fill="#000000" opacity="0.1"/>
+  <rect id="plain-bottom" x="46" y="22" width="16" height="6" fill="#000000" opacity="0.1"/>
+  <path id="plain-bottomright" d="M 62,22 H 68 A 6,6 0 0 1 62,28 V 22 Z" fill="#000000" opacity="0.1"/>
+  <rect id="plain-hint-top-margin" x="53" y="0" width="2" height="3" fill="#00ff00" opacity="0"/>
+  <rect id="plain-hint-bottom-margin" x="53" y="25" width="2" height="3" fill="#00ff00" opacity="0"/>
+  <rect id="plain-hint-left-margin" x="40" y="13" width="3" height="2" fill="#00ff00" opacity="0"/>
+  <rect id="plain-hint-right-margin" x="65" y="13" width="3" height="2" fill="#00ff00" opacity="0"/>
+  <path id="sunken-topleft" d="M 6,6 A 6,6 0 0 1 12,0 H 12 V 6 H 6 Z" fill="#000000" opacity="0.2"/>
+  <rect id="sunken-top" x="12" y="0" width="16" height="6" fill="#000000" opacity="0.2"/>
+  <path id="sunken-topright" d="M 28,0 A 6,6 0 0 1 34,6 H 28 V 0 Z" fill="#000000" opacity="0.2"/>
+  <rect id="sunken-left" x="6" y="6" width="6" height="16" fill="#000000" opacity="0.2"/>
+  <rect id="sunken-center" x="12" y="6" width="16" height="16" fill="#000000" opacity="0.2"/>
+  <rect id="sunken-right" x="28" y="6" width="6" height="16" fill="#000000" opacity="0.2"/>
+  <path id="sunken-bottomleft" d="M 6,22 H 12 V 28 A 6,6 0 0 1 6,22 Z" fill="#000000" opacity="0.2"/>
+  <rect id="sunken-bottom" x="12" y="22" width="16" height="6" fill="#000000" opacity="0.2"/>
+  <path id="sunken-bottomright" d="M 28,22 H 34 A 6,6 0 0 1 28,28 V 22 Z" fill="#000000" opacity="0.2"/>
+  <rect id="sunken-hint-top-margin" x="19" y="0" width="2" height="6" fill="#00ff00" opacity="0"/>
+  <rect id="sunken-hint-bottom-margin" x="19" y="22" width="2" height="6" fill="#00ff00" opacity="0"/>
+  <rect id="sunken-hint-left-margin" x="6" y="13" width="6" height="2" fill="#00ff00" opacity="0"/>
+  <rect id="sunken-hint-right-margin" x="28" y="13" width="6" height="2" fill="#00ff00" opacity="0"/>
+  <path id="raised-topleft" d="M 6,40 A 6,6 0 0 1 12,34 H 12 V 40 H 6 Z" fill="#00ff00" opacity="0.1"/>
+  <rect id="raised-top" x="12" y="34" width="16" height="6" fill="#00ff00" opacity="0.1"/>
+  <path id="raised-topright" d="M 28,34 A 6,6 0 0 1 34,40 H 28 V 34 Z" fill="#00ff00" opacity="0.1"/>
+  <rect id="raised-left" x="6" y="40" width="6" height="16" fill="#00ff00" opacity="0.1"/>
+  <rect id="raised-center" x="12" y="40" width="16" height="16" fill="#00ff00" opacity="0.1"/>
+  <rect id="raised-right" x="28" y="40" width="6" height="16" fill="#00ff00" opacity="0.1"/>
+  <path id="raised-bottomleft" d="M 6,56 H 12 V 62 A 6,6 0 0 1 6,56 Z" fill="#00ff00" opacity="0.1"/>
+  <rect id="raised-bottom" x="12" y="56" width="16" height="6" fill="#00ff00" opacity="0.1"/>
+  <path id="raised-bottomright" d="M 28,56 H 34 A 6,6 0 0 1 28,62 V 56 Z" fill="#00ff00" opacity="0.1"/>
+  <rect id="raised-hint-top-margin" x="19" y="34" width="2" height="6" fill="#00ff00" opacity="0"/>
+  <rect id="raised-hint-bottom-margin" x="19" y="56" width="2" height="6" fill="#00ff00" opacity="0"/>
+  <rect id="raised-hint-left-margin" x="6" y="47" width="6" height="2" fill="#00ff00" opacity="0"/>
+  <rect id="raised-hint-right-margin" x="28" y="47" width="6" height="2" fill="#00ff00" opacity="0"/>
+  <rect id="hint-tile-center" x="53" y="47" width="2" height="2" fill="#00ff00" opacity="0"/>
 </svg>

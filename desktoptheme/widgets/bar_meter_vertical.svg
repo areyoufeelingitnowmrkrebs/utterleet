@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="39" height="34" viewBox="0 0 39 34">
+  <rect id="hint-tile-center" x="0" y="22" width="4" height="4" fill="#00ff00" opacity="0"/>
+  <rect id="hint-bar-size" x="6" y="22" width="12" height="12" fill="#00ff00" opacity="0"/>
+  <path id="bar-inactive-topleft" d="M 0,7 A 6,6 0 0 1 6,1 H 6 V 7 H 0 Z" fill="#000000" opacity="0.2"/>
+  <rect id="bar-inactive-top" x="6" y="1" width="3" height="6" fill="#000000" opacity="0.2"/>
+  <path id="bar-inactive-topright" d="M 9,1 A 6,6 0 0 1 15,7 H 9 V 1 Z" fill="#000000" opacity="0.2"/>
+  <rect id="bar-inactive-left" x="0" y="7" width="6" height="3" fill="#000000" opacity="0.2"/>
+  <rect id="bar-inactive-center" x="6" y="7" width="3" height="3" fill="#000000" opacity="0.2"/>
+  <rect id="bar-inactive-right" x="9" y="7" width="6" height="3" fill="#000000" opacity="0.2"/>
+  <path id="bar-inactive-bottomleft" d="M 0,10 H 6 V 16 A 6,6 0 0 1 0,10 Z" fill="#000000" opacity="0.2"/>
+  <rect id="bar-inactive-bottom" x="6" y="10" width="3" height="6" fill="#000000" opacity="0.2"/>
+  <path id="bar-inactive-bottomright" d="M 9,10 H 15 A 6,6 0 0 1 9,16 V 10 Z" fill="#000000" opacity="0.2"/>
+  <path id="bar-active-topleft" d="M 23,7 A 6,6 0 0 1 29,1 H 29 V 7 H 23 Z" fill="#00ff00" opacity="1"/>
+  <rect id="bar-active-top" x="29" y="1" width="3" height="6" fill="#00ff00" opacity="1"/>
+  <path id="bar-active-topright" d="M 32,1 A 6,6 0 0 1 38,7 H 32 V 1 Z" fill="#00ff00" opacity="1"/>
+  <rect id="bar-active-left" x="23" y="7" width="6" height="3" fill="#00ff00" opacity="1"/>
+  <rect id="bar-active-center" x="29" y="7" width="3" height="3" fill="#00ff00" opacity="1"/>
+  <rect id="bar-active-right" x="32" y="7" width="6" height="3" fill="#00ff00" opacity="1"/>
+  <path id="bar-active-bottomleft" d="M 23,10 H 29 V 16 A 6,6 0 0 1 23,10 Z" fill="#00ff00" opacity="1"/>
+  <rect id="bar-active-bottom" x="29" y="10" width="3" height="6" fill="#00ff00" opacity="1"/>
+  <path id="bar-active-bottomright" d="M 32,10 H 38 A 6,6 0 0 1 32,16 V 10 Z" fill="#00ff00" opacity="1"/>
+</svg>

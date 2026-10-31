@@ -1,8 +1,0 @@
-[AdaptiveTransparency]
-enabled=false
-
-[BlurBehindEffect]
-enabled=true
-
-[ContrastEffect]
-enabled=false
