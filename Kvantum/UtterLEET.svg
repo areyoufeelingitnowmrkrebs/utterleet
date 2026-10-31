@@ -1241,38 +1241,38 @@
   <rect id="combo-separator-top" x="100" y="1210" width="2" height="4" fill="#00ff00" opacity="0.15"/>
   <rect id="combo-separator" x="100" y="1214" width="2" height="12" fill="#00ff00" opacity="0.15"/>
   <rect id="combo-separator-bottom" x="100" y="1226" width="2" height="4" fill="#00ff00" opacity="0.15"/>
-  <rect id="menu-shadow-topleft" x="15" y="1330" width="8" height="8" opacity="0"/>
-  <rect id="menu-shadow-top" x="23" y="1330" width="18" height="8" opacity="0"/>
-  <rect id="menu-shadow-topright" x="41" y="1330" width="8" height="8" opacity="0"/>
-  <rect id="menu-shadow-left" x="15" y="1338" width="8" height="18" opacity="0"/>
-  <rect id="menu-shadow-right" x="41" y="1338" width="8" height="18" opacity="0"/>
-  <rect id="menu-shadow-bottomleft" x="15" y="1356" width="8" height="8" opacity="0"/>
-  <rect id="menu-shadow-bottom" x="23" y="1356" width="18" height="8" opacity="0"/>
-  <rect id="menu-shadow-bottomright" x="41" y="1356" width="8" height="8" opacity="0"/>
-  <rect id="menu-shadow-hint-top" x="15" y="1330" width="8" height="8" opacity="0"/>
-  <rect id="menu-shadow-hint-bottom" x="15" y="1356" width="8" height="8" opacity="0"/>
-  <rect id="menu-shadow-hint-left" x="15" y="1330" width="8" height="8" opacity="0"/>
-  <rect id="menu-shadow-hint-right" x="41" y="1330" width="8" height="8" opacity="0"/>
-  <rect id="tooltip-shadow-topleft" x="65" y="1330" width="8" height="8" opacity="0"/>
-  <rect id="tooltip-shadow-top" x="73" y="1330" width="18" height="8" opacity="0"/>
-  <rect id="tooltip-shadow-topright" x="91" y="1330" width="8" height="8" opacity="0"/>
-  <rect id="tooltip-shadow-left" x="65" y="1338" width="8" height="18" opacity="0"/>
-  <rect id="tooltip-shadow-right" x="91" y="1338" width="8" height="18" opacity="0"/>
-  <rect id="tooltip-shadow-bottomleft" x="65" y="1356" width="8" height="8" opacity="0"/>
-  <rect id="tooltip-shadow-bottom" x="73" y="1356" width="18" height="8" opacity="0"/>
-  <rect id="tooltip-shadow-bottomright" x="91" y="1356" width="8" height="8" opacity="0"/>
-  <rect id="tooltip-shadow-hint-top" x="65" y="1330" width="8" height="8" opacity="0"/>
-  <rect id="tooltip-shadow-hint-bottom" x="65" y="1356" width="8" height="8" opacity="0"/>
-  <rect id="tooltip-shadow-hint-left" x="65" y="1330" width="8" height="8" opacity="0"/>
-  <rect id="tooltip-shadow-hint-right" x="91" y="1330" width="8" height="8" opacity="0"/>
+  <rect id="menu-shadow-hint-top" x="23" y="1330" width="18" height="8"  opacity="0"/>
+  <rect id="menu-shadow-hint-bottom" x="23" y="1356" width="18" height="8"  opacity="0"/>
+  <rect id="menu-shadow-hint-left" x="15" y="1338" width="8"  height="18" opacity="0"/>
+  <rect id="menu-shadow-hint-right" x="41" y="1338" width="8"  height="18" opacity="0"/>
+  <use id="tooltip-shadow-hint-top" xlink:href="#menu-shadow-hint-top"/>
+  <use id="tooltip-shadow-hint-bottom" xlink:href="#menu-shadow-hint-bottom"/>
+  <use id="tooltip-shadow-hint-left" xlink:href="#menu-shadow-hint-left"/>
+  <use id="tooltip-shadow-hint-right" xlink:href="#menu-shadow-hint-right"/>
+  <rect id="menu-shadow-topleft" x="15" y="1330" width="8"  height="8"  fill="#000000" opacity="0.2"/>
+  <rect id="menu-shadow-top" x="23" y="1330" width="18" height="8"  fill="#000000" opacity="0.35"/>
+  <rect id="menu-shadow-topright" x="41" y="1330" width="8"  height="8"  fill="#000000" opacity="0.2"/>
+  <rect id="menu-shadow-left" x="15" y="1338" width="8"  height="18" fill="#000000" opacity="0.35"/>
+  <rect id="menu-shadow-right" x="41" y="1338" width="8"  height="18" fill="#000000" opacity="0.35"/>
+  <rect id="menu-shadow-bottomleft" x="15" y="1356" width="8"  height="8"  fill="#000000" opacity="0.2"/>
+  <rect id="menu-shadow-bottom" x="23" y="1356" width="18" height="8"  fill="#000000" opacity="0.35"/>
+  <rect id="menu-shadow-bottomright" x="41" y="1356" width="8"  height="8"  fill="#000000" opacity="0.2"/>
+  <use id="tooltip-shadow-topleft" xlink:href="#menu-shadow-topleft"/>
+  <use id="tooltip-shadow-top" xlink:href="#menu-shadow-top"/>
+  <use id="tooltip-shadow-topright" xlink:href="#menu-shadow-topright"/>
+  <use id="tooltip-shadow-left" xlink:href="#menu-shadow-left"/>
+  <use id="tooltip-shadow-right" xlink:href="#menu-shadow-right"/>
+  <use id="tooltip-shadow-bottomleft" xlink:href="#menu-shadow-bottomleft"/>
+  <use id="tooltip-shadow-bottom" xlink:href="#menu-shadow-bottom"/>
+  <use id="tooltip-shadow-bottomright" xlink:href="#menu-shadow-bottomright"/>
   <rect id="tbutton-separator-top" x="115" y="1330" width="2" height="4" fill="#00ff00" opacity="0.15"/>
   <rect id="tbutton-separator-normal" x="115" y="1334" width="2" height="12" fill="#00ff00" opacity="0.15"/>
   <rect id="tbutton-separator-bottom" x="115" y="1346" width="2" height="4" fill="#00ff00" opacity="0.15"/>
   <rect id="tbutton-separator-pressed" x="125" y="1330" width="2" height="20" fill="#00ff00" opacity="0.3"/>
   <rect id="tbutton-separator-toggled" x="135" y="1330" width="2" height="20" fill="#00ff00" opacity="0.25"/>
   <rect id="carrow-separator-top" x="150" y="1330" width="2" height="4" fill="#00ff00" opacity="0.15"/>
-  <rect id="carrow-separator" x="150" y="1334" width="2" height="12" fill="#00ff00" opacity="0.15"/>
   <rect id="carrow-separator-normal" x="150" y="1334" width="2" height="12" fill="#00ff00" opacity="0.15"/>
+  <use id="carrow-separator" xlink:href="#carrow-separator-normal"/>
   <rect id="carrow-separator-bottom" x="150" y="1346" width="2" height="4" fill="#00ff00" opacity="0.15"/>
   <rect id="combo-icon-separator-top" x="160" y="1330" width="2" height="4" fill="#00ff00" opacity="0.15"/>
   <rect id="combo-icon-separator" x="160" y="1334" width="2" height="12" fill="#00ff00" opacity="0.15"/>
@@ -1391,4 +1391,162 @@
   <use id="dialogtranslucent-normal-inactive-bottomleft" xlink:href="#window-normal-inactive-bottomleft"/>
   <use id="dialogtranslucent-normal-inactive-bottom" xlink:href="#window-normal-inactive-bottom"/>
   <use id="dialogtranslucent-normal-inactive-bottomright" xlink:href="#window-normal-inactive-bottomright"/>
+  <g id="tab-close-toggledFocused" transform="translate(265,760)">
+    <rect x="0" y="0" width="18" height="18" opacity="0"/>
+    <path d="M 4,4 L 14,14 M 14,4 L 4,14" stroke="#00ff00" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <g id="tab-close-toggledPressed" transform="translate(290,760)">
+    <rect x="0" y="0" width="18" height="18" opacity="0"/>
+    <path d="M 4,4 L 14,14 M 14,4 L 4,14" stroke="#00ff00" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+  </g>
+  <circle id="dial-focus" cx="22.5" cy="282.5" r="21" fill="none" stroke="#00ff00" stroke-width="2" opacity="0.4"/>
+  <use id="combo-separator-normal" xlink:href="#combo-separator"/>
+  <use id="combo-separator-top-normal" xlink:href="#combo-separator-top"/>
+  <use id="combo-separator-bottom-normal" xlink:href="#combo-separator-bottom"/>
+  <use id="carrow-separator-top-normal" xlink:href="#carrow-separator-top"/>
+  <use id="carrow-separator-bottom-normal" xlink:href="#carrow-separator-bottom"/>
+  <rect id="combo-separator-top-focused" x="100" y="1210" width="2" height="4" fill="#00ff00" opacity="0.3"/>
+  <rect id="combo-separator-focused" x="100" y="1214" width="2" height="12" fill="#00ff00" opacity="0.3"/>
+  <rect id="combo-separator-bottom-focused" x="100" y="1226" width="2" height="4" fill="#00ff00" opacity="0.3"/>
+  <use id="carrow-separator-top-focused" xlink:href="#combo-separator-top-focused"/>
+  <use id="carrow-separator-focused" xlink:href="#combo-separator-focused"/>
+  <use id="carrow-separator-bottom-focused" xlink:href="#combo-separator-bottom-focused"/>
+  <rect id="combo-separator-top-pressed" x="100" y="1210" width="2" height="4" fill="#00ff00" opacity="0.5"/>
+  <rect id="combo-separator-pressed" x="100" y="1214" width="2" height="12" fill="#00ff00" opacity="0.5"/>
+  <rect id="combo-separator-bottom-pressed" x="100" y="1226" width="2" height="4" fill="#00ff00" opacity="0.5"/>
+  <use id="carrow-separator-top-pressed" xlink:href="#combo-separator-top-pressed"/>
+  <use id="carrow-separator-pressed" xlink:href="#combo-separator-pressed"/>
+  <use id="carrow-separator-bottom-pressed" xlink:href="#combo-separator-bottom-pressed"/>
+  <rect id="combo-separator-top-toggled" x="100" y="1210" width="2" height="4" fill="#00ff00" opacity="0.4"/>
+  <rect id="combo-separator-toggled" x="100" y="1214" width="2" height="12" fill="#00ff00" opacity="0.4"/>
+  <rect id="combo-separator-bottom-toggled" x="100" y="1226" width="2" height="4" fill="#00ff00" opacity="0.4"/>
+  <use id="carrow-separator-top-toggled" xlink:href="#combo-separator-top-toggled"/>
+  <use id="carrow-separator-toggled" xlink:href="#combo-separator-toggled"/>
+  <use id="carrow-separator-bottom-toggled" xlink:href="#combo-separator-bottom-toggled"/>
+  <path id="itemview-disabled-inactive-topleft" d="M 35,849 A 4,4 0 0 1 39,845 V 849 H 35 Z" opacity="0"/>
+  <rect id="itemview-disabled-inactive-top" x="39" y="845" width="8" height="4" opacity="0"/>
+  <path id="itemview-disabled-inactive-topright" d="M 47,845 A 4,4 0 0 1 51,849 H 47 V 845 Z" opacity="0"/>
+  <rect id="itemview-disabled-inactive-left" x="35" y="849" width="4" height="8" opacity="0"/>
+  <rect id="itemview-disabled-inactive" x="39" y="849" width="8" height="8" opacity="0"/>
+  <rect id="itemview-disabled-inactive-right" x="47" y="849" width="4" height="8" opacity="0"/>
+  <path id="itemview-disabled-inactive-bottomleft" d="M 35,857 H 39 V 861 A 4,4 0 0 1 35,857 Z" opacity="0"/>
+  <rect id="itemview-disabled-inactive-bottom" x="39" y="857" width="8" height="4" opacity="0"/>
+  <path id="itemview-disabled-inactive-bottomright" d="M 47,857 H 51 A 4,4 0 0 1 47,861 V 857 Z" opacity="0"/>
+  <use id="dialog-normal-inactive-topleft" xlink:href="#window-normal-inactive-topleft"/>
+  <use id="dialog-normal-inactive-top" xlink:href="#window-normal-inactive-top"/>
+  <use id="dialog-normal-inactive-topright" xlink:href="#window-normal-inactive-topright"/>
+  <use id="dialog-normal-inactive-left" xlink:href="#window-normal-inactive-left"/>
+  <use id="dialog-normal-inactive" xlink:href="#window-normal-inactive"/>
+  <use id="dialog-normal-inactive-right" xlink:href="#window-normal-inactive-right"/>
+  <use id="dialog-normal-inactive-bottomleft" xlink:href="#window-normal-inactive-bottomleft"/>
+  <use id="dialog-normal-inactive-bottom" xlink:href="#window-normal-inactive-bottom"/>
+  <use id="dialog-normal-inactive-bottomright" xlink:href="#window-normal-inactive-bottomright"/>
+  <use id="windowtranslucent-normal-inactive-topleft" xlink:href="#window-normal-inactive-topleft"/>
+  <use id="windowtranslucent-normal-inactive-top" xlink:href="#window-normal-inactive-top"/>
+  <use id="windowtranslucent-normal-inactive-topright" xlink:href="#window-normal-inactive-topright"/>
+  <use id="windowtranslucent-normal-inactive-left" xlink:href="#window-normal-inactive-left"/>
+  <use id="windowtranslucent-normal-inactive" xlink:href="#window-normal-inactive"/>
+  <use id="windowtranslucent-normal-inactive-right" xlink:href="#window-normal-inactive-right"/>
+  <use id="windowtranslucent-normal-inactive-bottomleft" xlink:href="#window-normal-inactive-bottomleft"/>
+  <use id="windowtranslucent-normal-inactive-bottom" xlink:href="#window-normal-inactive-bottom"/>
+  <use id="windowtranslucent-normal-inactive-bottomright" xlink:href="#window-normal-inactive-bottomright"/>
+  <use id="combo-normal-inactive-topleft" xlink:href="#button-normal-inactive-topleft"/>
+  <use id="combo-normal-inactive-top" xlink:href="#button-normal-inactive-top"/>
+  <use id="combo-normal-inactive-topright" xlink:href="#button-normal-inactive-topright"/>
+  <use id="combo-normal-inactive-left" xlink:href="#button-normal-inactive-left"/>
+  <use id="combo-normal-inactive" xlink:href="#button-normal-inactive"/>
+  <use id="combo-normal-inactive-right" xlink:href="#button-normal-inactive-right"/>
+  <use id="combo-normal-inactive-bottomleft" xlink:href="#button-normal-inactive-bottomleft"/>
+  <use id="combo-normal-inactive-bottom" xlink:href="#button-normal-inactive-bottom"/>
+  <use id="combo-normal-inactive-bottomright" xlink:href="#button-normal-inactive-bottomright"/>
+  <use id="combo-toggled-inactive-topleft" xlink:href="#button-toggled-inactive-topleft"/>
+  <use id="combo-toggled-inactive-top" xlink:href="#button-toggled-inactive-top"/>
+  <use id="combo-toggled-inactive-topright" xlink:href="#button-toggled-inactive-topright"/>
+  <use id="combo-toggled-inactive-left" xlink:href="#button-toggled-inactive-left"/>
+  <use id="combo-toggled-inactive" xlink:href="#button-toggled-inactive"/>
+  <use id="combo-toggled-inactive-right" xlink:href="#button-toggled-inactive-right"/>
+  <use id="combo-toggled-inactive-bottomleft" xlink:href="#button-toggled-inactive-bottomleft"/>
+  <use id="combo-toggled-inactive-bottom" xlink:href="#button-toggled-inactive-bottom"/>
+  <use id="combo-toggled-inactive-bottomright" xlink:href="#button-toggled-inactive-bottomright"/>
+  <use id="combo-disabled-inactive-topleft" xlink:href="#button-disabled-inactive-topleft"/>
+  <use id="combo-disabled-inactive-top" xlink:href="#button-disabled-inactive-top"/>
+  <use id="combo-disabled-inactive-topright" xlink:href="#button-disabled-inactive-topright"/>
+  <use id="combo-disabled-inactive-left" xlink:href="#button-disabled-inactive-left"/>
+  <use id="combo-disabled-inactive" xlink:href="#button-disabled-inactive"/>
+  <use id="combo-disabled-inactive-right" xlink:href="#button-disabled-inactive-right"/>
+  <use id="combo-disabled-inactive-bottomleft" xlink:href="#button-disabled-inactive-bottomleft"/>
+  <use id="combo-disabled-inactive-bottom" xlink:href="#button-disabled-inactive-bottom"/>
+  <use id="combo-disabled-inactive-bottomright" xlink:href="#button-disabled-inactive-bottomright"/>
+  <use id="tbutton-normal-inactive-topleft" xlink:href="#tbutton-normal-topleft"/>
+  <use id="tbutton-normal-inactive-top" xlink:href="#tbutton-normal-top"/>
+  <use id="tbutton-normal-inactive-topright" xlink:href="#tbutton-normal-topright"/>
+  <use id="tbutton-normal-inactive-left" xlink:href="#tbutton-normal-left"/>
+  <use id="tbutton-normal-inactive" xlink:href="#tbutton-normal"/>
+  <use id="tbutton-normal-inactive-right" xlink:href="#tbutton-normal-right"/>
+  <use id="tbutton-normal-inactive-bottomleft" xlink:href="#tbutton-normal-bottomleft"/>
+  <use id="tbutton-normal-inactive-bottom" xlink:href="#tbutton-normal-bottom"/>
+  <use id="tbutton-normal-inactive-bottomright" xlink:href="#tbutton-normal-bottomright"/>
+  <use id="tbutton-toggled-inactive-topleft" xlink:href="#button-toggled-inactive-topleft"/>
+  <use id="tbutton-toggled-inactive-top" xlink:href="#button-toggled-inactive-top"/>
+  <use id="tbutton-toggled-inactive-topright" xlink:href="#button-toggled-inactive-topright"/>
+  <use id="tbutton-toggled-inactive-left" xlink:href="#button-toggled-inactive-left"/>
+  <use id="tbutton-toggled-inactive" xlink:href="#button-toggled-inactive"/>
+  <use id="tbutton-toggled-inactive-right" xlink:href="#button-toggled-inactive-right"/>
+  <use id="tbutton-toggled-inactive-bottomleft" xlink:href="#button-toggled-inactive-bottomleft"/>
+  <use id="tbutton-toggled-inactive-bottom" xlink:href="#button-toggled-inactive-bottom"/>
+  <use id="tbutton-toggled-inactive-bottomright" xlink:href="#button-toggled-inactive-bottomright"/>
+  <use id="tbutton-disabled-inactive-topleft" xlink:href="#tbutton-disabled-topleft"/>
+  <use id="tbutton-disabled-inactive-top" xlink:href="#tbutton-disabled-top"/>
+  <use id="tbutton-disabled-inactive-topright" xlink:href="#tbutton-disabled-topright"/>
+  <use id="tbutton-disabled-inactive-left" xlink:href="#tbutton-disabled-left"/>
+  <use id="tbutton-disabled-inactive" xlink:href="#tbutton-disabled"/>
+  <use id="tbutton-disabled-inactive-right" xlink:href="#tbutton-disabled-right"/>
+  <use id="tbutton-disabled-inactive-bottomleft" xlink:href="#tbutton-disabled-bottomleft"/>
+  <use id="tbutton-disabled-inactive-bottom" xlink:href="#tbutton-disabled-bottom"/>
+  <use id="tbutton-disabled-inactive-bottomright" xlink:href="#tbutton-disabled-bottomright"/>
+  <use id="lineedit-normal-inactive-topleft" xlink:href="#lineedit-normal-topleft"/>
+  <use id="lineedit-normal-inactive-top" xlink:href="#lineedit-normal-top"/>
+  <use id="lineedit-normal-inactive-topright" xlink:href="#lineedit-normal-topright"/>
+  <use id="lineedit-normal-inactive-left" xlink:href="#lineedit-normal-left"/>
+  <use id="lineedit-normal-inactive" xlink:href="#lineedit-normal"/>
+  <use id="lineedit-normal-inactive-right" xlink:href="#lineedit-normal-right"/>
+  <use id="lineedit-normal-inactive-bottomleft" xlink:href="#lineedit-normal-bottomleft"/>
+  <use id="lineedit-normal-inactive-bottom" xlink:href="#lineedit-normal-bottom"/>
+  <use id="lineedit-normal-inactive-bottomright" xlink:href="#lineedit-normal-bottomright"/>
+  <use id="lineedit-disabled-inactive-topleft" xlink:href="#lineedit-disabled-topleft"/>
+  <use id="lineedit-disabled-inactive-top" xlink:href="#lineedit-disabled-top"/>
+  <use id="lineedit-disabled-inactive-topright" xlink:href="#lineedit-disabled-topright"/>
+  <use id="lineedit-disabled-inactive-left" xlink:href="#lineedit-disabled-left"/>
+  <use id="lineedit-disabled-inactive" xlink:href="#lineedit-disabled"/>
+  <use id="lineedit-disabled-inactive-right" xlink:href="#lineedit-disabled-right"/>
+  <use id="lineedit-disabled-inactive-bottomleft" xlink:href="#lineedit-disabled-bottomleft"/>
+  <use id="lineedit-disabled-inactive-bottom" xlink:href="#lineedit-disabled-bottom"/>
+  <use id="lineedit-disabled-inactive-bottomright" xlink:href="#lineedit-disabled-bottomright"/>
+  <use id="floating-tab-normal-inactive-topleft" xlink:href="#floating-tab-normal-topleft"/>
+  <use id="floating-tab-normal-inactive-top" xlink:href="#floating-tab-normal-top"/>
+  <use id="floating-tab-normal-inactive-topright" xlink:href="#floating-tab-normal-topright"/>
+  <use id="floating-tab-normal-inactive-left" xlink:href="#floating-tab-normal-left"/>
+  <use id="floating-tab-normal-inactive" xlink:href="#floating-tab-normal"/>
+  <use id="floating-tab-normal-inactive-right" xlink:href="#floating-tab-normal-right"/>
+  <use id="floating-tab-normal-inactive-bottomleft" xlink:href="#floating-tab-normal-bottomleft"/>
+  <use id="floating-tab-normal-inactive-bottom" xlink:href="#floating-tab-normal-bottom"/>
+  <use id="floating-tab-normal-inactive-bottomright" xlink:href="#floating-tab-normal-bottomright"/>
+  <use id="floating-tab-toggled-inactive-topleft" xlink:href="#tab-toggled-inactive-topleft"/>
+  <use id="floating-tab-toggled-inactive-top" xlink:href="#tab-toggled-inactive-top"/>
+  <use id="floating-tab-toggled-inactive-topright" xlink:href="#tab-toggled-inactive-topright"/>
+  <use id="floating-tab-toggled-inactive-left" xlink:href="#tab-toggled-inactive-left"/>
+  <use id="floating-tab-toggled-inactive" xlink:href="#tab-toggled-inactive"/>
+  <use id="floating-tab-toggled-inactive-right" xlink:href="#tab-toggled-inactive-right"/>
+  <use id="floating-tab-toggled-inactive-bottomleft" xlink:href="#tab-toggled-inactive-bottomleft"/>
+  <use id="floating-tab-toggled-inactive-bottom" xlink:href="#tab-toggled-inactive-bottom"/>
+  <use id="floating-tab-toggled-inactive-bottomright" xlink:href="#tab-toggled-inactive-bottomright"/>
+  <use id="floating-tab-disabled-inactive-topleft" xlink:href="#tab-disabled-inactive-topleft"/>
+  <use id="floating-tab-disabled-inactive-top" xlink:href="#tab-disabled-inactive-top"/>
+  <use id="floating-tab-disabled-inactive-topright" xlink:href="#tab-disabled-inactive-topright"/>
+  <use id="floating-tab-disabled-inactive-left" xlink:href="#tab-disabled-inactive-left"/>
+  <use id="floating-tab-disabled-inactive" xlink:href="#tab-disabled-inactive"/>
+  <use id="floating-tab-disabled-inactive-right" xlink:href="#tab-disabled-inactive-right"/>
+  <use id="floating-tab-disabled-inactive-bottomleft" xlink:href="#tab-disabled-inactive-bottomleft"/>
+  <use id="floating-tab-disabled-inactive-bottom" xlink:href="#tab-disabled-inactive-bottom"/>
+  <use id="floating-tab-disabled-inactive-bottomright" xlink:href="#tab-disabled-inactive-bottomright"/>
 </svg>
