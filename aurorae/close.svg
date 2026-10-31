@@ -1,19 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="4" viewBox="0 0 24 4">
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="4" viewBox="0 0 20 4">
   <g id="active-center">
     <circle cx="2" cy="2" r="2" fill="#ff0000"/>
   </g>
   <g id="hover-center">
-    <circle cx="7" cy="2" r="2" fill="#ff0000"/>
-    <circle cx="7" cy="2" r="1" fill="#000000"/>
+    <circle cx="6" cy="2" r="2" fill="#ff0000"/>
+    <circle cx="6" cy="2" r="1" fill="#000000"/>
   </g>
   <g id="pressed-center">
-    <circle cx="12" cy="2" r="2" fill="#00ffff"/>
-    <circle cx="12" cy="2" r="1" fill="#ffffff"/>
+    <circle cx="10" cy="2" r="2" fill="#00ffff"/>
+    <circle cx="10" cy="2" r="1" fill="#ffffff"/>
   </g>
-  <g id="inactive-center">
-    <circle cx="17" cy="2" r="2" fill="#770000"/>
-  </g>
-  <g id="deactivated-center">
-    <circle cx="22" cy="2" r="2" fill="#3b3b3b"/>
-  </g>
+  <circle id="inactive-center" cx="14" cy="2" r="2" fill="#770000"/>
+  <circle id="deactivated-center" cx="18" cy="2" r="2" fill="#3b3b3b"/>
 </svg>

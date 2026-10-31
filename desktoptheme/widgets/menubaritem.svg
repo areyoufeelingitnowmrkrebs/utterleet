@@ -1,41 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="72" height="78" viewBox="0 0 72 78">
-  <path id="hover-topleft" d="M 6,12 A 6,6 0 0 1 12,6 H 12 V 12 H 6 Z" fill="#00ff00" opacity="0.5"/>
-  <rect id="hover-top" x="12" y="6" width="12" height="6" fill="#00ff00" opacity="0.5"/>
-  <path id="hover-topright" d="M 24,6 A 6,6 0 0 1 30,12 H 24 V 6 Z" fill="#00ff00" opacity="0.5"/>
-  <rect id="hover-left" x="6" y="12" width="6" height="12" fill="#00ff00" opacity="0.5"/>
-  <rect id="hover-center" x="12" y="12" width="12" height="12" fill="#00ff00" opacity="0.5"/>
-  <rect id="hover-right" x="24" y="12" width="6" height="12" fill="#00ff00" opacity="0.5"/>
-  <path id="hover-bottomleft" d="M 6,24 H 12 V 30 A 6,6 0 0 1 6,24 Z" fill="#00ff00" opacity="0.5"/>
-  <rect id="hover-bottom" x="12" y="24" width="12" height="6" fill="#00ff00" opacity="0.5"/>
-  <path id="hover-bottomright" d="M 24,24 H 30 A 6,6 0 0 1 24,30 V 24 Z" fill="#00ff00" opacity="0.5"/>
-  <rect id="hover-hint-top-margin" x="17" y="0" width="2" height="3" fill="#00ff00" opacity="0"/>
-  <rect id="hover-hint-bottom-margin" x="17" y="33" width="2" height="3" fill="#00ff00" opacity="0"/>
-  <rect id="hover-hint-left-margin" x="0" y="17" width="7" height="2" fill="#00ff00" opacity="0"/>
-  <rect id="hover-hint-right-margin" x="29" y="17" width="7" height="2" fill="#00ff00" opacity="0"/>
-  <path id="pressed-topleft" d="M 42,12 A 6,6 0 0 1 48,6 H 48 V 12 H 42 Z" fill="#00ff00" opacity="0.3"/>
-  <rect id="pressed-top" x="48" y="6" width="12" height="6" fill="#00ff00" opacity="0.3"/>
-  <path id="pressed-topright" d="M 60,6 A 6,6 0 0 1 66,12 H 60 V 6 Z" fill="#00ff00" opacity="0.3"/>
-  <rect id="pressed-left" x="42" y="12" width="6" height="12" fill="#00ff00" opacity="0.3"/>
-  <rect id="pressed-center" x="48" y="12" width="12" height="12" fill="#00ff00" opacity="0.3"/>
-  <rect id="pressed-right" x="60" y="12" width="6" height="12" fill="#00ff00" opacity="0.3"/>
-  <path id="pressed-bottomleft" d="M 42,24 H 48 V 30 A 6,6 0 0 1 42,24 Z" fill="#00ff00" opacity="0.3"/>
-  <rect id="pressed-bottom" x="48" y="24" width="12" height="6" fill="#00ff00" opacity="0.3"/>
-  <path id="pressed-bottomright" d="M 60,24 H 66 A 6,6 0 0 1 60,30 V 24 Z" fill="#00ff00" opacity="0.3"/>
-  <rect id="pressed-hint-top-margin" x="53" y="0" width="2" height="3" fill="#00ff00" opacity="0"/>
-  <rect id="pressed-hint-bottom-margin" x="53" y="33" width="2" height="3" fill="#00ff00" opacity="0"/>
-  <rect id="pressed-hint-left-margin" x="36" y="17" width="7" height="2" fill="#00ff00" opacity="0"/>
-  <rect id="pressed-hint-right-margin" x="65" y="17" width="7" height="2" fill="#00ff00" opacity="0"/>
-  <path id="normal-topleft" d="M 6,51 A 6,6 0 0 1 12,45 H 12 V 51 H 6 Z" fill="#000000" opacity="0"/>
-  <rect id="normal-top" x="12" y="45" width="12" height="6" fill="#000000" opacity="0"/>
-  <path id="normal-topright" d="M 24,45 A 6,6 0 0 1 30,51 H 24 V 45 Z" fill="#000000" opacity="0"/>
-  <rect id="normal-left" x="6" y="51" width="6" height="12" fill="#000000" opacity="0"/>
-  <rect id="normal-center" x="12" y="51" width="12" height="12" fill="#000000" opacity="0"/>
-  <rect id="normal-right" x="24" y="51" width="6" height="12" fill="#000000" opacity="0"/>
-  <path id="normal-bottomleft" d="M 6,63 H 12 V 69 A 6,6 0 0 1 6,63 Z" fill="#000000" opacity="0"/>
-  <rect id="normal-bottom" x="12" y="63" width="12" height="6" fill="#000000" opacity="0"/>
-  <path id="normal-bottomright" d="M 24,63 H 30 A 6,6 0 0 1 24,69 V 63 Z" fill="#000000" opacity="0"/>
-  <rect id="normal-hint-top-margin" x="17" y="39" width="2" height="3" fill="#00ff00" opacity="0"/>
-  <rect id="normal-hint-bottom-margin" x="17" y="72" width="2" height="3" fill="#00ff00" opacity="0"/>
-  <rect id="normal-hint-left-margin" x="0" y="56" width="7" height="2" fill="#00ff00" opacity="0"/>
-  <rect id="normal-hint-right-margin" x="29" y="56" width="7" height="2" fill="#00ff00" opacity="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="9" height="3" viewBox="0 0 9 3">
+  <g fill="#000000" opacity="0">
+    <path id="normal-topleft" d="M 0,1 A 1,1 0 0 1 1,0 V 1 H 0 Z"/>
+    <rect id="normal-top" x="1" y="0" width="1" height="1"/>
+    <path id="normal-topright" d="M 2,0 A 1,1 0 0 1 3,1 H 2 Z"/>
+    <rect id="normal-left" x="0" y="1" width="1" height="1"/>
+    <rect id="normal-center" x="1" y="1" width="1" height="1"/>
+    <rect id="normal-right" x="2" y="1" width="1" height="1"/>
+    <path id="normal-bottomleft" d="M 0,2 H 1 V 3 A 1,1 0 0 1 0,2 Z"/>
+    <rect id="normal-bottom" x="1" y="2" width="1" height="1"/>
+    <path id="normal-bottomright" d="M 2,2 H 3 A 1,1 0 0 1 2,3 V 2 Z"/>
+  </g>
+  <rect id="normal-hint-top-margin" x="1" y="0" width="1" height="1" opacity="0"/>
+  <rect id="normal-hint-bottom-margin" x="1" y="2" width="1" height="1" opacity="0"/>
+  <rect id="normal-hint-left-margin" x="0" y="1" width="1" height="1" opacity="0"/>
+  <rect id="normal-hint-right-margin" x="2" y="1" width="1" height="1" opacity="0"/>
+  <g fill="#00ff00" opacity="0.5">
+    <path id="hover-topleft" d="M 3,1 A 1,1 0 0 1 4,0 V 1 H 3 Z"/>
+    <rect id="hover-top" x="4" y="0" width="1" height="1"/>
+    <path id="hover-topright" d="M 5,0 A 1,1 0 0 1 6,1 H 5 Z"/>
+    <rect id="hover-left" x="3" y="1" width="1" height="1"/>
+    <rect id="hover-center" x="4" y="1" width="1" height="1"/>
+    <rect id="hover-right" x="5" y="1" width="1" height="1"/>
+    <path id="hover-bottomleft" d="M 3,2 H 4 V 3 A 1,1 0 0 1 3,2 Z"/>
+    <rect id="hover-bottom" x="4" y="2" width="1" height="1"/>
+    <path id="hover-bottomright" d="M 5,2 H 6 A 1,1 0 0 1 5,3 V 2 Z"/>
+  </g>
+  <rect id="hover-hint-top-margin" x="4" y="0" width="1" height="1" opacity="0"/>
+  <rect id="hover-hint-bottom-margin" x="4" y="2" width="1" height="1" opacity="0"/>
+  <rect id="hover-hint-left-margin" x="3" y="1" width="1" height="1" opacity="0"/>
+  <rect id="hover-hint-right-margin" x="5" y="1" width="1" height="1" opacity="0"/>
+  <g fill="#00ff00" opacity="0.3">
+    <path id="pressed-topleft" d="M 6,1 A 1,1 0 0 1 7,0 V 1 H 6 Z"/>
+    <rect id="pressed-top" x="7" y="0" width="1" height="1"/>
+    <path id="pressed-topright" d="M 8,0 A 1,1 0 0 1 9,1 H 8 Z"/>
+    <rect id="pressed-left" x="6" y="1" width="1" height="1"/>
+    <rect id="pressed-center" x="7" y="1" width="1" height="1"/>
+    <rect id="pressed-right" x="8" y="1" width="1" height="1"/>
+    <path id="pressed-bottomleft" d="M 6,2 H 7 V 3 A 1,1 0 0 1 6,2 Z"/>
+    <rect id="pressed-bottom" x="7" y="2" width="1" height="1"/>
+    <path id="pressed-bottomright" d="M 8,2 H 9 A 1,1 0 0 1 8,3 V 2 Z"/>
+  </g>
+  <rect id="pressed-hint-top-margin" x="7" y="0" width="1" height="1" opacity="0"/>
+  <rect id="pressed-hint-bottom-margin" x="7" y="2" width="1" height="1" opacity="0"/>
+  <rect id="pressed-hint-left-margin" x="6" y="1" width="1" height="1" opacity="0"/>
+  <rect id="pressed-hint-right-margin" x="8" y="1" width="1" height="1" opacity="0"/>
 </svg>

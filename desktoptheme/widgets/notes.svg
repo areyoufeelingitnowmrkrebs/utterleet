@@ -1,34 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="16" viewBox="0 0 32 16">
   <g id="black-notes">
-    <rect x="0" y="0" width="64" height="64" opacity="0"/>
-    <rect x="2" y="2" width="60" height="60" rx="8" ry="8" fill="#000000" opacity="0.1"/>
+    <rect x="0" y="0" width="8" height="8" rx="1" fill="#000000" opacity="0.1"/>
   </g>
-  <g id="white-notes" transform="translate(64,0)">
-    <rect x="0" y="0" width="64" height="64" opacity="0"/>
-    <rect x="2" y="2" width="60" height="60" rx="8" ry="8" fill="#ffffff" opacity="0.2"/>
+  <g id="white-notes" transform="translate(8,0)">
+    <rect x="0" y="0" width="8" height="8" rx="1" fill="#ffffff" opacity="0.2"/>
   </g>
-  <g id="yellow-notes" transform="translate(128,0)">
-    <rect x="0" y="0" width="64" height="64" opacity="0"/>
-    <rect x="2" y="2" width="60" height="60" rx="8" ry="8" fill="#ffff00" opacity="0.2"/>
+  <g id="yellow-notes" transform="translate(16,0)">
+    <rect x="0" y="0" width="8" height="8" rx="1" fill="#ffff00" opacity="0.2"/>
   </g>
-  <g id="red-notes" transform="translate(192,0)">
-    <rect x="0" y="0" width="64" height="64" opacity="0"/>
-    <rect x="2" y="2" width="60" height="60" rx="8" ry="8" fill="#ff0000" opacity="0.2"/>
+  <g id="red-notes" transform="translate(24,0)">
+    <rect x="0" y="0" width="8" height="8" rx="1" fill="#ff0000" opacity="0.2"/>
   </g>
-  <g id="orange-notes" transform="translate(0,64)">
-    <rect x="0" y="0" width="64" height="64" opacity="0"/>
-    <rect x="2" y="2" width="60" height="60" rx="8" ry="8" fill="#ff8000" opacity="0.2"/>
+  <g id="orange-notes" transform="translate(0,8)">
+    <rect x="0" y="0" width="8" height="8" rx="1" fill="#ff8000" opacity="0.2"/>
   </g>
-  <g id="green-notes" transform="translate(64,64)">
-    <rect x="0" y="0" width="64" height="64" opacity="0"/>
-    <rect x="2" y="2" width="60" height="60" rx="8" ry="8" fill="#00ff00" opacity="0.2"/>
+  <g id="green-notes" transform="translate(8,8)">
+    <rect x="0" y="0" width="8" height="8" rx="1" fill="#00ff00" opacity="0.2"/>
   </g>
-  <g id="blue-notes" transform="translate(128,64)">
-    <rect x="0" y="0" width="64" height="64" opacity="0"/>
-    <rect x="2" y="2" width="60" height="60" rx="8" ry="8" fill="#0000ff" opacity="0.2"/>
+  <g id="blue-notes" transform="translate(16,8)">
+    <rect x="0" y="0" width="8" height="8" rx="1" fill="#0000ff" opacity="0.2"/>
   </g>
-  <g id="pink-notes" transform="translate(192,64)">
-    <rect x="0" y="0" width="64" height="64" opacity="0"/>
-    <rect x="2" y="2" width="60" height="60" rx="8" ry="8" fill="#ff00ff" opacity="0.2"/>
+  <g id="pink-notes" transform="translate(24,8)">
+    <rect x="0" y="0" width="8" height="8" rx="1" fill="#ff00ff" opacity="0.2"/>
   </g>
 </svg>

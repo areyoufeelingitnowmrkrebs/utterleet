@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="136" viewBox="0 0 200 136">
-  <rect id="hint-rotation-angle" x="0" y="122" width="14" height="14" fill="#00ff00" opacity="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="158" height="136" viewBox="0 0 158 136">
+  <rect id="hint-rotation-angle" x="136" y="38" width="1" height="1" fill="#00ff00" opacity="0"/>
   <g id="stopped">
     <rect x="0" y="0" width="136" height="136" fill="none"/>
     <circle cx="40" cy="68" r="5" fill="#ff0000" opacity="0.9"/>
@@ -10,12 +10,12 @@
     <rect x="0" y="0" width="136" height="136" fill="none"/>
     <path d="M 68,7 A 61,61 0 1 0 129,68 H 123 A 55,55 0 1 1 68,13 Z" fill="#00ff00"/>
   </g>
-  <g id="22-22-busywidget" transform="translate(144,36)">
+  <g id="22-22-busywidget" transform="translate(136,0)">
     <rect x="0" y="0" width="22" height="22" fill="none"/>
     <path d="M 11,1 A 10,10 0 1 0 21,11 H 19 A 8,8 0 1 1 11,3 Z" fill="#00ff00"/>
   </g>
-  <g id="16-16-busywidget" transform="translate(147,76)">
+  <g id="16-16-busywidget" transform="translate(136,22)">
     <rect x="0" y="0" width="16" height="16" fill="none"/>
-    <path d="M 8,1 A 7,7 0 1 0 15,8 H 13.5 A 5.5,5.5 0 1 1 8,2.5 Z" fill="#00ff00"/>
+    <path d="M 8,1 A 7,7 0 1 0 15,8 H 13 A 5,5 0 1 1 8,3 Z" fill="#00ff00"/>
   </g>
 </svg>
