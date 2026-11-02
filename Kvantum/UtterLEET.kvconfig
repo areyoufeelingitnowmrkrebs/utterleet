@@ -62,11 +62,11 @@ contrast=1.00
 dialog_button_layout=0
 intensity=1.00
 menu_blur_radius=4
-menu_shadow_depth=8
+menu_shadow_depth=0
 saturation=1.00
-shadowless_popup=false
+shadowless_popup=true
 tooltip_blur_radius=4
-tooltip_shadow_depth=8
+tooltip_shadow_depth=0
 
 [GeneralColors]
 window.color=#1a000000
