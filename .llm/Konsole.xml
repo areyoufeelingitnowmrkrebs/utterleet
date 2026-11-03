@@ -1,0 +1,279 @@
+<Konsole>
+<file_contracts>
+<colorscheme_file path="~/.local/share/konsole/$THEME.colorscheme" system_path="/usr/share/konsole/$THEME.colorscheme" format="INI" description="Defines 30-slot terminal color palette, canvas opacity, KWin blur request, wallpaper compositing geometry, and per-session HSLuv randomization." />
+<profile_file path="~/.local/share/konsole/$PROFILE.profile" system_path="/usr/share/konsole/$PROFILE.profile" format="INI" linkage_key="[Appearance] ColorScheme=$THEME" description="Defines session visual styling including active colorscheme link, cursor geometry and colors, monospaced font metrics, ligature and BiDi text shaping, active pane border, inactive dimming, semantic shell overlays, tab title formats, and tab accent colors." />
+<tabbar_stylesheet path="~/.local/share/konsole/$STYLE.css" config_reference="konsolerc -> [TabBar] TabBarUserStyleSheetFile" format="QSS" description="User-defined Qt Style Sheet loaded by Konsole to override internal QTabBar widget styling." />
+<window_config path="~/.config/konsolerc" format="INI" linkage_key="[Desktop Entry] DefaultProfile=$PROFILE.profile" description="Global application configuration governing default session profile, KColorScheme chrome override, frameless window mode, tab bar geometry, path abbreviation, and split-view header and handle metrics." />
+</file_contracts>
+<inheritance_rules>
+<palette_slot_fallbacks total_slots="30" tiers="Base (0..9), Intense (10..19), Faint (20..29)">
+<rule id="base_tier_missing_or_invalid_color" target_slots="0..9" condition="Any Base palette section (indices 0..9) is absent, omits 'Color' key, or contains an unparseable color string" fallback="Slot built-in default_rgb defined in palette_table." />
+<rule id="intense_and_faint_tier_missing_section" target_slots="10..29" condition="Any Intense (indices 10..19) or Faint (indices 20..29) INI section group header is absent from .colorscheme file" fallback="Reads Base section group (index % 10) from the same .colorscheme file ([ForegroundIntense]/[ForegroundFaint] -> [Foreground]; [BackgroundIntense]/[BackgroundFaint] -> [Background]; [ColorXIntense]/[ColorXFaint] -> [ColorX]); if Base 'Color' is also missing or invalid, falls back to target slot default_rgb (10..29)." />
+<rule id="intense_and_faint_tier_present_section_missing_color" target_slots="10..29" condition="Any Intense (indices 10..19) or Faint (indices 20..29) INI section group header is present in .colorscheme file, but omits 'Color' key or contains an unparseable color string" fallback="Slot built-in default_rgb (indices 10..29) defined in palette_table (does not fall back to index % 10); omitted Random*Range keys default to 0.0." />
+<rule id="missing_file" condition="Referenced .colorscheme file cannot be found or read" fallback="Built-in hardcoded fallback table (Black #000000 on White #FFFFFF defined in palette_table default_rgb; distinct from shipped Breeze.colorscheme which uses #FCFCFC on #232627)." />
+</palette_slot_fallbacks>
+<profile_inheritance condition="Profile specifies Parent key in [General]" fallback="Keys omitted in child profile inherit recursively from Parent profile up to built-in fallback profile (Parent=FALLBACK/)." />
+</inheritance_rules>
+<configuration_schema>
+<colorscheme_general file="$THEME.colorscheme" section="[General]">
+<key name="Description" type="string" default="Un-named Color Scheme" description="Human-readable display name of the color scheme." />
+<key name="Opacity" type="float" min="0.0" max="1.0" default="1.0" description="Terminal canvas background alpha multiplier (0.0=fully transparent, 1.0=opaque)." />
+<key name="Blur" type="bool" default="false" description="Requests KWin background blur effect behind translucent terminal viewport when Opacity &lt; 1.0." />
+<key name="Wallpaper" type="string" default="" description="Absolute filesystem path to background image composited behind terminal text." />
+<key name="FillStyle" type="enum" allowed_values="Tile, Stretch, Crop, Adapt, NoScaling" default="Tile" description="Scaling and aspect-ratio projection mode for Wallpaper." />
+<key name="WallpaperFlipType" type="enum" allowed_values="NoFlip, Horizontal, Vertical, Both" default="NoFlip" description="Mirror reflection transform applied to Wallpaper image prior to FillStyle scaling." />
+<key name="Anchor" type="point" format="Ax,Ay" min="0.0,0.0" max="1.0,1.0" default="0.5,0.5" description="Normalized horizontal and vertical anchor coordinates for Wallpaper alignment (0.0,0.0=top-left, 0.5,0.5=center, 1.0,1.0=bottom-right)." />
+<key name="WallpaperOpacity" type="float" min="0.0" max="1.0" default="1.0" description="Alpha multiplier applied when drawing Wallpaper over [Background] base fill." />
+<key name="ColorRandomization" type="bool" default="false" description="Enables per-session HSLuv color perturbation for palette slots with non-zero Random*Range keys." />
+</colorscheme_general>
+<colorscheme_palette_group file="$THEME.colorscheme" scope="All 30 palette sections">
+<key name="Color" type="color" format="R,G,B (canonical, 0..255 integers) or #RRGGBB hex" default="slot default_rgb" description="Base sRGB color assigned to the palette slot." />
+<key name="RandomHueRange" type="float" unit="deg" min="0.0" max="360.0" default="0.0" description="HSLuv hue perturbation span centered on base hue." />
+<key name="RandomSaturationRange" type="float" unit="%" min="0.0" max="100.0" default="0.0" description="HSLuv saturation perturbation span centered on base saturation." />
+<key name="RandomLightnessRange" type="float" unit="%" min="0.0" max="100.0" default="0.0" description="HSLuv lightness perturbation span centered on base lightness." />
+</colorscheme_palette_group>
+<palette_table total_slots="30">
+<tier name="Base" index_range="0..9" usage="Standard SGR 30..37 / 40..47 / 39 / 49, 256-color indices 0..7 (slots 2..9), SGR 1 bold when BoldIntense=false, and OSC 133 semantic user input.">
+<slot index="0" section="[Foreground]" role="Default text foreground (SGR 39)" default_rgb="0,0,0" default_hex="#000000" />
+<slot index="1" section="[Background]" role="Default canvas background (SGR 49)" default_rgb="255,255,255" default_hex="#FFFFFF" />
+<slot index="2" section="[Color0]" role="ANSI Black (SGR 30/40, 256-idx 0)" default_rgb="0,0,0" default_hex="#000000" />
+<slot index="3" section="[Color1]" role="ANSI Red (SGR 31/41, 256-idx 1)" default_rgb="178,24,24" default_hex="#B21818" />
+<slot index="4" section="[Color2]" role="ANSI Green (SGR 32/42, 256-idx 2)" default_rgb="24,178,24" default_hex="#18B218" />
+<slot index="5" section="[Color3]" role="ANSI Yellow/Brown (SGR 33/43, 256-idx 3)" default_rgb="178,104,24" default_hex="#B26818" />
+<slot index="6" section="[Color4]" role="ANSI Blue (SGR 34/44, 256-idx 4)" default_rgb="24,24,178" default_hex="#1818B2" />
+<slot index="7" section="[Color5]" role="ANSI Magenta (SGR 35/45, 256-idx 5)" default_rgb="178,24,178" default_hex="#B218B2" />
+<slot index="8" section="[Color6]" role="ANSI Cyan (SGR 36/46, 256-idx 6)" default_rgb="24,178,178" default_hex="#18B2B2" />
+<slot index="9" section="[Color7]" role="ANSI White/Light Gray (SGR 37/47, 256-idx 7)" default_rgb="178,178,178" default_hex="#B2B2B2" />
+</tier>
+<tier name="Intense" index_range="10..19" usage="Aixterm bright SGR 90..97 / 100..107, 256-color indices 8..15 (slots 12..19), SGR 1 bold when BoldIntense=true, and OSC 133 semantic command output.">
+<slot index="10" section="[ForegroundIntense]" role="Intense/bold text foreground" default_rgb="0,0,0" default_hex="#000000" />
+<slot index="11" section="[BackgroundIntense]" role="Intense canvas background" default_rgb="255,255,255" default_hex="#FFFFFF" />
+<slot index="12" section="[Color0Intense]" role="Bright Black / Dark Gray (SGR 90/100, 256-idx 8)" default_rgb="104,104,104" default_hex="#686868" />
+<slot index="13" section="[Color1Intense]" role="Bright Red (SGR 91/101, 256-idx 9)" default_rgb="255,84,84" default_hex="#FF5454" />
+<slot index="14" section="[Color2Intense]" role="Bright Green (SGR 92/102, 256-idx 10)" default_rgb="84,255,84" default_hex="#54FF54" />
+<slot index="15" section="[Color3Intense]" role="Bright Yellow (SGR 93/103, 256-idx 11)" default_rgb="255,255,84" default_hex="#FFFF54" />
+<slot index="16" section="[Color4Intense]" role="Bright Blue (SGR 94/104, 256-idx 12)" default_rgb="84,84,255" default_hex="#5454FF" />
+<slot index="17" section="[Color5Intense]" role="Bright Magenta (SGR 95/105, 256-idx 13)" default_rgb="255,84,255" default_hex="#FF54FF" />
+<slot index="18" section="[Color6Intense]" role="Bright Cyan (SGR 96/106, 256-idx 14)" default_rgb="84,255,255" default_hex="#54FFFF" />
+<slot index="19" section="[Color7Intense]" role="Bright White (SGR 97/107, 256-idx 15)" default_rgb="255,255,255" default_hex="#FFFFFF" />
+</tier>
+<tier name="Faint" index_range="20..29" usage="SGR 2 faint/dim attribute and OSC 133 semantic shell prompts.">
+<slot index="20" section="[ForegroundFaint]" role="Faint/dim text foreground (SGR 2)" default_rgb="0,0,0" default_hex="#000000" />
+<slot index="21" section="[BackgroundFaint]" role="Faint/dim canvas background" default_rgb="255,255,255" default_hex="#FFFFFF" />
+<slot index="22" section="[Color0Faint]" role="Dim Black (SGR 2 + 30/40)" default_rgb="0,0,0" default_hex="#000000" />
+<slot index="23" section="[Color1Faint]" role="Dim Red (SGR 2 + 31/41)" default_rgb="101,0,0" default_hex="#650000" />
+<slot index="24" section="[Color2Faint]" role="Dim Green (SGR 2 + 32/42)" default_rgb="0,101,0" default_hex="#006500" />
+<slot index="25" section="[Color3Faint]" role="Dim Yellow (SGR 2 + 33/43)" default_rgb="101,94,0" default_hex="#655E00" />
+<slot index="26" section="[Color4Faint]" role="Dim Blue (SGR 2 + 34/44)" default_rgb="0,0,101" default_hex="#000065" />
+<slot index="27" section="[Color5Faint]" role="Dim Magenta (SGR 2 + 35/45)" default_rgb="101,0,101" default_hex="#650065" />
+<slot index="28" section="[Color6Faint]" role="Dim Cyan (SGR 2 + 36/46)" default_rgb="0,101,101" default_hex="#006565" />
+<slot index="29" section="[Color7Faint]" role="Dim White (SGR 2 + 37/47)" default_rgb="101,101,101" default_hex="#656565" />
+</tier>
+</palette_table>
+<profile_visual_keys file="$PROFILE.profile">
+<section name="[Appearance]">
+<key name="ColorScheme" type="string" default="Breeze" description="Base filename of $THEME.colorscheme (without extension) applied to the terminal viewport." />
+<key name="AntiAliasFonts" type="bool" default="true" description="Enables subpixel or grayscale anti-aliasing during glyph rasterization." />
+<key name="BoldIntense" type="bool" default="true" description="Controls whether SGR 1 (bold) shifts color lookup from Base (slots 0..9) to Intense (slots 10..19) in addition to applying bold font weight." />
+<key name="InvertSelectionColors" type="bool" default="false" description="When false, text selection swaps cell foreground and background colors; when true, bitwise-inverts cell RGB channels (255 - C)." />
+<key name="TabColor" type="color" format="#RRGGBB, R,G,B, or 'invalid'" default="invalid" description="Persistent user accent color painted on the tab associated with this profile ('invalid' disables custom tab accent)." />
+<key name="TabActivityColor" type="color" format="#RRGGBB, R,G,B, or 'invalid'" default="invalid" description="Accent color painted on the tab when background activity is detected in the session ('invalid' disables activity accent)." />
+<key name="DimWhenInactive" type="bool" default="false" description="Composites a translucent black dimming overlay over the viewport when pane loses focus." />
+<key name="DimValue" type="int" min="0" max="255" default="128" description="Alpha channel (0..255) of black dimming overlay when DimWhenInactive=true." />
+<key name="BorderWhenActive" type="bool" default="false" description="Draws a 1px inner border frame around the terminal viewport when active in split-view mode." />
+<key name="FocusBorderColor" type="color" format="R,G,B or #RRGGBB" default="147,161,161" description="Color of the 1px active pane border when BorderWhenActive=true." />
+<key name="Font" type="font" format="Family,PointSize,-1,5,Weight,Italic,Underline,StrikeOut,0,0" default="Monospace,10,-1,5,50,0,0,0,0,0" description="Primary terminal font specification. Authoring any font family directly in INI bypasses the GUI monospaced-only filter." />
+<key name="EmojiFont" type="font" default="" fallback="Profile Font -> System emoji font" description="Dedicated override font specification used to rasterize Unicode Emoji codepoints." />
+<key name="LineSpacing" type="int" unit="px" min="0" max="20" default="0" description="Extra vertical pixel height added to each character cell row." />
+<key name="UseFontLineChararacters" type="bool" default="false" description="Mandatory 'Chararacters' spelling in INI file. When false, draws box-drawing, block, braille, and legacy computing glyphs (U+2500..U+259F, U+2800..U+28FF, U+1FB00..U+1FBFF) mathematically for pixel-aligned cell joins; when true, rasterizes font glyphs." />
+<key name="WordMode" type="bool" default="false" description="Renders space-delimited character runs as unified strings rather than single cells (spaces always break strings), enabling contextual glyph shaping and ligatures." />
+<key name="WordModeAttr" type="bool" default="true" description="When WordMode=true, defers mid-word SGR attribute changes until word boundaries; when false, attribute changes split words." />
+<key name="WordModeAscii" type="bool" default="true" description="Groups contiguous ASCII characters into words when WordMode=true to enable programming font ligatures." />
+<key name="WordModeBrahmic" type="bool" default="true" description="Groups Brahmic script codepoints into words when WordMode=true for connected conjunct shaping." />
+<key name="FontHinting" type="bool" default="false" description="Applies full glyph hinting when true to prevent character width or height drift in WordMode; uses system default hinting when false." />
+<key name="IgnoreWcWidth" type="bool" default="false" description="Uses Unicode standard character widths instead of system wcwidth tables for ambiguous zero-width codepoints (U+00AD soft hyphen renders width 0 instead of 1)." />
+</section>
+<section name="[General]">
+<key name="Name" type="string" default="Shell" description="Unique display name and menu identifier of the profile." />
+<key name="Parent" type="string" default="FALLBACK/" description="Parent profile name or 'FALLBACK/' from which unspecified keys inherit." />
+<key name="Icon" type="string" default="utilities-terminal" description="Freedesktop icon name rendered inside the session tab and profile menus." />
+<key name="TerminalColumns" type="int" unit="cells" min="1" max="999" default="110" description="Initial horizontal character grid column count when SaveGeometryOnExit=false." />
+<key name="TerminalRows" type="int" unit="cells" min="1" max="999" default="28" description="Initial vertical character grid row count when SaveGeometryOnExit=false." />
+<key name="TerminalMargin" type="int" unit="px" min="0" max="50" default="1" description="Inner pixel padding between viewport edge and character cell grid." />
+<key name="TerminalCenter" type="bool" default="false" description="Centers character grid within viewport when window pixel dimensions are not exact multiples of cell size." />
+<key name="SemanticHints" type="enum_int" allowed_values="0 (Never), 1 (WhenURLHints), 2 (Always)" default="1" description="Draws 1px horizontal divider line above shell prompts and enforces 3-tier semantic palette partitioning (1=active while URL-hint modifiers are held)." />
+<key name="LineNumbers" type="enum_int" allowed_values="0 (Never), 1 (WhenURLHints), 2 (Always)" default="0" description="Renders right-aligned red (#FF0000) sequential line numbers overlay from top of scrollback." />
+<key name="ErrorBars" type="enum_int" allowed_values="0 (Never), 1 (WhenURLHints), 2 (Always)" default="2" description="Draws 4px left-edge red indicator bar beside input and output of commands exiting with non-zero status." />
+<key name="ErrorBackground" type="enum_int" allowed_values="0 (Never), 1 (WhenURLHints), 2 (Always)" default="0" description="Composites translucent red background tint behind input and output of commands exiting with non-zero status." />
+<key name="AlternatingBars" type="enum_int" allowed_values="0 (Never), 1 (WhenURLHints), 2 (Always)" default="0" description="Draws 4px left-edge gray indicator bar beside every second command execution block." />
+<key name="AlternatingBackground" type="enum_int" allowed_values="0 (Never), 1 (WhenURLHints), 2 (Always)" default="0" description="Composites translucent gray background tint behind every second command execution block." />
+</section>
+<section name="[Cursor Options]">
+<key name="CursorShape" type="enum_int" allowed_values="0 (Block), 1 (IBeam), 2 (Underline)" default="0" description="Geometric shape of the terminal text cursor." />
+<key name="UseCustomCursorColor" type="bool" default="false" description="When false, cursor inverts underlying cell foreground and background; when true, uses CustomCursorColor and CustomCursorTextColor." />
+<key name="CustomCursorColor" type="color" format="R,G,B or #RRGGBB" default="255,255,255" description="Cursor fill or stroke color when UseCustomCursorColor=true." />
+<key name="CustomCursorTextColor" type="color" format="R,G,B or #RRGGBB" default="0,0,0" description="Character glyph color inside focused Block cursor when UseCustomCursorColor=true." />
+</section>
+<section name="[Terminal Features]">
+<key name="BidiRenderingEnabled" type="bool" default="true" description="Enables Unicode Bi-Directional (RTL) glyph reordering for Arabic and Hebrew scripts." />
+<key name="BidiLineLTR" type="bool" default="true" description="Forces global Left-To-Right base direction across all lines when true; when false, each line's direction is determined by its first character with strong Unicode directionality." />
+<key name="BidiTableDirOverride" type="bool" default="true" description="Treats graphic box-drawing and table characters as strong LTR characters during BiDi layout." />
+<key name="BlinkingCursorEnabled" type="bool" default="false" description="Enables temporal blinking animation of the terminal cursor." />
+<key name="BlinkingTextEnabled" type="bool" default="true" description="Enables temporal blinking animation for cells styled with SGR 5." />
+<key name="BellMode" type="enum_int" allowed_values="0 (SystemBeepBell), 1 (NotifyBell), 2 (VisualBell), 3 (NoBell)" default="1" description="When set to 2 (VisualBell), bell events transiently invert terminal viewport colors." />
+<key name="VerticalLine" type="bool" default="false" description="Renders a 1px vertical column guide line across the terminal viewport." />
+<key name="VerticalLineAtChar" type="int" min="1" max="999" default="80" description="Character column index where the 1px vertical guide line is positioned." />
+</section>
+<section name="[Scrolling]">
+<key name="ScrollBarPosition" type="enum_int" allowed_values="0 (Left), 1 (Right), 2 (Hidden)" default="1" description="Edge placement or suppression of the terminal scrollbar." />
+<key name="HighlightScrolledLines" type="bool" default="true" description="Renders a narrow vertical highlight bar along the scrollbar edge marking newly scrolled output lines." />
+</section>
+<section name="[Interaction Options]">
+<key name="UnderlineLinksEnabled" type="bool" default="true" description="Draws a 1px underline beneath hovered URI strings." />
+<key name="UnderlineFilesEnabled" type="bool" default="false" description="Draws a 1px underline beneath hovered local file paths; required to trigger hover image thumbnails." />
+<key name="ColorFilterEnabled" type="bool" default="true" description="Draws a 1px underline beneath hovered color literals (#RRGGBB, rgb()) and displays a floating color swatch popup." />
+</section>
+<section name="[Tabs]">
+<key name="LocalTabTitleFormat" type="string" default="%d : %n" tokens="%n (program name), %d (short cwd), %D (full cwd), %h (local short host), %u (username), %B (Bourne prompt sigil '$' or '#'), %w (shell window title), %# (session number)" description="Template string determining rendered text width and label of local session tabs." />
+<key name="RemoteTabTitleFormat" type="string" default="(%u) %H" tokens="%c (remote program), %h (remote short host), %H (remote full host), %u (username), %U (username@ if set), %w (shell window title), %# (session number)" description="Template string determining rendered text width and label of remote SSH/Telnet session tabs." />
+</section>
+</profile_visual_keys>
+<window_visual_keys file="konsolerc">
+<section name="[Desktop Entry]">
+<key name="DefaultProfile" type="string" default="" example="$PROFILE.profile" description="Filename of the default session profile (relative to ~/.local/share/konsole/ or /usr/share/konsole/) loaded on startup." />
+</section>
+<section name="[UiSettings]">
+<key name="ColorScheme" type="string" default="" description="Overrides system KColorScheme for Konsole outer widget chrome (menubar, toolbars, tab bar, statusbar, split headers, dialogs)." />
+</section>
+<section name="[KonsoleWindow]">
+<key name="RemoveWindowTitleBarAndFrame" type="bool" default="false" description="Removes KWin Aurorae or Breeze window titlebar and outer frame border." />
+<key name="ShowWindowTitleOnTitleBar" type="bool" default="true" description="Displays active session dynamic window title in the outer window titlebar." />
+<key name="ShowMenuBarByDefault" type="bool" default="true" description="Controls default visibility of the top menubar." />
+<key name="SaveGeometryOnExit" type="bool" default="true" description="Restores previous window pixel dimensions on launch when true; sizes window from profile TerminalColumns and TerminalRows when false." />
+</section>
+<section name="[TabBar]">
+<key name="TabBarVisibility" type="enum" allowed_values="AlwaysShowTabBar (0), ShowTabBarWhenNeeded (1), AlwaysHideTabBar (2)" default="ShowTabBarWhenNeeded" description="Visibility policy for the tab bar strip." />
+<key name="TabBarPosition" type="enum" allowed_values="Top (0), Bottom (1)" default="Bottom" description="Vertical placement of the tab bar relative to terminal viewport." />
+<key name="NewTabBehavior" type="enum" allowed_values="PutNewTabAtTheEnd (0), PutNewTabAfterCurrentTab (1)" default="PutNewTabAtTheEnd" description="Insertion index policy for newly spawned tabs, governing :first and :last QSS pseudo-state assignment." />
+<key name="ExpandTabWidth" type="bool" default="false" description="When true, tabs expand equally to fill window width; when false, tabs apply compact QSS sizing (min-width: 2em; max-width: 25em)." />
+<key name="NewTabButton" type="bool" default="false" description="Renders a '+' new-tab button inside the tab bar strip." />
+<key name="CloseTabButton" type="enum" allowed_values="OnEachTab (0), OnTabBar (1), None (2)" default="OnEachTab" description="Placement of tab close buttons." />
+<key name="TabBarUseUserStyleSheet" type="bool" default="false" description="Enables loading custom QSS stylesheet from TabBarUserStyleSheetFile." />
+<key name="TabBarUserStyleSheetFile" type="url" format="file:///absolute/path/to/$STYLE.css (or TabBarUserStyleSheetFile[$e]=file://$HOME/.local/share/konsole/$STYLE.css)" default="" description="Local file:// URL to custom .css stylesheet applied to QTabBar. Mandatory 'file://' scheme: bare paths without 'file://' fail local-file URL validation and are silently ignored." />
+</section>
+<section name="[SplitView]">
+<key name="SplitViewVisibility" type="enum" allowed_values="AlwaysShowSplitHeader (0), ShowSplitHeaderWhenNeeded (1), AlwaysHideSplitHeader (2)" default="ShowSplitHeaderWhenNeeded" description="Visibility policy for top header bars in split-pane views." />
+<key name="SplitDragHandleSize" type="enum" allowed_values="SplitDragHandleSmall (0 -> 1px), SplitDragHandleMedium (1 -> 5px), SplitDragHandleLarge (2 -> 10px)" default="SplitDragHandleSmall" description="Pixel thickness of splitter divider handles between split panes." />
+</section>
+<section name="[SearchSettings]">
+<key name="SearchHighlightMatches" type="bool" default="true" description="Renders high-contrast highlight boxes behind all active search query matches in the viewport." />
+</section>
+<section name="[ThumbnailsSettings]">
+<key name="EnableThumbnails" type="bool" default="true" description="Enables floating image preview popups when hovering underlined file paths." />
+<key name="ThumbnailSize" type="int" unit="px" min="50" max="500" default="250" description="Maximum bounding pixel dimension (width and height) of hover thumbnail popups." />
+</section>
+<section name="[ProcessInfo]">
+<key name="CommonDirNames" type="string_list" format="name1,name2,name3" default="" description="Comma-separated directory names abbreviated to their first character when expanding %d in tab titles (e.g., '/path/to/konsole/src' -> 'konsole/s' when 'src' is listed)." />
+</section>
+</window_visual_keys>
+</configuration_schema>
+<stylesheet_schema target_widget="QTabBar">
+<builtin_baseline condition="ExpandTabWidth=false" rule="QTabBar::tab { min-width: 2em; max-width: 25em; }" description="Internal baseline QSS rule injected by Konsole prior to cascading TabBarUserStyleSheetFile." />
+<selectors>
+<selector syntax="QTabBar" role="Outer tab bar strip container." />
+<selector syntax="QTabBar::tab" role="Base styling for all tabs." />
+<selector syntax="QTabBar::tab:selected" alternate_syntax="QTabBar::tab::selected" role="Active focused tab (both single-colon and double-colon syntaxes are valid in Konsole QSS)." />
+<selector syntax="QTabBar::tab:!selected" role="Inactive background tabs." />
+<selector syntax="QTabBar::tab:hover" role="Mouse-hovered tab." />
+<selector syntax="QTabBar::tab:selected:hover" role="Mouse-hovered active tab." />
+<selector syntax="QTabBar::tab:first" role="First tab in strip." />
+<selector syntax="QTabBar::tab:last" role="Last tab in strip." />
+<selector syntax="QTabBar::tab:only-one" role="Sole tab when TabBarVisibility=AlwaysShowTabBar." />
+<selector syntax="QTabBar::close-button" role="Per-tab close button subcontrol when CloseTabButton=OnEachTab." />
+<selector syntax="QTabBar::scroller" role="Overflow scroll button container." />
+<selector syntax="QTabBar QToolButton" role="Scroll arrow buttons and NewTabButton '+' control inside tab strip." />
+</selectors>
+<properties>
+<property name="background" type="color_or_gradient" example="#999999 or rgba(255, 255, 255, 0.1)" description="Tab fill color or qlineargradient. Solid colors override native widget painter; translucent rgba() preserves visibility of profile TabColor and TabActivityColor accents." />
+<property name="color" type="color" example="red or #EFF0F1" description="Tab title text foreground color." />
+<property name="min-width" type="length" unit="px or em" example="100px" description="Minimum horizontal width of matching tabs (overrides 2em baseline)." />
+<property name="max-width" type="length" unit="px or em" example="200px" description="Maximum horizontal width of matching tabs before eliding title text (overrides 25em baseline)." />
+<property name="padding" type="box_lengths" unit="px" example="4px 8px" description="Internal padding between tab border and icon/title text." />
+<property name="margin" type="box_lengths" unit="px" example="0px 2px" description="External spacing around individual tabs." />
+<property name="border" type="border_shorthand" example="1px solid #3DAEE9" description="Tab perimeter border stroke; commonly used with border-bottom or border-top to indicate active tab." />
+<property name="border-radius" type="length" unit="px" example="4px" description="Corner rounding radius of tab box." />
+<property name="font-weight" type="enum" allowed_values="normal, bold" example="bold" description="Font weight override for active or inactive tab labels." />
+</properties>
+</stylesheet_schema>
+<deterministic_math>
+<color_index_resolution>
+<sgr_to_palette_mapping>
+<rule sgr="39" target="Foreground" base_slot="0" intense_slot="10" faint_slot="20" />
+<rule sgr="49" target="Background" base_slot="1" intense_slot="11" faint_slot="21" />
+<rule sgr="30..37" target="Foreground" formula="base_slot = (SGR - 30) + 2; intense_slot = (SGR - 30) + 12; faint_slot = (SGR - 30) + 22" />
+<rule sgr="40..47" target="Background" formula="base_slot = (SGR - 40) + 2; intense_slot = (SGR - 40) + 12; faint_slot = (SGR - 40) + 22" />
+<rule sgr="90..97" target="Foreground" formula="slot = (SGR - 90) + 12 (Always Intense tier)" />
+<rule sgr="100..107" target="Background" formula="slot = (SGR - 100) + 12 (Always Intense tier)" />
+</sgr_to_palette_mapping>
+<tier_selection_logic>
+<rule condition="SGR 2 (Faint) active OR (OSC 133 Prompt zone AND SemanticHints active)" tier="Faint (slots 20..29)" formula="resolved_slot = base_slot + 20" />
+<rule condition="(SGR 1 (Bold) active AND BoldIntense=true) OR (OSC 133 CommandOutput zone AND SemanticHints active)" tier="Intense (slots 10..19)" formula="resolved_slot = base_slot + 10" />
+<rule condition="Default / SGR 22 / (SGR 1 active AND BoldIntense=false) / OSC 133 UserInput zone" tier="Base (slots 0..9)" formula="resolved_slot = base_slot" />
+</tier_selection_logic>
+<indexed_256_color_math sgr_foreground="38;5;N" sgr_background="48;5;N">
+<range indices="0..7" formula="palette_slot = N + 2 (Base tier [Color0]..[Color7]; shifts to N + 12 when SGR 1 and BoldIntense=true, or N + 22 when SGR 2)" />
+<range indices="8..15" formula="palette_slot = (N - 8) + 12 (Intense tier [Color0Intense]..[Color7Intense])" />
+<range indices="16..231" description="6x6x6 RGB color cube" formula="k = N - 16; r_idx = floor(k / 36); g_idx = floor((k % 36) / 6); b_idx = k % 6; channel_fn(c) = (c == 0 ? 0 : 55 + 40 * c); RGB = (channel_fn(r_idx), channel_fn(g_idx), channel_fn(b_idx))" />
+<range indices="232..255" description="24-step grayscale ramp" formula="v = 8 + 10 * (N - 232); RGB = (v, v, v)" />
+</indexed_256_color_math>
+<truecolor_24bit_math sgr_foreground="38;2;R;G;B" sgr_background="48;2;R;G;B" formula="Direct sRGB (R, G, B) where R,G,B in 0..255; unaffected by BoldIntense or ColorRandomization; if SGR 2 (Faint) is active, RGB channels are halved (C_faint = floor(C / 2))." />
+</color_index_resolution>
+<hsluv_randomization condition="ColorRandomization=true in $THEME.colorscheme [General]">
+<conversion step="1" formula="(R, G, B) in [0..255] -> HSLuv (H in [0.0, 360.0], S in [0.0, 100.0], L in [0.0, 100.0])" />
+<perturbation step="2" formula="H' = fmod(H + uniform_rand(-RandomHueRange / 2.0, +RandomHueRange / 2.0) + 360.0, 360.0); S' = clamp(S + uniform_rand(-RandomSaturationRange / 2.0, +RandomSaturationRange / 2.0), 0.0, 100.0); L' = clamp(L + uniform_rand(-RandomLightnessRange / 2.0, +RandomLightnessRange / 2.0), 0.0, 100.0)" />
+<reconstruction step="3" formula="HSLuv (H', S', L') -> sRGB (R', G', B') in [0..255] cached per terminal session." />
+</hsluv_randomization>
+<wallpaper_geometry viewport_size="W_v, H_v" image_size="W_i, H_i" anchor="Ax, Ay">
+<flip_transform key="WallpaperFlipType" NoFlip="(sx=1, sy=1)" Horizontal="(sx=-1, sy=1)" Vertical="(sx=1, sy=-1)" Both="(sx=-1, sy=-1)" />
+<fill_mode name="Tile" formula="Repeats unscaled (W_i, H_i) image across (0, 0, W_v, H_v) starting at top-left origin (0, 0)." />
+<fill_mode name="Stretch" formula="Scales image non-uniformly to dst_rect = (0, 0, W_v, H_v)." />
+<fill_mode name="NoScaling" formula="dst_w = W_i; dst_h = H_i; dst_x = round((W_v - W_i) * Ax); dst_y = round((H_v - H_i) * Ay)" />
+<fill_mode name="Crop" formula="scale = max(W_v / W_i, H_v / H_i); scaled_w = W_i * scale; scaled_h = H_i * scale; src_x = round(((scaled_w - W_v) * Ax) / scale); src_y = round(((scaled_h - H_v) * Ay) / scale); src_w = round(W_v / scale); src_h = round(H_v / scale); dst_rect = (0, 0, W_v, H_v)" />
+<fill_mode name="Adapt" formula="scale = min(W_v / W_i, H_v / H_i); dst_w = round(W_i * scale); dst_h = round(H_i * scale); dst_x = round((W_v - dst_w) * Ax); dst_y = round((H_v - dst_h) * Ay)" />
+</wallpaper_geometry>
+<canvas_compositing_pipeline z_order="bottom_to_top">
+<layer z="1" name="KWinBlurRegion" condition="Opacity &lt; 1.0 AND Blur=true" formula="Registers viewport QRegion with KWindowEffects::enableBlurBehind." />
+<layer z="2" name="BaseCanvasBackground" formula="Fills viewport with [Background] sRGB at alpha = Opacity." />
+<layer z="3" name="WallpaperImage" condition="Wallpaper path is valid" formula="Composites transformed Wallpaper over BaseCanvasBackground with effective_alpha = Opacity * WallpaperOpacity." />
+<layer z="4" name="SemanticCommandBackgrounds" condition="ErrorBackground &gt; 0 OR AlternatingBackground &gt; 0" formula="Error rows (exit_code != 0): blends #FF0000 at alpha=38 (15%); Alternating rows (cmd_idx % 2 == 1): blends #808080 at alpha=38 (15%)." />
+<layer z="5" name="CellBackgrounds" formula="Cells with default background (SGR 49) leave layers 2..4 visible; cells with explicit non-default background (SGR 40..47, 100..107, 48;5;N, 48;2;R;G;B, or SGR 7 reverse) paint opaque sRGB (alpha = 1.0) over the cell rect." />
+<layer z="6" name="SelectionHighlight" condition="Cell is inside active selection" formula="If InvertSelectionColors=false: cell_bg = cell_fg, cell_fg = old_cell_bg; if InvertSelectionColors=true: cell_bg = (255 - R_bg, 255 - G_bg, 255 - B_bg), cell_fg = (255 - R_fg, 255 - G_fg, 255 - B_fg)." />
+<layer z="7" name="VisualHintGuides" formula="VerticalLine: 1px vertical line at x = margin_x + (VerticalLineAtChar * cell_w) using [Foreground] at alpha=96; SemanticHints prompt line: 1px horizontal line across top of prompt row using [ForegroundFaint]; ErrorBars: 4px left strip (x = 0..3) in #FF0000; AlternatingBars: 4px left strip (x = 0..3) in #808080." />
+<layer z="8" name="TextGlyphsAndBoxDrawing" formula="Renders glyph or mathematical line character in resolved cell_fg; if SGR 1, applies bold weight; if SGR 3, applies italic; if SGR 4/9 or hovered link/file, draws 1px stroke." />
+<layer z="9" name="TextCursor" formula="Focused Block (CursorShape=0): fills cell rect with (UseCustomCursorColor ? CustomCursorColor : [Foreground]) and redraws glyph in (UseCustomCursorColor ? CustomCursorTextColor : [Background]). Unfocused Block: 1px hollow outline rect in cursor color. IBeam (CursorShape=1): 2px vertical bar at left edge of cell. Underline (CursorShape=2): 2px horizontal bar at bottom edge of cell." />
+<layer z="10" name="LineNumbersOverlay" condition="LineNumbers active" formula="Right-aligned sequential integer strings rendered in opaque red (#FF0000) over rightmost columns of each row." />
+<layer z="11" name="InactivePaneDimming" condition="DimWhenInactive=true AND pane is unfocused" formula="Composites black rgba(0, 0, 0, DimValue) over entire viewport rect; C_final = C_canvas * (1 - DimValue / 255)." />
+<layer z="12" name="ActiveFocusBorder" condition="BorderWhenActive=true AND split-view has &gt; 1 pane AND pane is focused" formula="Strokes 1px inner perimeter rectangle inside viewport using FocusBorderColor." />
+</canvas_compositing_pipeline>
+<cell_and_grid_geometry>
+<metric name="cell_width" formula="ceil(QFontMetricsF(Font).horizontalAdvance('M'))" />
+<metric name="cell_height" formula="ceil(QFontMetricsF(Font).height()) + LineSpacing" />
+<metric name="grid_pixel_size" formula="grid_w = TerminalColumns * cell_width; grid_h = TerminalRows * cell_height" />
+<metric name="grid_origin_offset" formula="If TerminalCenter=false: (x0, y0) = (TerminalMargin, TerminalMargin); If TerminalCenter=true: x0 = TerminalMargin + floor((W_v - 2 * TerminalMargin - grid_w) / 2), y0 = TerminalMargin + floor((H_v - 2 * TerminalMargin - grid_h) / 2)" />
+</cell_and_grid_geometry>
+</deterministic_math>
+<rendering_quirks>
+<quirk id="ini_typo_use_font_line_chararacters" target="$PROFILE.profile -> [Appearance] UseFontLineChararacters" description="Konsole's configuration parser hardcodes the misspelled key 'UseFontLineChararacters' (with an extra 'ar'). Writing 'UseFontLineCharacters' is silently ignored and defaults to false." />
+<quirk id="intense_faint_empty_section_trap" target="$THEME.colorscheme -> [*Intense] / [*Faint]" description="Omitting an Intense or Faint section header causes Konsole to inherit the corresponding Base slot color (index % 10), whereas including the section header with an empty or missing 'Color=' key forces Konsole's hardcoded fallback table color (e.g., #000000 or #FFFFFF) instead of the Base slot." />
+<quirk id="tabbar_stylesheet_file_url_scheme" target="konsolerc -> [TabBar] TabBarUserStyleSheetFile" description="Must be formatted as a valid 'file://' URI (e.g., 'file:///home/user/.local/share/konsole/tabbar.css' or 'TabBarUserStyleSheetFile[$e]=file://$HOME/...'). Plain filesystem paths without 'file://' are rejected by URL validation and fail to load." />
+<quirk id="non_default_background_opacity_clobber" target="$THEME.colorscheme -> [General] Opacity" description="Canvas Opacity only applies to cells using the default background slot ([Background] / SGR 49). Full-screen TUI applications (vim, htop, tmux) that paint explicit SGR 40..47, 256-color, or TrueColor background fills render at 100% opacity unless configured to emit SGR 49 ('ctermbg=NONE')." />
+<quirk id="qss_opaque_background_clobbers_tab_color" target="$STYLE.css -> QTabBar::tab" description="Setting an opaque 'background' or 'background-color' property on QTabBar::tab in QSS overrides Konsole's native QStyle tab painting, hiding per-profile TabColor and TabActivityColor accents. Use translucent rgba() backgrounds or border accents in QSS to preserve profile tab colors." />
+<quirk id="word_mode_attribute_splitting" target="$PROFILE.profile -> [Appearance] WordModeAttr" description="When WordMode=true and WordModeAttr=false, cursor movement or text selection across ligatures splits the word run at the selection/cursor boundary, causing ligature glyphs to dynamically snap back to unshaped characters." />
+</rendering_quirks>
+<cross_component_synchronization>
+<sync target_module="KColorScheme.xml" mechanism="Outer widget chrome inheritance &amp; palette harmonization" details="Konsole's menubar, tab bar, statusbar, split headers, and scrollbars inherit colors from the active global KColorScheme (~/.config/kdeglobals) unless overridden by konsolerc [UiSettings] ColorScheme. To achieve a seamless unified window, match $THEME.colorscheme [Background] to KColorScheme [Colors:View] BackgroundNormal (or [Colors:Window] BackgroundNormal), [Foreground] to ForegroundNormal, and [Color4]/[Color4Intense] to [Colors:Selection] BackgroundNormal." />
+<sync target_module="Kvantum.xml" mechanism="Widget style rendering &amp; blur integration" details="When Qt style is Kvantum, Kvantum renders Konsole's QMainWindow, QMenuBar, QTabBar, QSplitter, and QScrollBar using Kvantum SVG elements (Window, MenuBar, Tab, TabBarFrame, Splitter, Scrollbar/Slider). If $THEME.colorscheme sets Opacity &lt; 1.0 and Blur=true, Kvantum's own [General] translucent_windows and blurring settings apply to the outer chrome while Konsole independently manages viewport opacity and KWin blur regions." />
+<sync target_module="KSvg.xml" mechanism="Compositor blur mask &amp; icon assets" details="Konsole's Blur=true request composites against KWin's background blur shader alongside Plasma desktoptheme KSvg panels. Profile Icon keys resolve against the active Plasma icon theme." />
+<sync target_module="Aurorae.xml" mechanism="Titlebar framing &amp; frameless mode" details="When konsolerc [KonsoleWindow] RemoveWindowTitleBarAndFrame=false, Aurorae draws the outer window titlebar and frame borders around Konsole; when RemoveWindowTitleBarAndFrame=true, Aurorae decorations are bypassed and Konsole's top widget (MenuBar, TabBar when TabBarPosition=Top, or TerminalDisplay) sits directly at the top window edge." />
+</cross_component_synchronization>
+</Konsole>

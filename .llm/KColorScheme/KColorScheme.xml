@@ -1,0 +1,612 @@
+<KColorScheme version="6.x" target="KDE Plasma 6 / KF6 / Qt 6">
+    <theme_packaging_and_discovery>
+        <system_overview>
+            Desktop-wide semantic color scheme format (*.colors) for KDE Plasma 6 and Qt 6. Expands Qt's
+            standard 21-role QPalette into 7 environmental Color Sets (View, Window, Button, Selection,
+            Tooltip, Complementary, Header). Each set defines 8 Foreground roles, 2 serialized Background
+            roles, 6 runtime-calculated tinted Background roles, 2 Decoration roles, and 5 contrast-aware
+            3D Shade roles across Active, Inactive, and Disabled widget states.
+        </system_overview>
+
+        <file_locations_and_precedence resolution="Indexed by basename (<ThemeName>.colors); first match wins.">
+            <path priority="1" scope="user" location="~/.local/share/color-schemes/&lt;ThemeName&gt;.colors" role="User-installed color schemes." />
+            <path priority="2" scope="system_local" location="/usr/local/share/color-schemes/&lt;ThemeName&gt;.colors" role="Locally installed administrator schemes." />
+            <path priority="3" scope="system_distro" location="/usr/share/color-schemes/&lt;ThemeName&gt;.colors" role="Distribution-packaged system color schemes." />
+            <path priority="4" scope="bundled" location=":/org.kde.kcolorscheme/color-schemes/&lt;ThemeName&gt;.colors" role="Qt resource-bundled schemes." />
+            <path priority="5" scope="lnf_fallback" location="~/.local/share/plasma/look-and-feel/&lt;Id&gt;/contents/colors | /usr/share/plasma/look-and-feel/&lt;Id&gt;/contents/colors" role="Global look-and-feel theme fallback." />
+            <path priority="6" scope="session_target" location="~/.config/kdeglobals" role="Active desktop session materialization target. Applying a scheme writes evaluated colors, accent overrides, and OKLab tinting directly into kdeglobals." />
+            <path priority="7" scope="app_override" location="~/.config/&lt;appname&gt;rc" section="[UiSettings]" key="ColorScheme=&lt;ThemeName&gt;" role="Per-application scheme override (value matches filename excluding .colors)." />
+        </file_locations_and_precedence>
+
+        <session_verification_hash>
+            When applyScheme() executes, it calculates the SHA-1 hash of the source *.colors file and
+            writes it to kdeglobals under [General] ColorSchemeHash=&lt;hex_digest&gt;. Plasma's startup
+            sequence (setupPlasmaEnvironment in startplasma) checks this hash to detect out-of-sync session states.
+        </session_verification_hash>
+
+        <dark_mode_detection_threshold>
+            Plasma classifies a color scheme as Dark (Qt::ColorScheme::Dark) or Light (Qt::ColorScheme::Light)
+            using the Rec. 601 luma formula evaluated on [Colors:Window] BackgroundNormal:
+            qGray(R, G, B) = (R * 11 + G * 16 + B * 5) / 32
+            - If qGray &lt; 192: Scheme is classified as Dark.
+            - If qGray &gt;= 192: Scheme is classified as Light.
+            This single threshold dictates GTK portal dark mode status, Breeze icon polarity (light vs dark glyphs),
+            and Kirigami application styles.
+        </dark_mode_detection_threshold>
+
+        <serialization_syntax_rules>
+            <rule id="color_format">Colors must be serialized as comma-separated 8-bit integer triples: R,G,B (e.g. 35,38,41). Hex format (#RRGGBB) is parsed by KConfig, but comma-separated integers are canonical.</rule>
+            <rule id="alpha_prohibition">BackgroundNormal across all sets MUST be fully opaque (alpha = 255). Never supply RGBA or hex with alpha channels for background roles; transparent backgrounds cause undefined compositing in alphaBlend() and window blur pipelines.</rule>
+            <rule id="localization">Display names support desktop entry localization syntax directly under [General], e.g., Name=Breeze Dark, Name[de]=Breeze Dunkel, Name[fr]=Brise sombre.</rule>
+        </serialization_syntax_rules>
+    </theme_packaging_and_discovery>
+
+    <colors_file_specification file_extension=".colors" format="INI">
+        <general_group section="[General]">
+            <key name="ColorScheme" type="QString" required="true" example="BreezeDark" description="Internal unique identifier for the scheme (must match filename without .colors)." />
+            <key name="Name" type="QString" required="true" localized="true" example="Breeze Dark" description="Human-readable display name shown in UI pickers. Supports localized entries." />
+            <key name="shadeSortColumn" type="bool" default="true" description="Enables subtle shading of sorted list/table columns in item views using shade(MidlightShade)." />
+            <key name="TitlebarIsAccentColored" type="bool" fallback="accentActiveTitlebar" default="false" description="Primary master switch for accent-colored window headers. When true and an accent color is active, tints the active titlebar with 70% accent color and tints inactive headers via OKLab." />
+            <key name="accentActiveTitlebar" type="bool" default="false" description="Companion compatibility key to TitlebarIsAccentColored. Must be authored identically to TitlebarIsAccentColored so both preview models and session applicators recognize it." />
+            <key name="accentInactiveTitlebar" type="bool" default="false" description="Governs whether inactive titlebars receive accent tinting when TitlebarIsAccentColored=true." />
+            <key name="TintFactor" type="qreal (double)" min="0.00" max="1.00" default="0.15" optional="true" description="Master switch enabling OKLab accent tinting across all non-accented roles. When omitted entirely from [General], full-scheme accent tinting is disabled." />
+        </general_group>
+
+        <kde_group section="[KDE]">
+            <key name="contrast" type="int" min="0" max="10" default="7" breeze_default="4" runtime_conversion="contrastF = 0.1 * contrast (clamped to [-1.0, 1.0])" description="Master contrast scale governing 3D shade generation (LightShade, MidlightShade, MidShade, DarkShade, ShadowShade)." />
+            <key name="frameContrast" type="qreal (double)" min="0.00" max="1.00" default="0.20" recommended_minimum="0.15" description="Controls the mixing weight used by Breeze QStyle, Breeze window decorations, and Kirigami to render 1px structural separator lines and window outlines: outlineColor = mix(FrameBackground, ForegroundNormal, frameContrast)." />
+        </kde_group>
+
+        <color_sets_specification>
+            <sets_catalog total_sets="7">
+                <set name="View" group="[Colors:View]" required="true" description="Content surfaces: editable/selectable areas, item views (lists, tables, trees), input fields, text editors." />
+                <set name="Window" group="[Colors:Window]" required="true" description="Non-editable window chrome: main window backdrops, dialogs, popups, menus, statusbars, dock panels." />
+                <set name="Button" group="[Colors:Button]" required="true" description="Interactive clickable controls: push buttons, combo boxes, scrollbar thumbs, slider handles." />
+                <set name="Selection" group="[Colors:Selection]" required="true" description="Selected text and highlighted list items in active views. Inactive selections fall back to Window colors tinted with Selection BackgroundNormal unless ChangeSelectionColor=false." />
+                <set name="Tooltip" group="[Colors:Tooltip]" required="true" description="Floating contextual overlays: tooltips, 'What's This?' popups, transient badges." />
+                <set name="Complementary" group="[Colors:Complementary]" required="false" fallback="defaultComplementaryColors (Static Breeze Slate: 42,46,50)" description="Contrasting UI zones requiring opposite polarity (e.g. lock screens, media player fullscreen OSDs). Must be authored explicitly in custom-toned schemes to prevent fallback to cold slate." />
+                <set name="Header" group="[Colors:Header]" required="false" fallback="[Colors:Window]" description="Unified titlebar/menubar/top-toolbar chrome. When present, Breeze merges the top window area into one continuous surface and KWin prioritizes this over [WM]. Omit entirely for schemes with distinct classic titlebars." />
+            </sets_catalog>
+
+            <inactive_subgroup_mechanics syntax="[Colors:&lt;Set&gt;][Inactive]" example="[Colors:Header][Inactive]">
+                <rule id="inactive_effects_conflict">
+                    When declaring an explicit [Inactive] subgroup, ALWAYS set [ColorEffects:Inactive] Enable=false.
+                    Due to an engine boolean evaluation check (state != Active), Inactive StateEffects will be
+                    applied on top of explicit inactive colors if Enable=true.
+                </rule>
+                <rule id="tint_factor_preservation">
+                    If [General] omits the TintFactor key, the desktop session applicator discards [Colors:Header][Inactive]
+                    and overwrites it with [Colors:Window] keys. To preserve explicit inactive header colors without
+                    global accent tinting, you MUST define TintFactor=0.0 in [General].
+                </rule>
+                <rule id="accent_override_behavior">
+                    If TitlebarIsAccentColored=true and an accent color is active:
+                    - Active header BackgroundNormal is forced to 70% accent blended over Window BackgroundNormal.
+                    - Active header ForegroundNormal is forced to high-contrast black or white.
+                    - Inactive header BackgroundNormal is tinted toward accent via OKLab tintColor(Window.BackgroundNormal, accent, TintFactor).
+                    - Inactive header ForegroundNormal is set to high-contrast black or white at 60% opacity.
+                </rule>
+            </inactive_subgroup_mechanics>
+
+            <strict_serialization_whitelist total_roles="12">
+                <serialized_background_roles count="2">
+                    <role key="BackgroundNormal" enum="NormalBackground" index="0" alpha="Must be 255 (opaque)" description="Primary base surface color for the set." />
+                    <role key="BackgroundAlternate" enum="AlternateBackground" index="1" description="Secondary background for alternating list rows, zebra striping, or pressed button surfaces." />
+                </serialized_background_roles>
+                <serialized_foreground_roles count="8">
+                    <role key="ForegroundNormal" enum="NormalText" index="0" description="Primary body text, glyphs, and high-contrast icons." />
+                    <role key="ForegroundInactive" enum="InactiveText" index="1" description="Subdued, secondary, placeholder, or disabled-hierarchy text (maps to QPalette::PlaceholderText)." />
+                    <role key="ForegroundActive" enum="ActiveText" index="2" description="Hovered text, attention-seeking glyphs, or dynamic items." />
+                    <role key="ForegroundLink" enum="LinkText" index="3" description="Unvisited hyperlinks (maps to QPalette::Link). Must maintain >= 5.0:1 contrast against BackgroundNormal." />
+                    <role key="ForegroundVisited" enum="VisitedText" index="4" description="Visited hyperlinks (maps to QPalette::LinkVisited) and historical references." />
+                    <role key="ForegroundNegative" enum="NegativeText" index="5" description="Errors, deletion indicators, critical alerts, and the KWin close button warning color." />
+                    <role key="ForegroundNeutral" enum="NeutralText" index="6" description="Warnings, caution badges, encrypted status, and minimize buttons." />
+                    <role key="ForegroundPositive" enum="PositiveText" index="7" description="Success text, added lines, verified status, and maximize buttons." />
+                </serialized_foreground_roles>
+                <serialized_decoration_roles count="2">
+                    <role key="DecorationFocus" enum="FocusColor" index="0" description="Border, halo, or focus ring indicating active keyboard focus." />
+                    <role key="DecorationHover" enum="HoverColor" index="1" description="Border, halo, or illumination indicating mouse hover state." />
+                </serialized_decoration_roles>
+            </strict_serialization_whitelist>
+
+            <calculated_background_roles count="6" formula="tint(BackgroundNormal, CorrespondingForegroundRole, 0.3)" note="Computed automatically at runtime AFTER StateEffects. Any attempt to serialize these in *.colors is stripped by applyScheme().">
+                <role enum="ActiveBackground" index="2" tinted_by="ForegroundActive" description="Surfaces for active, progressing, or attention-demanding items." />
+                <role enum="LinkBackground" index="3" tinted_by="ForegroundLink" description="Surfaces for clickable navigation targets or recently visited links." />
+                <role enum="VisitedBackground" index="4" tinted_by="ForegroundVisited" description="Surfaces for historical, completed, or archival references." />
+                <role enum="NegativeBackground" index="5" tinted_by="ForegroundNegative" description="Surfaces for error callouts, critical alerts, or destructive warnings." />
+                <role enum="NeutralBackground" index="6" tinted_by="ForegroundNeutral" description="Surfaces for caution banners, configuration warnings, or encrypted zones." />
+                <role enum="PositiveBackground" index="7" tinted_by="ForegroundPositive" description="Surfaces for success confirmations, additions, or verified states." />
+            </calculated_background_roles>
+        </color_sets_specification>
+
+        <window_manager_group section="[WM]">
+            <precedence_and_role>
+                Controls legacy and standalone titlebar frame colors. When [Colors:Header] is present in the scheme,
+                KWin uses [Colors:Header] and ignores [WM]. However, [WM] MUST ALWAYS be defined to support non-header
+                schemes, Aurorae decorations, and external window decoration engines.
+            </precedence_and_role>
+            <keys>
+                <key name="activeBackground" type="QColor" fallback="Header/Window BackgroundNormal" breeze_light="227,229,231" breeze_dark="39,44,49" breeze_classic="71,80,87" description="Active titlebar background surface." />
+                <key name="activeForeground" type="QColor" fallback="Header/Window ForegroundNormal" breeze_light="35,38,41" breeze_dark="252,252,252" breeze_classic="252,252,252" description="Active titlebar caption text and button icon color." />
+                <key name="activeBlend" type="QColor" fallback="activeBackground" breeze_light="227,229,231" breeze_dark="252,252,252" breeze_classic="252,252,252" description="Secondary gradient stop for active titlebars (immune to accent overrides)." />
+                <key name="inactiveBackground" type="QColor" required="true" fallback="Window BackgroundNormal" breeze_light="239,240,241" breeze_dark="32,36,40" breeze_classic="239,240,241" description="Inactive titlebar background surface. STRICTLY MANDATORY in non-Header schemes to prevent KWin uninitialized memory reads." />
+                <key name="inactiveForeground" type="QColor" fallback="activeForeground.darker()" breeze_light="112,125,138" breeze_dark="161,169,177" breeze_classic="189,195,199" description="Inactive titlebar caption text and button icon color." />
+                <key name="inactiveBlend" type="QColor" fallback="inactiveBackground" breeze_light="239,240,241" breeze_dark="161,169,177" breeze_classic="75,71,67" description="Secondary gradient stop for inactive titlebars (immune to accent overrides)." />
+                <key name="frame" type="QColor" fallback="[Colors:Window] BackgroundNormal" description="Border color for active window frames in non-Header schemes." />
+                <key name="inactiveFrame" type="QColor" fallback="frame" description="Border color for inactive window frames in non-Header schemes." />
+            </keys>
+        </window_manager_group>
+
+        <state_effects_groups sections="[ColorEffects:Disabled] | [ColorEffects:Inactive]">
+            <pipeline_order>
+                Applied sequentially when rendering Disabled or Inactive widgets:
+                1. Foreground &amp; Decoration Pass: ContrastEffect(role, unmodified BackgroundNormal) -> IntensityEffect -> ColorEffect.
+                2. Background Pass: IntensityEffect(BackgroundNormal) -> ColorEffect.
+                3. Calculated Backgrounds Pass: tint(post_effect BackgroundNormal, post_effect ForegroundRole, 0.3).
+            </pipeline_order>
+            <keys>
+                <key name="Enable" type="bool" default_disabled="true" default_inactive="false" description="Toggles state effect processing. Always set to false under [ColorEffects:Inactive] when [Colors:Header][Inactive] is declared." />
+                <key name="ChangeSelectionColor" type="bool" scope="[ColorEffects:Inactive] only" default="true" description="When true, inactive selections switch to [Colors:Window] tinted 40% with [Colors:Selection] BackgroundNormal. Disabled selections always switch to pure [Colors:Window] with 0% tint." />
+                <key name="IntensityEffect" type="int" min="0" max="3" default_disabled="2" default_inactive="0">
+                    <enum value="0" name="IntensityNoEffect" formula="color" />
+                    <enum value="1" name="IntensityShade" formula="shade(color, IntensityAmount)" />
+                    <enum value="2" name="IntensityDarken" formula="darken(color, IntensityAmount)" />
+                    <enum value="3" name="IntensityLighten" formula="lighten(color, IntensityAmount)" />
+                </key>
+                <key name="IntensityAmount" type="qreal (double)" min="-1.0" max="1.0" default_disabled="0.10" default_inactive="0.0" description="Intensity transformation parameter." />
+                <key name="ColorEffect" type="int" min="0" max="3" default_disabled="0" default_inactive="2">
+                    <enum value="0" name="ColorNoEffect" formula="color" />
+                    <enum value="1" name="ColorDesaturate" formula="darken(color, 0.0, 1.0 - ColorAmount)" />
+                    <enum value="2" name="ColorFade" formula="mix(color, Color, ColorAmount)" />
+                    <enum value="3" name="ColorTint" formula="tint(color, Color, ColorAmount)" />
+                </key>
+                <key name="ColorAmount" type="qreal (double)" min="-1.0" max="1.0" default_disabled="0.0" default_inactive="0.025" description="Color effect mixing ratio." />
+                <key name="Color" type="QColor" default_disabled="56,56,56" default_inactive="112,111,110" description="Target blend color for ColorFade (2) and ColorTint (3)." />
+                <key name="ContrastEffect" type="int" min="0" max="2" default_disabled="1" default_inactive="2">
+                    <enum value="0" name="ContrastNoEffect" formula="foreground" />
+                    <enum value="1" name="ContrastFade" formula="mix(foreground, BackgroundNormal, ContrastAmount)" />
+                    <enum value="2" name="ContrastTint" formula="tint(foreground, BackgroundNormal, ContrastAmount)" />
+                </key>
+                <key name="ContrastAmount" type="qreal (double)" min="0.0" max="1.0" default_disabled="0.65" default_inactive="0.10" description="Foreground-to-background contrast attenuation factor." />
+            </keys>
+        </state_effects_groups>
+    </colors_file_specification>
+
+    <canonical_palettes_reference>
+        <palette id="BreezeLight" source="BreezeLight.colors" type="Light">
+            <General ColorScheme="BreezeLight" Name="Breeze Light" shadeSortColumn="true" TitlebarIsAccentColored="false" accentActiveTitlebar="false" />
+            <KDE contrast="4" frameContrast="0.2" />
+            <WM activeBackground="227,229,231" activeForeground="35,38,41" activeBlend="227,229,231" inactiveBackground="239,240,241" inactiveForeground="112,125,138" inactiveBlend="239,240,241" />
+            <ColorEffects_Disabled Enable="true" IntensityEffect="2" IntensityAmount="0.1" ColorEffect="0" ColorAmount="0" Color="56,56,56" ContrastEffect="1" ContrastAmount="0.65" />
+            <ColorEffects_Inactive Enable="false" ChangeSelectionColor="true" IntensityEffect="0" IntensityAmount="0" ColorEffect="2" ColorAmount="0.025" Color="112,111,110" ContrastEffect="2" ContrastAmount="0.1" />
+            <Set name="View" BackgroundNormal="255,255,255" BackgroundAlternate="247,247,247" ForegroundNormal="35,38,41" ForegroundInactive="112,125,138" ForegroundActive="61,174,233" ForegroundLink="41,128,185" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Window" BackgroundNormal="239,240,241" BackgroundAlternate="227,229,231" ForegroundNormal="35,38,41" ForegroundInactive="112,125,138" ForegroundActive="61,174,233" ForegroundLink="41,128,185" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Button" BackgroundNormal="252,252,252" BackgroundAlternate="163,212,250" ForegroundNormal="35,38,41" ForegroundInactive="112,125,138" ForegroundActive="61,174,233" ForegroundLink="41,128,185" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Selection" BackgroundNormal="61,174,233" BackgroundAlternate="163,212,250" ForegroundNormal="255,255,255" ForegroundInactive="112,125,138" ForegroundActive="255,255,255" ForegroundLink="253,188,75" ForegroundVisited="155,89,182" ForegroundNegative="176,55,69" ForegroundNeutral="198,92,0" ForegroundPositive="23,104,57" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Tooltip" BackgroundNormal="247,247,247" BackgroundAlternate="239,240,241" ForegroundNormal="35,38,41" ForegroundInactive="112,125,138" ForegroundActive="61,174,233" ForegroundLink="41,128,185" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Complementary" BackgroundNormal="42,46,50" BackgroundAlternate="27,30,32" ForegroundNormal="252,252,252" ForegroundInactive="161,169,177" ForegroundActive="61,174,233" ForegroundLink="29,153,243" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Header" BackgroundNormal="222,224,226" BackgroundAlternate="239,240,241" ForegroundNormal="35,38,41" ForegroundInactive="112,125,138" ForegroundActive="61,174,233" ForegroundLink="41,128,185" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Header[Inactive]" BackgroundNormal="239,240,241" BackgroundAlternate="227,229,231" ForegroundNormal="35,38,41" ForegroundInactive="112,125,138" ForegroundActive="61,174,233" ForegroundLink="41,128,185" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+        </palette>
+
+        <palette id="BreezeDark" source="BreezeDark.colors" type="Dark">
+            <General ColorScheme="BreezeDark" Name="Breeze Dark" shadeSortColumn="true" TitlebarIsAccentColored="false" accentActiveTitlebar="false" />
+            <KDE contrast="4" frameContrast="0.2" />
+            <WM activeBackground="39,44,49" activeForeground="252,252,252" activeBlend="252,252,252" inactiveBackground="32,36,40" inactiveForeground="161,169,177" inactiveBlend="161,169,177" />
+            <ColorEffects_Disabled Enable="true" IntensityEffect="2" IntensityAmount="0.1" ColorEffect="0" ColorAmount="0" Color="56,56,56" ContrastEffect="1" ContrastAmount="0.65" />
+            <ColorEffects_Inactive Enable="false" ChangeSelectionColor="true" IntensityEffect="0" IntensityAmount="0" ColorEffect="2" ColorAmount="0.025" Color="112,111,110" ContrastEffect="2" ContrastAmount="0.1" />
+            <Set name="View" BackgroundNormal="20,22,24" BackgroundAlternate="29,31,34" ForegroundNormal="252,252,252" ForegroundInactive="161,169,177" ForegroundActive="61,174,233" ForegroundLink="29,153,243" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Window" BackgroundNormal="32,35,38" BackgroundAlternate="41,44,48" ForegroundNormal="252,252,252" ForegroundInactive="161,169,177" ForegroundActive="61,174,233" ForegroundLink="29,153,243" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Button" BackgroundNormal="41,44,48" BackgroundAlternate="30,87,116" ForegroundNormal="252,252,252" ForegroundInactive="161,169,177" ForegroundActive="61,174,233" ForegroundLink="29,153,243" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Selection" BackgroundNormal="61,174,233" BackgroundAlternate="30,87,116" ForegroundNormal="252,252,252" ForegroundInactive="161,169,177" ForegroundActive="252,252,252" ForegroundLink="253,188,75" ForegroundVisited="155,89,182" ForegroundNegative="176,55,69" ForegroundNeutral="198,92,0" ForegroundPositive="23,104,57" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Tooltip" BackgroundNormal="41,44,48" BackgroundAlternate="32,35,38" ForegroundNormal="252,252,252" ForegroundInactive="161,169,177" ForegroundActive="61,174,233" ForegroundLink="29,153,243" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Complementary" BackgroundNormal="32,35,38" BackgroundAlternate="30,87,116" ForegroundNormal="252,252,252" ForegroundInactive="161,169,177" ForegroundActive="61,174,233" ForegroundLink="29,153,243" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Header" BackgroundNormal="41,44,48" BackgroundAlternate="32,35,38" ForegroundNormal="252,252,252" ForegroundInactive="161,169,177" ForegroundActive="61,174,233" ForegroundLink="29,153,243" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+            <Set name="Header[Inactive]" BackgroundNormal="32,35,38" BackgroundAlternate="41,44,48" ForegroundNormal="252,252,252" ForegroundInactive="161,169,177" ForegroundActive="61,174,233" ForegroundLink="29,153,243" ForegroundVisited="155,89,182" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="61,174,233" />
+        </palette>
+
+        <palette id="BreezeClassic" source="BreezeClassic.colors" type="Light (Non-Header Reference)">
+            <General ColorScheme="BreezeClassic" Name="Breeze Classic" shadeSortColumn="true" TitlebarIsAccentColored="false" accentActiveTitlebar="true" accentInactiveTitlebar="false" />
+            <KDE contrast="4" frameContrast="0.2" />
+            <WM activeBackground="71,80,87" activeForeground="252,252,252" activeBlend="252,252,252" inactiveBackground="239,240,241" inactiveForeground="189,195,199" inactiveBlend="75,71,67" />
+            <ColorEffects_Disabled Enable="true" IntensityEffect="2" IntensityAmount="0.1" ColorEffect="0" ColorAmount="0" Color="56,56,56" ContrastEffect="1" ContrastAmount="0.65" />
+            <ColorEffects_Inactive Enable="false" ChangeSelectionColor="true" IntensityEffect="0" IntensityAmount="0" ColorEffect="2" ColorAmount="0.025" Color="112,111,110" ContrastEffect="2" ContrastAmount="0.1" />
+            <Set name="View" BackgroundNormal="252,252,252" BackgroundAlternate="239,240,241" ForegroundNormal="35,38,39" ForegroundInactive="127,140,141" ForegroundActive="61,174,233" ForegroundLink="41,128,185" ForegroundVisited="127,140,141" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="147,206,233" />
+            <Set name="Window" BackgroundNormal="239,240,241" BackgroundAlternate="189,195,199" ForegroundNormal="35,38,39" ForegroundInactive="127,140,141" ForegroundActive="61,174,233" ForegroundLink="41,128,185" ForegroundVisited="127,140,141" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="147,206,233" />
+            <Set name="Button" BackgroundNormal="239,240,241" BackgroundAlternate="189,195,199" ForegroundNormal="35,38,39" ForegroundInactive="127,140,141" ForegroundActive="61,174,233" ForegroundLink="41,128,185" ForegroundVisited="127,140,141" ForegroundNegative="218,68,83" ForegroundNeutral="198,92,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="147,206,233" />
+            <Set name="Selection" BackgroundNormal="61,174,233" BackgroundAlternate="29,153,243" ForegroundNormal="252,252,252" ForegroundInactive="239,240,241" ForegroundActive="252,252,252" ForegroundLink="253,188,75" ForegroundVisited="189,195,199" ForegroundNegative="176,55,69" ForegroundNeutral="246,116,0" ForegroundPositive="23,104,57" DecorationFocus="61,174,233" DecorationHover="147,206,233" />
+            <Set name="Tooltip" BackgroundNormal="35,38,39" BackgroundAlternate="77,77,77" ForegroundNormal="252,252,252" ForegroundInactive="189,195,199" ForegroundActive="61,174,233" ForegroundLink="41,128,185" ForegroundVisited="127,140,141" ForegroundNegative="218,68,83" ForegroundNeutral="246,116,0" ForegroundPositive="39,174,96" DecorationFocus="61,174,233" DecorationHover="147,206,233" />
+            <Set name="Complementary" BackgroundNormal="49,54,59" BackgroundAlternate="59,64,69" ForegroundNormal="239,240,241" ForegroundInactive="175,176,179" ForegroundActive="147,206,233" ForegroundLink="61,174,230" ForegroundVisited="61,174,230" ForegroundNegative="231,76,60" ForegroundNeutral="253,188,75" ForegroundPositive="46,204,113" DecorationFocus="30,146,255" DecorationHover="61,174,230" />
+            <!-- Note: [Colors:Header] is explicitly omitted; titlebar colors driven entirely by [WM] -->
+        </palette>
+    </canonical_palettes_reference>
+
+    <color_spaces_and_deterministic_algorithms>
+        <hcy_color_space standard="ITU-R Rec. 709">
+            <constants>
+                Rec. 709 luma coefficients: yc = {0.2126 (R), 0.7152 (G), 0.0722 (B)}
+                Gamma transfer: gamma(x) = pow(clamp(x, 0.0, 1.0), 2.2)
+                Inverse gamma: igamma(x) = pow(clamp(x, 0.0, 1.0), 1.0 / 2.2)
+            </constants>
+            <rgb_to_hcy input="R, G, B in [0.0, 1.0]">
+                1. Linearize: r = gamma(R), g = gamma(G), b = gamma(B)
+                2. Luma (y): y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+                3. Hue (h):
+                   p = max(r, g, b); n = min(r, g, b); d = 6.0 * (p - n)
+                   if (n == p) h = 0.0
+                   else if (r == p) h = (g - b) / d
+                   else if (g == p) h = ((b - r) / d) + (1.0 / 3.0)
+                   else h = ((r - g) / d) + (2.0 / 3.0)
+                   h = fmod(h, 1.0); if (h &lt; 0.0) h += 1.0
+                4. Chroma (c):
+                   if (r == g &amp;&amp; g == b) c = 0.0
+                   else c = max((y - n) / y, (p - y) / (1.0 - y))
+            </rgb_to_hcy>
+            <hcy_to_rgb input="h, c, y in [0.0, 1.0]">
+                _h = fmod(h, 1.0); _c = clamp(c, 0.0, 1.0); _y = clamp(y, 0.0, 1.0)
+                _hs = _h * 6.0
+                if (_hs &lt; 1.0)      { th = _hs;       tm = yc[0] + yc[1] * th; }
+                else if (_hs &lt; 2.0) { th = 2.0 - _hs; tm = yc[1] + yc[0] * th; }
+                else if (_hs &lt; 3.0) { th = _hs - 2.0; tm = yc[1] + yc[2] * th; }
+                else if (_hs &lt; 4.0) { th = 4.0 - _hs; tm = yc[2] + yc[1] * th; }
+                else if (_hs &lt; 5.0) { th = _hs - 4.0; tm = yc[2] + yc[0] * th; }
+                else                { th = 6.0 - _hs; tm = yc[0] + yc[2] * th; }
+
+                if (tm &gt;= _y) {
+                    tp = _y + _y * _c * (1.0 - tm) / tm;
+                    to = _y + _y * _c * (th - tm) / tm;
+                    tn = _y - (_y * _c);
+                } else {
+                    tp = _y + (1.0 - _y) * _c;
+                    to = _y + (1.0 - _y) * _c * (th - tm) / (1.0 - tm);
+                    tn = _y - (1.0 - _y) * _c * tm / (1.0 - tm);
+                }
+
+                if (_hs &lt; 1.0)      r = tp, g = to, b = tn;
+                else if (_hs &lt; 2.0) r = to, g = tp, b = tn;
+                else if (_hs &lt; 3.0) r = tn, g = tp, b = to;
+                else if (_hs &lt; 4.0) r = tn, g = to, b = tp;
+                else if (_hs &lt; 5.0) r = to, g = tn, b = tp;
+                else                r = tp, g = tn, b = to;
+
+                return RGB(igamma(r), igamma(g), igamma(b))
+            </hcy_to_rgb>
+        </hcy_color_space>
+
+        <color_manipulation_primitives>
+            <function name="contrastRatio(c1, c2)" formula="(max(y1, y2) + 0.05) / (min(y1, y2) + 0.05)" note="WCAG 2.0 contrast ratio using Rec. 709 linear luma." />
+            <function name="lighten(color, ky = 0.5, kc = 1.0)">
+                c = HCY(color)
+                c.y = 1.0 - clamp((1.0 - c.y) * (1.0 - ky), 0.0, 1.0)
+                c.c = 1.0 - clamp((1.0 - c.c) * kc, 0.0, 1.0)
+                return RGB(c)
+            </function>
+            <function name="darken(color, ky = 0.5, kc = 1.0)">
+                c = HCY(color)
+                c.y = clamp(c.y * (1.0 - ky), 0.0, 1.0)
+                c.c = clamp(c.c * kc, 0.0, 1.0)
+                return RGB(c)
+            </function>
+            <function name="shade(color, ky, kc = 0.0)">
+                c = HCY(color)
+                c.y = clamp(c.y + ky, 0.0, 1.0)
+                c.c = clamp(c.c + kc, 0.0, 1.0)
+                return RGB(c)
+            </function>
+            <function name="mix(c1, c2, bias = 0.5)">
+                Premultiplied linear sRGB channel interpolation:
+                a = c1.a * (1.0 - bias) + c2.a * bias
+                channel = (c1.channel * c1.a * (1.0 - bias) + c2.channel * c2.a * bias) / a
+                return RGB(r, g, b, a)
+            </function>
+            <function name="tint(base, color, amount = 0.3)">
+                Performs a 12-iteration binary search in interval [l=0.0, u=1.0] to find mixing weight 'a':
+                target_ratio = 1.0 + ((contrastRatio(base, color) + 1.0) * pow(amount, 3.0))
+                At each step:
+                  mid = 0.5 * (l + u)
+                  candidate = mix(base, color, pow(mid, 0.3))
+                  cand_luma = mix(luma(base), luma(candidate), mid)
+                  if (contrastRatioForLuma(base_luma, cand_luma) &gt; target_ratio) u = mid; else l = mid;
+                Final color adopts candidate's hue and chroma while interpolating luma to cand_luma.
+            </function>
+        </color_manipulation_primitives>
+
+        <shade_role_generation_math>
+            <inputs>
+                contrast = clamp(0.1 * [KDE] contrast, -1.0, 1.0)
+                y = luma(color)
+                yi = 1.0 - y
+            </inputs>
+            <regime condition="y &lt; 0.006" name="very_dark_base">
+                <role name="LightShade" formula="shade(color, 0.05 + 0.95 * contrast)" />
+                <role name="MidShade" formula="shade(color, 0.01 + 0.20 * contrast)" />
+                <role name="DarkShade" formula="shade(color, 0.02 + 0.40 * contrast)" />
+                <role name="MidlightShade" formula="shade(color, 0.03 + 0.60 * contrast)" />
+                <role name="ShadowShade" formula="shade(color, 0.03 + 0.60 * contrast)" note="Equal to MidlightShade in near-black regime." />
+            </regime>
+            <regime condition="y &gt; 0.93" name="very_light_base">
+                <role name="MidlightShade" formula="shade(color, -0.02 - 0.20 * contrast)" />
+                <role name="DarkShade" formula="shade(color, -0.06 - 0.60 * contrast)" />
+                <role name="ShadowShade" formula="shade(color, -0.10 - 0.90 * contrast)" />
+                <role name="LightShade" formula="shade(color, -0.04 - 0.40 * contrast)" />
+                <role name="MidShade" formula="shade(color, -0.04 - 0.40 * contrast)" note="Equal to LightShade in near-white regime." />
+            </regime>
+            <regime condition="0.006 &lt;= y &lt;= 0.93" name="standard_base">
+                <variables>
+                    lightAmount = (0.05 + y * 0.55) * (0.25 + contrast * 0.75)
+                    darkAmount = (-y) * (0.55 + contrast * 0.35)
+                </variables>
+                <role name="LightShade" formula="shade(color, lightAmount)" />
+                <role name="MidlightShade" formula="shade(color, (0.15 + 0.35 * yi) * lightAmount)" />
+                <role name="MidShade" formula="shade(color, (0.35 + 0.15 * y) * darkAmount)" />
+                <role name="DarkShade" formula="shade(color, darkAmount)" />
+                <role name="ShadowShade" formula="darken(shade(color, darkAmount), 0.5 + 0.3 * y)" />
+            </regime>
+        </shade_role_generation_math>
+
+        <oklab_accent_tinting_engine>
+            <matrices>
+                <srgb_to_linear_lms>
+                    l = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b
+                    m = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b
+                    s = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b
+                </srgb_to_linear_lms>
+                <non_linear_transform>
+                    l_ = pow(l, 1.0 / 3.0); m_ = pow(m, 1.0 / 3.0); s_ = pow(s, 1.0 / 3.0)
+                </non_linear_transform>
+                <lms_to_oklab>
+                    L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_
+                    a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_
+                    b = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_
+                </lms_to_oklab>
+                <oklab_to_lms>
+                    l_ = L + 0.3963377774 * a + 0.2158037573 * b
+                    m_ = L - 0.1055613458 * a - 0.0638541728 * b
+                    s_ = L - 0.0894841775 * a - 1.2914855480 * b
+                    l = pow(l_, 3.0); m = pow(m_, 3.0); s = pow(s_, 3.0)
+                </oklab_to_lms>
+                <lms_to_linear_srgb>
+                    r = +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s
+                    g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s
+                    b = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+                </lms_to_linear_srgb>
+            </matrices>
+
+            <function name="tintColor(base, with, factor = 0.15)">
+                Transforms base and with colors into OKLab space.
+                Linearly interpolates ONLY chrominance coordinates 'a' and 'b':
+                  result.a = base.a * (1.0 - factor) + with.a * factor
+                  result.b = base.b * (1.0 - factor) + with.b * factor
+                Perceptual lightness (result.L = base.L) is held strictly constant.
+                Transforms result back to sRGB.
+            </function>
+
+            <function name="alphaBlend(foreground, background)">
+                if (fg.a == 0.0) return bg
+                if (bg.a == 1.0) return (fg.a * fg.rgb) + ((1.0 - fg.a) * bg.rgb)
+                final_a = fg.a + (bg.a * (1.0 - fg.a))
+                return [(fg.a * fg.rgb) + (bg.a * (1.0 - fg.a) * bg.rgb)] / final_a
+            </function>
+
+            <function name="accentBackground(accent, background)">
+                alphaBlend(foreground = RGBA(accent.r, accent.g, accent.b, alpha = 0.7), background)
+            </function>
+
+            <function name="accentForeground(accentBg, isActive)">
+                target = (contrastRatio(accentBg, white) &lt; 4.5) ? black : white
+                alpha = isActive ? 1.0 : 0.6
+                return alphaBlend(RGBA(target.r, target.g, target.b, alpha), accentBg)
+            </function>
+        </oklab_accent_tinting_engine>
+
+        <wcag_link_safety_rule threshold="5.0">
+            When applying a scheme, the engine checks contrastRatio(BackgroundNormal, ForegroundLink).
+            If contrast &lt; 5.0:1, ForegroundLink is automatically overridden by shifting its luma (lightened
+            if luma(link) &gt; luma(bg), darkened otherwise) until the 5.0:1 threshold is met.
+            Authoring rule: Always ensure ForegroundLink achieves &gt;= 5.0:1 contrast against BackgroundNormal
+            to prevent runtime color distortion.
+        </wcag_link_safety_rule>
+    </color_spaces_and_deterministic_algorithms>
+
+    <session_materialization_and_consumption>
+        <materialization_pipeline source="*.colors" target="~/.config/kdeglobals">
+            <step id="1" name="Accent Verification">
+                Resolves accent color from [General] AccentColor in kdeglobals. If unset or transparent, accent passes are bypassed.
+            </step>
+            <step id="2" name="Group Scrubbing">
+                Deletes existing [Colors:*] groups from kdeglobals. If the source .colors file lacks [Colors:Header], [Colors:Header] is left omitted from kdeglobals.
+            </step>
+            <step id="3" name="Sets Materialization">
+                Iterates through the 7 Color Sets and the rigid 12-key whitelist:
+                - If accent is active:
+                    * ForegroundActive, DecorationFocus, DecorationHover = accent.
+                    * ForegroundLink = accent, UNLESS contrastRatio(BackgroundNormal, accent) &lt; 5.0. If &lt; 5.0, lightens (if luma(accent) &gt; luma(bg)) or darkens (if luma(accent) &lt;= luma(bg)) accent until contrast satisfies 5.0:1.
+                    * Other 8 keys: If TintFactor is present, tinted via tintColor(key, accent, TintFactor); otherwise copied raw.
+                - If accent is inactive:
+                    * All keys copied raw from .colors file.
+            </step>
+            <step id="4" name="Selection &amp; Button Overrides">
+                When accent is active:
+                - [Colors:Selection] BackgroundNormal and BackgroundAlternate = accentBackground(accent, View.BackgroundNormal).
+                - [Colors:Selection] ForegroundNormal and ForegroundInactive = accentForeground(Selection.BackgroundNormal, true).
+                - [Colors:Button] BackgroundAlternate = accentBackground(accent, Button.BackgroundNormal).
+            </step>
+            <step id="5" name="Header &amp; Titlebar Materialization">
+                When [Colors:Header] exists:
+                - Inactive subgroup: If TintFactor is present, tinted via tintColor(); if TintFactor is omitted, overwritten with raw [Colors:Window] keys.
+                - If TitlebarIsAccentColored=true and accent is active:
+                    * [Colors:Header] BackgroundNormal = accentBackground(accent, Window.BackgroundNormal).
+                    * [Colors:Header] ForegroundNormal = accentForeground(Header.BackgroundNormal, true).
+                    * [Colors:Header][Inactive] BackgroundNormal = tintColor(Window.BackgroundNormal, accent, TintFactor).
+                    * [Colors:Header][Inactive] ForegroundNormal = accentForeground(Header[Inactive].BackgroundNormal, false).
+            </step>
+            <step id="6" name="[WM] Synchronization">
+                Writes activeBackground, activeForeground, inactiveBackground, inactiveForeground, activeBlend, inactiveBlend:
+                - Default values resolve from [Colors:Header] (or [Colors:Window] if no Header).
+                - If accent is active and TintFactor is present: active/inactive backgrounds tinted via tintColor(Window.BackgroundNormal, accent, TintFactor).
+                - If TitlebarIsAccentColored=true: activeBackground = accentBackground(accent, Window.BackgroundNormal); activeForeground = accentForeground(activeBackground, true).
+            </step>
+            <step id="7" name="[KDE] &amp; [ColorEffects] Pass-Through">
+                Copies frameContrast, contrast, and all 9 keys of [ColorEffects:Disabled] and [ColorEffects:Inactive] directly into kdeglobals.
+            </step>
+        </materialization_pipeline>
+
+        <qpalette_mapping_matrix state_groups="Active, Inactive, Disabled">
+            <role qpalette="QPalette::Window" source="Window.BackgroundNormal (Top toolbars/menubar switch to Header.BackgroundNormal when Header exists)" />
+            <role qpalette="QPalette::WindowText" source="Window.ForegroundNormal (Top toolbars/menubar switch to Header.ForegroundNormal when Header exists)" />
+            <role qpalette="QPalette::Base" source="View.BackgroundNormal" />
+            <role qpalette="QPalette::AlternateBase" source="View.BackgroundAlternate" />
+            <role qpalette="QPalette::Text" source="View.ForegroundNormal" />
+            <role qpalette="QPalette::PlaceholderText" source="View.ForegroundInactive" />
+            <role qpalette="QPalette::Button" source="Button.BackgroundNormal" />
+            <role qpalette="QPalette::ButtonText" source="Button.ForegroundNormal" />
+            <role qpalette="QPalette::Highlight" source="Selection.BackgroundNormal" />
+            <role qpalette="QPalette::HighlightedText" source="Selection.ForegroundNormal" />
+            <role qpalette="QPalette::Accent" source="Selection.BackgroundNormal" />
+            <role qpalette="QPalette::Link" source="View.ForegroundLink" />
+            <role qpalette="QPalette::LinkVisited" source="View.ForegroundVisited" />
+            <role qpalette="QPalette::ToolTipBase" source="Tooltip.BackgroundNormal (Forces Active colors across all states)" />
+            <role qpalette="QPalette::ToolTipText" source="Tooltip.ForegroundNormal (Forces Active colors across all states)" />
+            <role qpalette="QPalette::Light" source="Window.shade(LightShade)" />
+            <role qpalette="QPalette::Midlight" source="Window.shade(MidlightShade)" />
+            <role qpalette="QPalette::Mid" source="Window.shade(MidShade)" />
+            <role qpalette="QPalette::Dark" source="Window.shade(DarkShade)" />
+            <role qpalette="QPalette::Shadow" source="Window.shade(ShadowShade)" />
+        </qpalette_mapping_matrix>
+
+        <kwin_window_decoration_resolution_tree>
+            <resolution_order>
+                1. If [Colors:Header] is present in scheme:
+                   - TitleBar Background = Header.BackgroundNormal
+                   - Window Frame        = Header.BackgroundNormal
+                   - TitleBar Text       = Header.ForegroundNormal
+                   - Close Button Hover  = Header[Inactive].ForegroundNegative (or Window.ForegroundNegative)
+                2. Else if [WM] group is present in scheme:
+                   - TitleBar Background = WM.activeBackground (fallback: QPalette::Highlight)
+                   - Window Frame        = WM.frame (fallback: QPalette::Window)
+                   - TitleBar Text       = WM.activeForeground (fallback: QPalette::HighlightedText)
+                   - Inactive TitleBar   = WM.inactiveBackground (fallback: activeBackground)
+                   - Inactive Frame      = WM.inactiveFrame (fallback: frame)
+                   - Inactive Text       = WM.inactiveForeground (fallback: activeForeground.darker())
+                   - Close Button Hover  = [Colors:Window] ForegroundNegative (fallback: #ED1502)
+                3. Else (pure fallback):
+                   - TitleBar and Frame fall back to [Colors:Window] BackgroundNormal and ForegroundNormal.
+            </resolution_order>
+
+            <breeze_decoration_rendering_rules>
+                <window_outline formula="mix(FrameColor, QPalette::Text, [KDE] frameContrast)">
+                    Renders 1px window border outline. Disabled when window is maximized.
+                </window_outline>
+                <titlebar_buttons>
+                    <button type="Close">
+                        - Rest: Symbol in TitleBar ForegroundNormal, background transparent.
+                        - Hover (Active window): Background filled with Warning Foreground (red).lighter(), symbol in TitleBar BackgroundNormal.
+                        - Hover (Inactive window): Background filled with Warning Foreground (red), symbol in TitleBar BackgroundNormal.
+                        - Press: Background filled with Warning Foreground (red).darker(), symbol in TitleBar BackgroundNormal.
+                    </button>
+                    <button type="Maximize | Minimize | Standard">
+                        - Rest: Symbol in TitleBar ForegroundNormal, background transparent.
+                        - Hover: Background filled with TitleBar ForegroundNormal, symbol inverted to TitleBar BackgroundNormal.
+                        - Press: Background filled with mix(TitleBar BackgroundNormal, TitleBar ForegroundNormal, 0.3), symbol in TitleBar BackgroundNormal.
+                    </button>
+                </titlebar_buttons>
+            </breeze_decoration_rendering_rules>
+        </kwin_window_decoration_resolution_tree>
+
+        <breeze_tools_area_unification>
+            When [Colors:Header] is defined:
+            - Any QToolBar docked in the top toolbar area and the window QMenuBar receive a specialized palette.
+            - Their QPalette::Window and QPalette::WindowText are replaced with Header.BackgroundNormal and Header.ForegroundNormal.
+            - Creates a seamless surface continuous with the KWin window titlebar.
+        </breeze_tools_area_unification>
+    </session_materialization_and_consumption>
+
+    <engine_traps_and_pitfalls>
+        <trap id="kwin_legacy_uninitialized_inactive_background">
+            <context>decorationpalette.cpp:160</context>
+            <issue>When [Colors:Header] is omitted, KWin reads [WM] inactiveBackground with an uninitialized fallback variable.</issue>
+            <rule>In non-Header schemes, [WM] inactiveBackground is STRICTLY MANDATORY to prevent window titlebars from rendering uninitialized memory artifacts.</rule>
+        </trap>
+
+        <trap id="complementary_hardcoded_slate_fallback">
+            <context>kcolorscheme.cpp:188</context>
+            <issue>Omitting [Colors:Complementary] does not dynamically invert the current theme; it loads hardcoded Breeze dark slate (42,46,50).</issue>
+            <rule>Always author an explicit [Colors:Complementary] set in warm/custom-toned themes to prevent lockscreens and fullscreen OSDs from reverting to cold slate.</rule>
+        </trap>
+
+        <trap id="session_applicator_12_key_whitelist">
+            <context>colorsapplicator.cpp:142</context>
+            <issue>applyScheme() uses a rigid 12-key whitelist when writing ~/.config/kdeglobals.</issue>
+            <rule>Never author calculated background roles (e.g. ActiveBackground) or ad-hoc keys inside [Colors:*] blocks; they are stripped on session application.</rule>
+        </trap>
+
+        <trap id="selection_state_asymmetry">
+            <context>kcolorscheme.cpp:278</context>
+            <rule>Unfocused selections switch to [Colors:Window] tinted by 40% with Selection.BackgroundNormal; Disabled selections drop all selection tint and switch to pure [Colors:Window].</rule>
+        </trap>
+
+        <trap id="kcolorscheme_inactive_state_effects_bug">
+            <context>kcolorscheme.cpp:324</context>
+            <issue>The C++ condition 'state != Active || (state == Inactive &amp;&amp; !hasInactivePalette)' evaluates to true for Inactive unconditionally.</issue>
+            <rule>Always set [ColorEffects:Inactive] Enable=false when defining an explicit [Colors:Header][Inactive] block, otherwise StateEffects double-tint the surface.</rule>
+        </trap>
+    </engine_traps_and_pitfalls>
+
+    <cross_component_synchronization>
+        <kvantum_mapping companion_file="$THEME_NAME.kvconfig [GeneralColors]">
+            <map kcolorscheme="[Colors:Window] BackgroundNormal" kvantum="window.color" inactive="inactive.window.color" />
+            <map kcolorscheme="[Colors:Window] ForegroundNormal" kvantum="window.text.color" inactive="inactive.window.text.color" />
+            <map kcolorscheme="[Colors:View] BackgroundNormal" kvantum="base.color" inactive="inactive.base.color" />
+            <map kcolorscheme="[Colors:View] BackgroundAlternate" kvantum="alt.base.color" inactive="inactive.alt.base.color" />
+            <map kcolorscheme="[Colors:View] ForegroundNormal" kvantum="text.color" inactive="inactive.text.color" />
+            <map kcolorscheme="[Colors:View] ForegroundNormal (via [ColorEffects:Disabled])" kvantum="disabled.text.color" />
+            <map kcolorscheme="[Colors:View] ForegroundLink" kvantum="link.color" />
+            <map kcolorscheme="[Colors:View] ForegroundVisited" kvantum="link.visited.color" />
+            <map kcolorscheme="[Colors:Button] BackgroundNormal" kvantum="button.color" />
+            <map kcolorscheme="[Colors:Button] ForegroundNormal" kvantum="button.text.color" />
+            <map kcolorscheme="[Colors:Selection] BackgroundNormal" kvantum="highlight.color" inactive="inactive.highlight.color" />
+            <map kcolorscheme="[Colors:Selection] ForegroundNormal" kvantum="highlight.text.color" inactive="inactive.highlight.text.color" />
+            <map kcolorscheme="[Colors:Tooltip] BackgroundNormal" kvantum="tooltip.base.color" />
+            <map kcolorscheme="[Colors:Tooltip] ForegroundNormal" kvantum="tooltip.text.color" />
+            <map kcolorscheme="Window.shade(LightShade)" kvantum="light.color" />
+            <map kcolorscheme="Window.shade(MidlightShade)" kvantum="mid.light.color" />
+            <map kcolorscheme="Window.shade(MidShade)" kvantum="mid.color" />
+            <map kcolorscheme="Window.shade(DarkShade)" kvantum="dark.color" />
+            <map kcolorscheme="Window.shade(ShadowShade)" kvantum="shadow.color" />
+            <header_unification_rule>
+                Kvantum does not read [Colors:Header]. To synchronize with a Header-enabled scheme:
+                Set merge_menubar_with_toolbar=true under [%General] in *.kvconfig, and color the interior of the
+                [Toolbar] and [MenuBar] SVG frames to match [Colors:Header] BackgroundNormal.
+            </header_unification_rule>
+        </kvantum_mapping>
+
+        <konsole_mapping companion_file="$THEME_NAME.colorscheme">
+            <map kcolorscheme="[Colors:View] BackgroundNormal (or Complementary for dark terminal)" konsole="[Background] Color" />
+            <map kcolorscheme="[Colors:View] ForegroundNormal (or Complementary)" konsole="[Foreground] Color" />
+            <map kcolorscheme="[Colors:View] ForegroundNegative" konsole="[Color1] (ANSI Red) and [Color1Intense]" />
+            <map kcolorscheme="[Colors:View] ForegroundPositive" konsole="[Color2] (ANSI Green) and [Color2Intense]" />
+            <map kcolorscheme="[Colors:View] ForegroundNeutral" konsole="[Color3] (ANSI Yellow) and [Color3Intense]" />
+            <map kcolorscheme="[Colors:View] ForegroundActive" konsole="[Color4] (ANSI Blue) and [Color4Intense]" />
+            <map kcolorscheme="[Colors:View] ForegroundVisited" konsole="[Color5] (ANSI Magenta) and [Color5Intense]" />
+            <map kcolorscheme="[Colors:View] ForegroundLink" konsole="[Color6] (ANSI Cyan) and [Color6Intense]" />
+            <dark_mode_rule>
+                Ensure parity: qGray([Colors:Window] BackgroundNormal) &lt; 192 in *.colors must correspond to
+                HSLuv Luma &lt; 50.0 on [Background] in Konsole's *.colorscheme.
+            </dark_mode_rule>
+        </konsole_mapping>
+
+        <plasma_style_and_aurorae_hooks companion_files="desktoptheme/$THEME/colors + aurorae/themes/$THEME/">
+            <plasma_desktop_theme>
+                Plasma Desktop styles read a local colors file located at:
+                ~/.local/share/plasma/desktoptheme/$THEME_NAME/colors
+                This file uses this exact KColorScheme INI schema. If omitted, Plasma shell panels, applets, and KSvg
+                elements with current-color-scheme CSS styles inherit materialized values from kdeglobals.
+            </plasma_desktop_theme>
+            <aurorae_decorations>
+                Aurorae window decoration titlebars and buttons query the active window decoration palette. The active
+                and inactive SVG titlebar backgrounds and button glyphs must be synchronized with [Colors:Header]
+                BackgroundNormal and ForegroundNormal (or [WM] activeBackground / activeForeground in non-header themes).
+            </aurorae_decorations>
+        </plasma_style_and_aurorae_hooks>
+    </cross_component_synchronization>
+</KColorScheme>
