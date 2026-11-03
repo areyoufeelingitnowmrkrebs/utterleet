@@ -1,0 +1,390 @@
+<Aurorae>
+<architecture>
+<engine id="v2" type="native_cpp" library="org.kde.kwin.aurorae.v2" renderer="KSvg::FrameSvg / QPainter">Modern native C++ rendering engine for SVG window decorations. Reads metadata.desktop and ${THEME_NAME}rc, rasterizing decoration frames and buttons directly into QPainter backing stores without QML runtime overhead. Requires metadata.desktop for theme discovery.</engine>
+<engine id="v1" type="qml_rendercontrol" library="org.kde.kwin.aurorae" renderer="QQuickRenderControl / OpenGL FBO">Legacy QML engine for scriptable decorations and legacy SVG rendering fallback. Loads aurorae.qml in an offscreen QQuickWindow backed by an OpenGL Framebuffer Object (FBO). Supports standalone QML packages located in kwin/decorations/.</engine>
+<theme_identification prefix="__aurorae__svg__">SVG themes registered in KDecoration3 are prefixed with __aurorae__svg__ concatenated with the theme folder directory name. Internal configuration groups in ~/.config/auroraerc use the un-prefixed theme directory name.</theme_identification>
+</architecture>
+<directory_structure>
+<path type="user_svg" scope="per_user">~/.local/share/aurorae/themes/${THEME_NAME}/</path>
+<path type="system_svg" scope="system_wide">/usr/share/aurorae/themes/${THEME_NAME}/</path>
+<path type="user_qml" scope="per_user">~/.local/share/kwin/decorations/${PACKAGE_ID}/</path>
+<path type="system_qml" scope="system_wide">/usr/share/kwin/decorations/${PACKAGE_ID}/</path>
+<path type="user_config" scope="per_user">~/.config/auroraerc</path>
+<file_contracts theme_type="svg">
+<file name="${THEME_NAME}rc" required="true" format="ini">Primary configuration file containing [General] and [Layout] groups. Filename must match the theme directory name exactly.</file>
+<file name="metadata.desktop" required="true" format="desktop_entry">Freedesktop desktop entry file specifying theme metadata. In Aurorae v2, omission of this file prevents the theme from appearing in KDecoration3 theme enumeration.</file>
+<file name="decoration.svg" alt_name="decoration.svgz" required="true" format="svg">9-slice FrameSvg containing window borders, titlebar frames, inner borders, and blur mask geometry.</file>
+<file name="close.svg" alt_name="close.svgz" required="false" format="svg">Close window button frame. If omitted, the close button cannot be instantiated and is omitted from the titlebar.</file>
+<file name="minimize.svg" alt_name="minimize.svgz" required="false" format="svg">Minimize window button frame. If omitted, the minimize button cannot be instantiated and is omitted from the titlebar.</file>
+<file name="maximize.svg" alt_name="maximize.svgz" required="false" format="svg">Maximize window button frame. Used for the unmaximized window state. If omitted, the maximize button cannot be instantiated and is omitted from the titlebar.</file>
+<file name="restore.svg" alt_name="restore.svgz" required="false" format="svg">Restore window button frame. Rendered in place of maximize.svg when the window is maximized. Falls back to maximize.svg if omitted.</file>
+<file name="alldesktops.svg" alt_name="alldesktops.svgz" required="false" format="svg">Sticky / pin to all desktops toggle button frame. If omitted, the button cannot be instantiated and is omitted from the titlebar.</file>
+<file name="keepabove.svg" alt_name="keepabove.svgz" required="false" format="svg">Keep above / always on top toggle button frame. If omitted, the button cannot be instantiated and is omitted from the titlebar.</file>
+<file name="keepbelow.svg" alt_name="keepbelow.svgz" required="false" format="svg">Keep below toggle button frame. If omitted, the button cannot be instantiated and is omitted from the titlebar.</file>
+<file name="shade.svg" alt_name="shade.svgz" required="false" format="svg">Window roll-up / shade toggle button frame. If omitted, the button cannot be instantiated and is omitted from the titlebar.</file>
+<file name="help.svg" alt_name="help.svgz" required="false" format="svg">Contextual help / whats-this button frame. If omitted, the button cannot be instantiated and is omitted from the titlebar.</file>
+<file name="menu.svg" alt_name="menu.svgz" required="false" format="svg">Window operations system menu button frame. If omitted, falls back to rendering the client window application icon.</file>
+<file name="appmenu.svg" alt_name="appmenu.svgz" required="false" format="svg">Application global menu HUD toggle button frame. If omitted, falls back to rendering the client window application icon.</file>
+</file_contracts>
+<file_contracts theme_type="qml">
+<file name="metadata.json" required="true" format="json">KPackage metadata declaration with KPackageStructure set to KWin/Decoration.</file>
+<file name="contents/ui/main.qml" required="true" format="qml">Root visual item declaring borders, titleBar, and event handling.</file>
+<file name="contents/config/main.xml" required="false" format="kcfg">KConfigXT configuration definition for custom user-facing options.</file>
+<file name="contents/ui/config.ui" required="false" format="qt_designer_ui">Qt Designer UI form embedded into kcm_auroraedecoration for theme configuration.</file>
+</file_contracts>
+</directory_structure>
+<configuration_file name="${THEME_NAME}rc">
+<dpi_scaling_rule>All numeric metrics declared under the [Layout] section are multiplied at load time by scaleFactor = primaryScreen-&gt;logicalDotsPerInchX() / 96.0f and rounded to the nearest integer. SVG rendering enforces a minimum FrameSvg devicePixelRatio of 1.0 via frameSvgScale() to prevent sub-100% rasterization breakdown.</dpi_scaling_rule>
+<section name="General">
+<key name="ActiveTextColor" type="QColor" default="#000000" engine="v1,v2">Titlebar caption font color applied when the window is focused and active. Accepts hex (#RRGGBB, #AARRGGBB) or SVG color names.</key>
+<key name="InactiveTextColor" type="QColor" default="#000000" engine="v1,v2">Titlebar caption font color applied when the window is unfocused or inactive.</key>
+<key name="TitleAlignment" type="enumeration" default="Left" engine="v1,v2">
+<enum_value value="Left">Aligns caption text to the left side of the available titlebar area, offset by TitleBorderLeft.</enum_value>
+<enum_value value="Center">Centers caption text horizontally between the left and right button groups.</enum_value>
+<enum_value value="Right">Aligns caption text to the right side of the available titlebar area, offset by TitleBorderRight.</enum_value>
+<parsing_rule>Value comparison is case-insensitive. Any value other than left or center defaults to Right.</parsing_rule>
+</key>
+<key name="TitleVerticalAlignment" type="enumeration" default="Center" engine="v1,v2">
+<enum_value value="Top">Aligns caption text to the top edge of the titlebar bounding box.</enum_value>
+<enum_value value="Center">Centers caption text vertically within the titlebar bounding box.</enum_value>
+<enum_value value="Bottom">Aligns caption text to the bottom edge of the titlebar bounding box.</enum_value>
+<parsing_rule>Value comparison is case-insensitive. Any value other than top or center defaults to Bottom.</parsing_rule>
+</key>
+<key name="Animation" type="integer" unit="milliseconds" default="0" min="0" max="5000" engine="v1,v2">Duration of visual state transitions. In v1 (QML), controls opacity and color animation duration across active/inactive states and button hover fades. In v2, exposed via theme metadata.</key>
+<key name="DecorationPosition" type="enumeration" default="0" engine="v1,v2">
+<enum_value value="0" name="DecorationTop">Titlebar and buttons positioned at the top of the window frame. BorderTop is clobbered by the calculated title border height.</enum_value>
+<enum_value value="1" name="DecorationLeft">Titlebar and buttons positioned along the left border. BorderLeft is clobbered by the calculated title border width.</enum_value>
+<enum_value value="2" name="DecorationRight">Titlebar and buttons positioned along the right border. BorderRight is clobbered by the calculated title border width.</enum_value>
+<enum_value value="3" name="DecorationBottom">Titlebar and buttons positioned along the bottom border. BorderBottom is clobbered by the calculated title border height.</enum_value>
+</key>
+<key name="ButtonGroupHover" type="boolean" default="false" engine="v2">When set to true, hovering any button within a DecorationButtonGroup broadcasts the Hovered state to all buttons in that group simultaneously. Required for macOS-style traffic light animations where all three window buttons highlight together. When set to false, hover state is tracked strictly on an individual button basis. Ignored by v1 QML engine.</key>
+<key name="Shadow" type="boolean" default="true" engine="v1">In the v1 engine, enables or disables server-side decoration drop-shadow generation. Ignored by v2.</key>
+<key name="UseTextShadow" type="boolean" default="false" engine="v1">Enables text drop-shadow rendering under the titlebar caption. Only operational in v1 QML themes. Ignored by v2.</key>
+<key name="ActiveTextShadowColor" type="QColor" default="#000000" engine="v1">Color of caption text drop-shadow when the window is active. Defaults to hardcoded black (#000000), not ActiveTextColor. Ignored by v2.</key>
+<key name="InactiveTextShadowColor" type="QColor" default="#000000" engine="v1">Color of caption text drop-shadow when the window is inactive. Defaults to hardcoded black (#000000), not InactiveTextColor. Ignored by v2.</key>
+<key name="TextShadowOffsetX" type="integer" unit="pixels" default="0" engine="v1">Horizontal pixel offset of the caption text shadow. Ignored by v2.</key>
+<key name="TextShadowOffsetY" type="integer" unit="pixels" default="0" engine="v1">Vertical pixel offset of the caption text shadow. Ignored by v2.</key>
+<key name="HaloActive" type="boolean" default="false" engine="v1">Enables soft halo/glow rendering around active window caption text in v1. Ignored by v2.</key>
+<key name="HaloInactive" type="boolean" default="false" engine="v1">Enables soft halo/glow rendering around inactive window caption text in v1. Ignored by v2.</key>
+<key name="ActiveFocusedTabColor" type="QColor" default="ActiveTextColor" fallback="ActiveTextColor" engine="v1">Caption color for the active/focused tab in window tab-groups (legacy KWin feature). Ignored by v2.</key>
+<key name="ActiveUnfocusedTabColor" type="QColor" default="InactiveTextColor" fallback="InactiveTextColor" engine="v1">Caption color for unfocused tabs within an active window tab-group. Ignored by v2.</key>
+<key name="InactiveFocusedTabColor" type="QColor" default="InactiveTextColor" fallback="InactiveTextColor" engine="v1">Caption color for the focused tab in an inactive window tab-group. Ignored by v2.</key>
+<key name="InactiveUnfocusedTabColor" type="QColor" default="InactiveTextColor" fallback="InactiveTextColor" engine="v1">Caption color for unfocused tabs in an inactive window tab-group. Ignored by v2.</key>
+</section>
+<section name="Layout">
+<metric_calculation_rules>
+<rule id="title_height">Effective title height is computed as std::max(TitleHeight, ButtonHeight * buttonSizeFactor + ButtonMarginTop). In both v1 and v2 engines, this calculation strictly uses ButtonMarginTop even when maximized. ButtonMarginTopMaximized does not expand titleHeight.</rule>
+<rule id="top_border_normal">When DecorationPosition=0, normal top border = title_height + TitleEdgeTop + TitleEdgeBottom. The BorderTop key is clobbered and ignored.</rule>
+<rule id="top_border_maximized">When DecorationPosition=0, maximized top border = title_height + TitleEdgeTopMaximized + TitleEdgeBottomMaximized.</rule>
+<rule id="side_borders_maximized">When window is maximized, all borders on sides other than the decoration position are forced to 0 regardless of configuration keys.</rule>
+<rule id="border_top_v1_vs_v2">In v1, BorderTop is completely unused in the borders() calculation regardless of DecorationPosition. In v2, when DecorationPosition is Left (1), Right (2), or Bottom (3), BorderTop is clamped between minMargin and maxMargin and applied as the window frame top border. In v2, setting BorderSize to None resets left, right, and bottom borders to 0, but top border remains clamped to [minMargin, maxMargin] if DecorationPosition != DecorationTop.</rule>
+</metric_calculation_rules>
+<key name="BorderLeft" type="integer" unit="pixels" default="5" engine="v1,v2">Base thickness of the left window border in normal window state. Subject to runtime clamping based on system BorderSize setting. Clobbered and ignored when DecorationPosition=1.</key>
+<key name="BorderRight" type="integer" unit="pixels" default="5" engine="v1,v2">Base thickness of the right window border in normal window state. Subject to runtime clamping based on system BorderSize setting. Clobbered and ignored when DecorationPosition=2.</key>
+<key name="BorderBottom" type="integer" unit="pixels" default="5" engine="v1,v2">Base thickness of the bottom window border in normal window state. Subject to runtime clamping based on system BorderSize setting. Clobbered and ignored when DecorationPosition=3.</key>
+<key name="BorderTop" type="integer" unit="pixels" default="0" engine="v1,v2">Frame margin added above the window when DecorationPosition is Left (1), Right (2), or Bottom (3). Subject to clamping between minMargin and maxMargin in v2. In v1, completely ignored across all decoration positions. In v1 and v2, clobbered by titlebar calculation when DecorationPosition=0.</key>
+<key name="TitleEdgeTop" type="integer" unit="pixels" default="5" engine="v1,v2">Padding between the top edge of the window frame and the top of the title area (buttons and caption).</key>
+<key name="TitleEdgeBottom" type="integer" unit="pixels" default="5" engine="v1,v2">Padding between the bottom of the title area and the top of the client contents.</key>
+<key name="TitleEdgeLeft" type="integer" unit="pixels" default="5" engine="v1,v2">Margin from the left window border to the left button group in normal window state.</key>
+<key name="TitleEdgeRight" type="integer" unit="pixels" default="5" engine="v1,v2">Margin from the right window border to the right button group in normal window state.</key>
+<key name="TitleEdgeTopMaximized" type="integer" unit="pixels" default="0" engine="v1,v2">Top padding of the titlebar when the window is maximized.</key>
+<key name="TitleEdgeBottomMaximized" type="integer" unit="pixels" default="0" engine="v1,v2">Bottom padding of the titlebar above the client window when maximized.</key>
+<key name="TitleEdgeLeftMaximized" type="integer" unit="pixels" default="0" engine="v1,v2">Left margin to the left button group when maximized.</key>
+<key name="TitleEdgeRightMaximized" type="integer" unit="pixels" default="0" engine="v1,v2">Right margin to the right button group when maximized.</key>
+<key name="TitleBorderLeft" type="integer" unit="pixels" default="5" engine="v1,v2">Horizontal space separating the left button group from the left boundary of the window caption text.</key>
+<key name="TitleBorderRight" type="integer" unit="pixels" default="5" engine="v1,v2">Horizontal space separating the right button group from the right boundary of the window caption text.</key>
+<key name="TitleHeight" type="integer" unit="pixels" default="20" engine="v1,v2">Nominal height of the title area. Clamped upward if buttons require more vertical space.</key>
+<key name="ButtonWidth" type="integer" unit="pixels" default="20" engine="v1,v2">Fallback width applied to all window buttons unless overridden by specific ButtonWidth* keys.</key>
+<key name="ButtonHeight" type="integer" unit="pixels" default="20" engine="v1,v2">Height applied to all window decoration buttons.</key>
+<key name="ButtonSpacing" type="integer" unit="pixels" default="5" engine="v1,v2">Horizontal spacing between adjacent buttons inside a DecorationButtonGroup. Scaled by buttonSizeFactor in v1; unscaled in v2.</key>
+<key name="ButtonMarginTop" type="integer" unit="pixels" default="0" engine="v1,v2">Vertical offset pushing buttons downward relative to the inner titlebar bounding box in normal windows. Expands titleHeight.</key>
+<key name="ButtonMarginTopMaximized" type="integer" unit="pixels" default="0" engine="v1,v2">Vertical offset pushing buttons downward relative to the inner titlebar bounding box in maximized windows. Does not expand titleHeight; setting this larger than ButtonMarginTop + TitleEdgeBottomMaximized pushes buttons down into window contents.</key>
+<key name="ExplicitButtonSpacer" type="integer" unit="pixels" default="10" engine="v1,v2">Width allocated to spacer items configured in the user titlebar button sequence.</key>
+<key name="PaddingLeft" type="integer" unit="pixels" default="0" engine="v1,v2">Drop-shadow margin extending outside the logical client frame on the left. Must match shadow extent in decoration.svg.</key>
+<key name="PaddingRight" type="integer" unit="pixels" default="0" engine="v1,v2">Drop-shadow margin extending outside the logical client frame on the right.</key>
+<key name="PaddingTop" type="integer" unit="pixels" default="0" engine="v1,v2">Drop-shadow margin extending outside the logical client frame on the top.</key>
+<key name="PaddingBottom" type="integer" unit="pixels" default="0" engine="v1,v2">Drop-shadow margin extending outside the logical client frame on the bottom.</key>
+<key name="ButtonWidthMinimize" type="integer" unit="pixels" fallback="ButtonWidth" engine="v1,v2">Explicit width override for the minimize window button.</key>
+<key name="ButtonWidthMaximizeRestore" type="integer" unit="pixels" fallback="ButtonWidth" engine="v1,v2">Explicit width override for the maximize and restore buttons.</key>
+<key name="ButtonWidthClose" type="integer" unit="pixels" fallback="ButtonWidth" engine="v1,v2">Explicit width override for the close button.</key>
+<key name="ButtonWidthAlldesktops" type="integer" unit="pixels" fallback="ButtonWidth" engine="v1,v2">Explicit width override for the sticky / all-desktops button. Note: parser key has lowercase d; writing ButtonWidthAllDesktops causes lookup failure and fallback.</key>
+<key name="ButtonWidthKeepabove" type="integer" unit="pixels" fallback="ButtonWidth" engine="v1,v2">Explicit width override for the keep-above button. Note: parser key has lowercase a; writing ButtonWidthKeepAbove causes lookup failure and fallback.</key>
+<key name="ButtonWidthKeepbelow" type="integer" unit="pixels" fallback="ButtonWidth" engine="v1,v2">Explicit width override for the keep-below button. Note: parser key has lowercase b; writing ButtonWidthKeepBelow causes lookup failure and fallback.</key>
+<key name="ButtonWidthShade" type="integer" unit="pixels" fallback="ButtonWidth" engine="v1,v2">Explicit width override for the shade / roll-up button.</key>
+<key name="ButtonWidthHelp" type="integer" unit="pixels" fallback="ButtonWidth" engine="v1,v2">Explicit width override for the contextual help button.</key>
+<key name="ButtonWidthMenu" type="integer" unit="pixels" fallback="ButtonWidth" engine="v1,v2">Explicit width override for the window operations menu button.</key>
+<key name="ButtonWidthAppMenu" type="integer" unit="pixels" fallback="ButtonWidthMenu" engine="v1,v2">Explicit width override for the global application menu button. Falls back to ButtonWidthMenu if not set. Warning: in engines v1 and v2, omitting this key when ButtonWidthMenu is defined causes the fallback value to be multiplied by scaleFactor twice under non-96 DPI displays.</key>
+</section>
+</configuration_file>
+<border_clamping_metrics>
+<clamping_behavior>In non-maximized mode, user-configured BorderLeft, BorderRight, and BorderBottom metrics are clamped via std::clamp(value, minMargin, maxMargin) based on the active KDecoration3::BorderSize setting.</clamping_behavior>
+<border_size enum="None" id="0" min_margin="0" max_margin="0">BorderLeft, BorderRight, and BorderBottom are unconditionally forced to 0. Titlebar remains visible.</border_size>
+<border_size enum="NoSides" id="1" min_margin="1" max_margin="4">BorderLeft and BorderRight are unconditionally forced to 0. BorderBottom is clamped between 1 and 4 pixels.</border_size>
+<border_size enum="Tiny" id="2" min_margin="1" max_margin="4">BorderLeft, BorderRight, and BorderBottom are clamped between 1 and 4 pixels.</border_size>
+<border_size enum="Normal" id="3" min_margin="4" max_margin="6">Default KDE Plasma border metric. BorderLeft, BorderRight, and BorderBottom are clamped between 4 and 6 pixels.</border_size>
+<border_size enum="Large" id="4" min_margin="6" max_margin="8">BorderLeft, BorderRight, and BorderBottom are clamped between 6 and 8 pixels.</border_size>
+<border_size enum="VeryLarge" id="5" min_margin="8" max_margin="12">BorderLeft, BorderRight, and BorderBottom are clamped between 8 and 12 pixels.</border_size>
+<border_size enum="Huge" id="6" min_margin="12" max_margin="20">BorderLeft, BorderRight, and BorderBottom are clamped between 12 and 20 pixels.</border_size>
+<border_size enum="VeryHuge" id="7" min_margin="23" max_margin="30">BorderLeft, BorderRight, and BorderBottom are clamped between 23 and 30 pixels.</border_size>
+<border_size enum="Oversized" id="8" min_margin="36" max_margin="48">BorderLeft, BorderRight, and BorderBottom are clamped between 36 and 48 pixels.</border_size>
+<resize_only_borders>
+<rule target="top">Top resize-only zone is unconditionally initialized to settings()-&gt;largeSpacing().</rule>
+<rule condition="BorderSize == None">When window is not horizontally maximized, invisible left and right resize zones are set to settings()-&gt;largeSpacing(). When not vertically maximized, bottom resize zone is set to largeSpacing().</rule>
+<rule condition="BorderSize == NoSides">When window is not horizontally maximized, invisible left and right resize zones are set to settings()-&gt;largeSpacing().</rule>
+</resize_only_borders>
+</border_clamping_metrics>
+<button_scaling_system>
+<configuration_source file="~/.config/auroraerc" group="${THEME_NAME}" key="ButtonSize"/>
+<formula engine="v2">buttonSizeFactor = 1.0 + (ButtonSize - 1) * 0.2</formula>
+<mapping_table>
+<size index="0" name="Tiny" factor="0.8">Button scale factor of 80% applied when ButtonSize=0.</size>
+<size index="1" name="Normal" factor="1.0" default="true">Standard button scale factor of 100% applied when ButtonSize=1.</size>
+<size index="2" name="Large" factor="1.2">Button scale factor of 120% applied when ButtonSize=2.</size>
+<size index="3" name="Very Large" factor="1.4">Button scale factor of 140% applied when ButtonSize=3.</size>
+<size index="4" name="Huge" factor="1.6">Button scale factor of 160% applied when ButtonSize=4.</size>
+<size index="5" name="Very Huge" factor="1.8">Button scale factor of 180% applied when ButtonSize=5.</size>
+<size index="6" name="Oversized" factor="2.0">Button scale factor of 200% applied when ButtonSize=6.</size>
+</mapping_table>
+<applied_dimensions>
+<dimension target="width">buttonWidth * buttonSizeFactor</dimension>
+<dimension target="height">buttonHeight * buttonSizeFactor</dimension>
+<dimension target="spacing">buttonSpacing * buttonSizeFactor in v1 QML engine; v2 preserves unscaled buttonSpacing.</dimension>
+<dimension target="spacer">explicitButtonSpacer * buttonSizeFactor</dimension>
+</applied_dimensions>
+</button_scaling_system>
+<button_positioning_and_caption_geometry>
+<inner_title_rect>innerTitleRect = QRectF(0, 0, size.width, borders.top).marginsRemoved(titleEdges). X equals titleEdges.left, Y equals titleEdges.top, width equals size.width - titleEdges.left - titleEdges.right.</inner_title_rect>
+<left_buttons_position>leftButtons.pos = (innerTitleRect.x, innerTitleRect.y + buttonMarginTop). When maximized, uses titleEdgesMaximized.left, titleEdgesMaximized.top, and buttonMarginTopMaximized.</left_buttons_position>
+<right_buttons_position>rightButtons.pos = (innerTitleRect.x + innerTitleRect.width - rightButtons.width, innerTitleRect.y + buttonMarginTop). Aligns right button group to the right edge offset by titleEdges.right.</right_buttons_position>
+<caption_bounding_box>
+<metric target="left">leftButtons.geometry.right + TitleBorderLeft</metric>
+<metric target="right">rightButtons.geometry.left - TitleBorderRight</metric>
+<metric target="width">right - left</metric>
+<metric target="top">window.isMaximized ? TitleEdgeTopMaximized : TitleEdgeTop</metric>
+<metric target="height" engine="v2">std::max(TitleHeight, ButtonHeight)</metric>
+<metric target="height" engine="v1">std::max(TitleHeight, ButtonHeight * buttonSizeFactor)</metric>
+<text_elision engine="v2">Qt::ElideMiddle</text_elision>
+<text_elision engine="v1">Qt::ElideRight</text_elision>
+<drawing_flags>alignment | verticalAlignment | Qt::TextSingleLine</drawing_flags>
+</caption_bounding_box>
+</button_positioning_and_caption_geometry>
+<svg_asset_specification file="decoration.svg">
+<structure format="KSvg::FrameSvg">9-slice scalable border element system. Slices scale according to frame geometry while corners retain native aspect ratios.</structure>
+<element_naming_template>${prefix}-${slice_id} (e.g., decoration-center, decoration-topleft, innerborder-bottom)</element_naming_template>
+<slice_elements>
+<element id="center">Center fill area for titlebar and client backgrounds.</element>
+<element id="top">Top border edge line; stretched horizontally.</element>
+<element id="bottom">Bottom border edge line; stretched horizontally.</element>
+<element id="left">Left border edge line; stretched vertically.</element>
+<element id="right">Right border edge line; stretched vertically.</element>
+<element id="topleft">Top-left corner visual.</element>
+<element id="topright">Top-right corner visual.</element>
+<element id="bottomleft">Bottom-left corner visual.</element>
+<element id="bottomright">Bottom-right corner visual.</element>
+</slice_elements>
+<margin_hints>
+<hint id="${prefix}-hint-top-margin" fallback="hint-top-margin" type="real">Native unscaled height of the top slice in pixels.</hint>
+<hint id="${prefix}-hint-bottom-margin" fallback="hint-bottom-margin" type="real">Native unscaled height of the bottom slice in pixels.</hint>
+<hint id="${prefix}-hint-left-margin" fallback="hint-left-margin" type="real">Native unscaled width of the left slice in pixels.</hint>
+<hint id="${prefix}-hint-right-margin" fallback="hint-right-margin" type="real">Native unscaled width of the right slice in pixels.</hint>
+<hint id="${prefix}-hint-stretch-borders" fallback="hint-stretch-borders" type="boolean">When present, border edges stretch rather than tile.</hint>
+<hint id="${prefix}-hint-tile-center" fallback="hint-tile-center" type="boolean">When present, the center slice tiles rather than stretches.</hint>
+</margin_hints>
+<prefixes>
+<prefix name="decoration" required="true" fallback="none">Main window border and titlebar for an active normal window. Frame is sized to window size plus padding (size().grownBy(padding)).</prefix>
+<prefix name="decoration-inactive" required="false" fallback="decoration">Border and titlebar frame rendered when window is unfocused/inactive.</prefix>
+<prefix name="decoration-maximized" required="false" fallback="decoration">Titlebar rendered when the window is maximized and active. Rendered with enabledBorders = NoBorder; only top titlebar section is drawn, filling window width.</prefix>
+<prefix name="decoration-maximized-inactive" required="false" fallback="decoration-maximized -&gt; decoration">Titlebar rendered when the window is maximized and inactive. Falls back directly to decoration-maximized, then to decoration.</prefix>
+<prefix name="innerborder" required="false" fallback="none">Secondary 9-slice frame rendered inside the window borders for active normal windows. In v2, painted at QPointF(borders.left - innerBorder.leftMargin, borders.top - decoration.topMargin). In v1, visible only if parent.borders &gt; fixedMargins on all four sides. Disabled in maximized state.</prefix>
+<prefix name="innerborder-inactive" required="false" fallback="none">Secondary 9-slice frame rendered inside the window borders for inactive normal windows. If absent, no inner border is rendered on inactive windows (does not fall back to innerborder). Disabled in maximized state.</prefix>
+<prefix name="mask" required="false" fallback="none">Shape mask used by KWin compositor to apply background blur (KWindowEffects / blur effect) and window shape clipping. Resized to size().grownBy(padding).shrunkBy(1, 1, 1, 1) to eliminate anti-aliasing artifacts along edges.</prefix>
+</prefixes>
+</svg_asset_specification>
+<button_asset_specification>
+<structure format="KSvg::FrameSvg">Each button SVG is loaded via KSvg::FrameSvg. A button state can be authored as either a single element matching the state prefix (e.g. &lt;g id="active"&gt;) scaled to button dimensions, or as a full 9-slice frame using ${state_prefix}-${slice_id} sub-elements (e.g. active-center, active-topleft) with corresponding hint elements.</structure>
+<supported_buttons>
+<button id="Close" file="close.svg">Closes the window. Hidden if window-&gt;isCloseable() is false.</button>
+<button id="Maximize" file="maximize.svg">Toggles window maximization. Hidden if window-&gt;isMaximizeable() is false.</button>
+<button id="Restore" file="restore.svg" fallback="maximize.svg">Restores maximized window to normal geometry. Rendered in place of maximize button when window is maximized.</button>
+<button id="Minimize" file="minimize.svg">Minimizes window to taskbar. Hidden if window-&gt;isMinimizeable() is false.</button>
+<button id="OnAllDesktops" file="alldesktops.svg">Pins window to all virtual desktops. Enters pressed state when toggled on.</button>
+<button id="KeepAbove" file="keepabove.svg">Forces window to stay above other windows. Enters pressed state when toggled on.</button>
+<button id="KeepBelow" file="keepbelow.svg">Forces window to stay below other windows. Enters pressed state when toggled on.</button>
+<button id="Shade" file="shade.svg">Rolls window up to titlebar only. Hidden if window-&gt;isShadeable() is false. Enters pressed state when shaded.</button>
+<button id="ContextHelp" file="help.svg">Enters what&apos;s-this contextual help mode. Hidden if window-&gt;providesContextHelp() is false.</button>
+<button id="Menu" file="menu.svg">Opens window system control menu. Falls back to application icon if file is absent.</button>
+<button id="ApplicationMenu" file="appmenu.svg">Opens application global menu popup HUD. Hidden if window has no app menu. Falls back to application icon if file is absent.</button>
+<button id="Spacer" file="none">Invisible spacer with explicitButtonSpacer * buttonSizeFactor width.</button>
+</supported_buttons>
+<button_states>
+<state prefix="active" required="true">Default idle appearance for button on an active, focused window.</state>
+<state prefix="hover" required="false" fallback="active">Mouse cursor is hovering directly over the button, or over any button in group if ButtonGroupHover=true.</state>
+<state prefix="pressed" required="false" fallback="active">Mouse button is depressed, or button is in checked/toggled state (e.g. KeepAbove, OnAllDesktops, Shade). There is no checked prefix; checked buttons enter the pressed state.</state>
+<state prefix="deactivated" required="false" fallback="active">Action is disabled on active window (e.g. window cannot close or minimize).</state>
+<state prefix="inactive" required="false" fallback="active">Default idle appearance on an unfocused/inactive window.</state>
+<state prefix="hover-inactive" required="false" fallback="hover -&gt; inactive -&gt; active">Mouse cursor hovers over button on an inactive window.</state>
+<state prefix="pressed-inactive" required="false" fallback="pressed -&gt; inactive -&gt; active">Button pressed or checked/toggled on an inactive window.</state>
+<state prefix="deactivated-inactive" required="false" fallback="deactivated -&gt; inactive -&gt; active">Action disabled on an inactive window.</state>
+</button_states>
+<state_evaluation_precedence>
+<rule priority="1">Pressed State: Triggered when mouse button is down OR (button is checked/toggled AND button is not Maximize). Overrides Hovered and Disabled states.</rule>
+<rule priority="2">Hovered State: Triggered when isHovered() OR isParentHovered(). Overrides Disabled state.</rule>
+<rule priority="3">Disabled State: Triggered when !isEnabled().</rule>
+<rule priority="4">Idle Normal State: Applied when neither Pressed, Hovered, nor Disabled.</rule>
+</state_evaluation_precedence>
+<resolution_matrix>
+<eval state="Active | Pressed" sequence="pressed -&gt; active"/>
+<eval state="Active | Hovered" sequence="hover -&gt; active"/>
+<eval state="Active | Disabled" sequence="deactivated -&gt; active"/>
+<eval state="Active" sequence="active"/>
+<eval state="Inactive | Pressed" sequence="pressedInactive -&gt; pressed -&gt; inactive -&gt; active"/>
+<eval state="Inactive | Hovered" sequence="hoverInactive -&gt; hover -&gt; inactive -&gt; active"/>
+<eval state="Inactive | Disabled" sequence="deactivatedInactive -&gt; deactivated -&gt; inactive -&gt; active"/>
+<eval state="Inactive" sequence="inactive -&gt; active"/>
+</resolution_matrix>
+</button_asset_specification>
+<shadow_pipeline>
+<generation_logic>
+<step index="1">If PaddingLeft, PaddingTop, PaddingRight, and PaddingBottom are all 0, or if the window is maximized, shadow generation is bypassed and DecorationShadow is cleared to nullptr.</step>
+<step index="2">An offscreen QImage is allocated matching currentDecoration-&gt;frameSize() (i.e. client window size + padding margins) in Format_ARGB32_Premultiplied.</step>
+<step index="3">currentDecoration-&gt;paintFrame(&amp;painter) renders the 9-slice SVG frame including its drop-shadow fringes into the image buffer.</step>
+<step index="4">The inner client geometry rect = QRectF(QPointF(), imageSize).marginsRemoved(padding) is erased to fully transparent using QPainter::CompositionMode_DestinationOut.</step>
+<step index="5">The resulting hollow shadow frame is registered with KWin compositor via KDecoration3::DecorationShadow, passing padding as the outer shadow margin and innerRect as innerShadowRect.</step>
+</generation_logic>
+</shadow_pipeline>
+<blur_mask_pipeline>
+<generation_logic>
+<step index="1">Engine searches for element prefix &quot;mask&quot; in decoration.svg. If missing, window blur region is disabled.</step>
+<step index="2">When window is maximized: Blur region is set unconditionally to QRect(0, 0, width, height).</step>
+<step index="3">When window is in normal state: KSvg::FrameSvg for &quot;mask&quot; is resized to size().grownBy(padding).shrunkBy(1, 1, 1, 1). The 1px inward adjustment prevents fractional antialiasing artifacts from peeking out from behind the SVG border.</step>
+<step index="4">The mask QRegion is translated by (-padding.left + 1, -padding.top + 1) and committed via setBlurRegion(mask).</step>
+</generation_logic>
+</blur_mask_pipeline>
+<global_wm_palette_fallbacks config_file="~/.config/kdeglobals" group="WM">
+<entry name="frame" type="QColor" fallback="QPalette::Window (Active)">Window border frame base color for active windows.</entry>
+<entry name="inactiveFrame" type="QColor" fallback="frame">Window border frame base color for inactive windows.</entry>
+<entry name="activeBackground" type="QColor" fallback="QPalette::Highlight (Active)">Titlebar background base color for active windows.</entry>
+<entry name="inactiveBackground" type="QColor" fallback="inactiveFrame">Titlebar background base color for inactive windows.</entry>
+<entry name="activeBlend" type="QColor" fallback="activeBackground.darker(110)">Gradient end blend color for active titlebars.</entry>
+<entry name="inactiveBlend" type="QColor" fallback="inactiveBackground.darker(110)">Gradient end blend color for inactive titlebars.</entry>
+<entry name="activeForeground" type="QColor" fallback="QPalette::HighlightedText (Active)">Titlebar text and icon base color for active windows.</entry>
+<entry name="inactiveForeground" type="QColor" fallback="activeForeground.darker()">Titlebar text and icon base color for inactive windows.</entry>
+<entry name="activeTitleBtnBg" type="QColor" fallback="frame.lighter(130)">Titlebar button background tint for active windows.</entry>
+<entry name="inactiveTitleBtnBg" type="QColor" fallback="inactiveFrame.lighter(130)">Titlebar button background tint for inactive windows.</entry>
+<entry name="handle" type="QColor" fallback="frame">Corner and edge resize handle accent color for active windows.</entry>
+<entry name="inactiveHandle" type="QColor" fallback="handle">Corner and edge resize handle accent color for inactive windows.</entry>
+</global_wm_palette_fallbacks>
+<metadata_specification>
+<svg_desktop_entry file="metadata.desktop">
+<group name="Desktop Entry">
+<entry key="Name" type="string" required="true">Human-readable theme name displayed in System Settings. Mandatory for Aurorae v2 theme discovery.</entry>
+<entry key="Comment" type="string" required="false">Theme description and subtitle.</entry>
+<entry key="X-KDE-PluginInfo-Name" type="string" required="true">Internal identifier matching the theme folder name exactly.</entry>
+<entry key="X-KDE-PluginInfo-Author" type="string" required="false">Author full name.</entry>
+<entry key="X-KDE-PluginInfo-Email" type="string" required="false">Author contact email.</entry>
+<entry key="X-KDE-PluginInfo-Version" type="string" required="false">Theme version string.</entry>
+<entry key="X-KDE-PluginInfo-Category" type="string" default="Window Decoration Aurorae">Category identifier for KNewStuff.</entry>
+<entry key="X-KDE-PluginInfo-License" type="string" default="GPL">Theme license identifier.</entry>
+<entry key="X-KDE-PluginInfo-Website" type="string" required="false">Theme project or source URL.</entry>
+</group>
+</svg_desktop_entry>
+<qml_package_metadata file="metadata.json">
+<property name="KPackageStructure" type="string" default="KWin/Decoration">Mandatory KPackage structure declaration identifying the package as a KWin window decoration.</property>
+<property name="X-KWin-Config-TranslationDomain" type="string" default="aurorae">Gettext translation catalog domain for theme UI forms.</property>
+<group name="KPlugin">
+<entry key="Id" type="string" required="true">Unique plugin identifier following kwin4_decoration_qml_${NAME} format.</entry>
+<entry key="Name" type="string" required="true">Human-readable theme name displayed in KWin configuration.</entry>
+<entry key="Description" type="string" required="false">Theme description string.</entry>
+<entry key="License" type="string" default="GPL">Plugin license string.</entry>
+<entry key="Authors" type="array" required="false">List of author objects containing Name and Email keys.</entry>
+</group>
+</qml_package_metadata>
+</metadata_specification>
+<qml_decoration_engine module="org.kde.kwin.decoration" version="0.1">
+<context_properties>
+<property name="decoration" type="Aurorae::Decoration*">Root decoration controller. Exposes client window state, title item installation, and config reading.</property>
+<property name="decorationSettings" type="KDecoration3::DecorationSettings*">Global KWin decoration settings including font, borderSize, and titleButtonsLeft/Right.</property>
+<property name="auroraeTheme" type="Aurorae::AuroraeTheme*">Theme properties instance exposing all resolved metrics and colors parsed from ${THEME_NAME}rc.</property>
+</context_properties>
+<type name="Decoration" inherits="QQuickItem">
+<property name="borders" type="Borders">Margins defining normal window frame boundaries (left, top, right, bottom).</property>
+<property name="maximizedBorders" type="Borders">Margins defining maximized window frame boundaries.</property>
+<property name="extendedBorders" type="Borders">Invisible resize hit areas extending outside the visible borders.</property>
+<property name="padding" type="Borders">Drop-shadow padding margins.</property>
+<property name="alpha" type="bool" default="true">Whether decoration buffer uses an alpha channel.</property>
+<method name="installTitleItem">Registers titlebar geometry with KWin to enable double-click maximize, window dragging, and system context menus.</method>
+</type>
+<type name="Borders" inherits="QObject">
+<property name="left" type="int">Left border width in pixels.</property>
+<property name="right" type="int">Right border width in pixels.</property>
+<property name="top" type="int">Top border height in pixels.</property>
+<property name="bottom" type="int">Bottom border height in pixels.</property>
+<method name="setAllBorders">Sets left, right, bottom, and top to value.</method>
+<method name="setBorders">Sets left, right, and bottom to value.</method>
+<method name="setSideBorders">Sets left and right to value.</method>
+<method name="setTitle">Sets top border to value.</method>
+</type>
+<type name="DecorationOptions" inherits="QObject">
+<property name="deco" type="KDecoration3::Decoration*">Decoration instance to attach for palette and window state change synchronization.</property>
+<property name="titleBarColor" type="QColor" access="readonly">Current titlebar background color respecting active/inactive palette.</property>
+<property name="titleBarBlendColor" type="QColor" access="readonly">Gradient blend counterpart color for titlebars.</property>
+<property name="fontColor" type="QColor" access="readonly">Window title font color.</property>
+<property name="buttonColor" type="QColor" access="readonly">Titlebar button foreground color.</property>
+<property name="borderColor" type="QColor" access="readonly">Window frame border color.</property>
+<property name="resizeHandleColor" type="QColor" access="readonly">Corner and edge resize handle accent color.</property>
+<property name="titleFont" type="QFont" access="readonly">Active titlebar font defined in system accessibility / font settings.</property>
+<property name="titleButtonsLeft" type="QList&lt;int&gt;" access="readonly">Enumerated button IDs configured for the left side of the titlebar.</property>
+<property name="titleButtonsRight" type="QList&lt;int&gt;" access="readonly">Enumerated button IDs configured for the right side of the titlebar.</property>
+<property name="mousePressAndHoldInterval" type="int" access="readonly">System mouse press-and-hold duration threshold in milliseconds.</property>
+</type>
+<type name="ColorHelper" inherits="QObject">
+<property name="contrast" type="qreal" access="readonly">System palette contrast ratio from KColorScheme (0.0 to 1.0).</property>
+<method name="shade">Generates a shaded tonal variant for 3D bevels, borders, and frames with optional contrast override (-1.0 to 1.0).</method>
+<method name="multiplyAlpha">Multiplies color alpha by factor.</method>
+<method name="background">Fetches standard KColorScheme background colors.</method>
+<method name="foreground">Fetches standard KColorScheme text and glyph colors.</method>
+<enum name="ShadeRole">
+<val name="LightShade" id="0"/>
+<val name="MidlightShade" id="1"/>
+<val name="MidShade" id="2"/>
+<val name="DarkShade" id="3"/>
+<val name="ShadowShade" id="4"/>
+</enum>
+<enum name="BackgroundRole">
+<val name="NormalBackground" id="0"/>
+<val name="AlternateBackground" id="1"/>
+<val name="ActiveBackground" id="2"/>
+<val name="LinkBackground" id="3"/>
+<val name="VisitedBackground" id="4"/>
+<val name="NegativeBackground" id="5"/>
+<val name="NeutralBackground" id="6"/>
+<val name="PositiveBackground" id="7"/>
+</enum>
+<enum name="ForegroundRole">
+<val name="NormalText" id="0"/>
+<val name="InactiveText" id="1"/>
+<val name="ActiveText" id="2"/>
+<val name="LinkText" id="3"/>
+<val name="VisitedText" id="4"/>
+<val name="NegativeText" id="5"/>
+<val name="NeutralText" id="6"/>
+<val name="PositiveText" id="7"/>
+</enum>
+</type>
+<button_enum_mapping>
+<button id="0" name="DecorationButtonNone"/>
+<button id="1" name="DecorationButtonMenu"/>
+<button id="2" name="DecorationButtonApplicationMenu"/>
+<button id="3" name="DecorationButtonOnAllDesktops"/>
+<button id="4" name="DecorationButtonQuickHelp"/>
+<button id="5" name="DecorationButtonMinimize"/>
+<button id="6" name="DecorationButtonMaximizeRestore"/>
+<button id="7" name="DecorationButtonClose"/>
+<button id="8" name="DecorationButtonKeepAbove"/>
+<button id="9" name="DecorationButtonKeepBelow"/>
+<button id="10" name="DecorationButtonShade"/>
+<button id="11" name="DecorationButtonResize"/>
+<button id="12" name="DecorationButtonExplicitSpacer"/>
+</button_enum_mapping>
+</qml_decoration_engine>
+</Aurorae>
