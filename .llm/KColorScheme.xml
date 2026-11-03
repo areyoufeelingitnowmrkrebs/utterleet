@@ -1,0 +1,267 @@
+<KColorScheme>
+<filesystem_contract>
+<file_location type="user" path="~/.local/share/color-schemes/${SCHEME_ID}.colors">User-installed color scheme definition file. Takes precedence over system schemes with identical filenames.</file_location>
+<file_location type="system" path="/usr/share/color-schemes/${SCHEME_ID}.colors">System-wide color scheme directory provided by distribution packages.</file_location>
+<file_location type="system_fallback" path="/usr/local/share/color-schemes/${SCHEME_ID}.colors">Secondary system-wide location for administrator-deployed themes.</file_location>
+<file_location type="active_session" path="~/.config/kdeglobals">Active global settings file. Plasma session applicators and KColorSchemeManager sync active scheme keys into kdeglobals under corresponding section headers.</file_location>
+<file_location type="app_override" path="~/.config/${APPNAME}rc">Application-specific override configuration containing custom [Colors:*], [General], or [UiSettings] sections.</file_location>
+<naming_rule type="file_id">The filename base before .colors represents the canonical Scheme ID (e.g., BreezeDark.colors has ID BreezeDark). KColorSchemeManager loads and stores schemes in UiSettings/ColorScheme using this identifier.</naming_rule>
+<naming_rule type="display_name">Defined by key [General]/Name. Visible in System Settings and application pickers. Defaults to filename base if omitted.</naming_rule>
+<naming_rule type="precedence">When schemes in user and system directories share an identical filename, the file in ~/.local/share/color-schemes overrides the system file.</naming_rule>
+<preview_contract type="swatch_quadrants">KColorSchemeManager::createPreview generates a 16x16 and 24x24 four-quadrant preview icon filled over a black (#000000) base frame: Top-Left quadrant renders Colors:Window/BackgroundNormal; Top-Right renders Colors:Button/BackgroundNormal; Bottom-Left renders Colors:View/BackgroundNormal; Bottom-Right renders Colors:Selection/BackgroundNormal.</preview_contract>
+</filesystem_contract>
+<syntax_contract>
+<type_format name="QColor" format="R,G,B or R,G,B,A" range="0-255 per channel">Comma-delimited integers without spaces (e.g., 35,38,41 or 35,38,41,255). Serialized by KConfigGroup::readEntry and writeEntry. Hexadecimal notations (#RRGGBB) are strictly invalid.</type_format>
+<type_format name="bool" format="true|false" range="boolean">Case-insensitive boolean literal.</type_format>
+<type_format name="int" format="integer" range="signed 32-bit">Standard integer representation.</type_format>
+<type_format name="qreal" format="floating-point" range="decimal">Dot-separated floating point value.</type_format>
+<type_format name="string" format="UTF-8 text" range="arbitrary">Standard unquoted string literal.</type_format>
+</syntax_contract>
+<section id="General">
+<key name="Name" type="string" default="${FILENAME_BASE}">User-facing scheme name shown in color scheme selection lists, System Settings, and application scheme pickers. Defaults to the filename base without .colors if omitted.</key>
+<key name="ColorSchemeHash" type="string" default="">SHA-1 cryptographic checksum of the .colors file written automatically into kdeglobals by session startup and colorsapplicator to track modifications. Omit from theme source files.</key>
+<key name="AccentColor" type="QColor" default="invalid">Defines custom desktop accent hue applied over selection, focus, links, and titlebars. When set to a valid non-transparent color, triggers dynamic tinting across ColorSets and titlebars.</key>
+<key name="TitlebarIsAccentColored" type="bool" default="false" fallback="accentActiveTitlebar">Forces active window titlebar and Header background to render in the accent color instead of Window/Header background. When true, active header background becomes 70% accent blended over Window background, and active header text is high-contrast white or black.</key>
+<key name="accentActiveTitlebar" type="bool" default="false">Legacy fallback key for TitlebarIsAccentColored. Evaluated only if TitlebarIsAccentColored is omitted.</key>
+<key name="TintFactor" type="qreal" default="0.15" min="0.0" max="1.0">Controls blending strength between base surface colors and AccentColor in OKLab color space linear sRGB. Setting this key activates base surface tinting across all ColorSets. If omitted, tintAccent is false and base surfaces remain untouched even when AccentColor is defined.</key>
+</section>
+<section id="UiSettings">
+<key name="ColorScheme" type="string" default="">Active Scheme ID applied to the desktop session in kdeglobals or to an application in its local rc file. Setting to empty string resets to the default system scheme.</key>
+</section>
+<section id="KDE">
+<key name="contrast" type="int" default="7" min="0" max="10" unit="decile">Global 3D shading contrast factor controlling shade generation for bevels, frames, splitters, and embossed borders. Multiplied by 0.1 to yield a 0.0 to 1.0 contrast multiplier in KColorScheme::contrastF(). Higher values intensify highlights and shadows.</key>
+<key name="frameContrast" type="qreal" default="0.2" min="0.0" max="1.0">Border outline contrast ratio for QtQuick and Kirigami platform frame borders and separator lines. Clamped between 0.0 and 1.0. Higher values yield darker, crisper boundaries around cards, toolbars, and grouped widgets.</key>
+</section>
+<section id="WM">
+<key name="activeBackground" type="QColor" fallback="Colors:Header/BackgroundNormal -&gt; Colors:Selection/BackgroundNormal -&gt; QPalette::Highlight">Background canvas fill color for active window decoration titlebars. Written into kdeglobals by colorsapplicator from active Colors:Header. Read by KWin decoration engine when Colors:Header is omitted from the scheme.</key>
+<key name="activeForeground" type="QColor" fallback="Colors:Header/ForegroundNormal -&gt; Colors:Selection/ForegroundNormal -&gt; QPalette::HighlightedText">Text and button glyph color for active window decoration titlebars. Written into kdeglobals from active Colors:Header. Read by KWin when Colors:Header is omitted.</key>
+<key name="inactiveBackground" type="QColor" fallback="Colors:Header[Inactive]/BackgroundNormal -&gt; activeBackground">Background canvas fill color for inactive window decoration titlebars. Read by KWin when Colors:Header is omitted.</key>
+<key name="inactiveForeground" type="QColor" fallback="Colors:Header[Inactive]/ForegroundNormal -&gt; activeForeground.darker()">Text and button glyph color for inactive window decoration titlebars. Read by KWin when Colors:Header is omitted.</key>
+<key name="activeBlend" type="QColor" fallback="Colors:Header/BackgroundNormal">Secondary gradient blend color for active titlebars in legacy gradient-capable decoration engines. Ignored by flat Breeze decorations.</key>
+<key name="inactiveBlend" type="QColor" fallback="Colors:Header[Inactive]/BackgroundNormal">Secondary gradient blend color for inactive titlebars in legacy gradient-capable decoration engines. Ignored by flat Breeze decorations.</key>
+<key name="frame" type="QColor" fallback="Colors:Window/BackgroundNormal -&gt; QPalette::Window">Outer window border outline color for active windows in legacy window decorations. Read by KWin only when Colors:Header is omitted.</key>
+<key name="inactiveFrame" type="QColor" fallback="frame">Outer window border outline color for inactive windows in legacy window decorations. Read by KWin only when Colors:Header is omitted.</key>
+</section>
+<section id="ColorEffects:Inactive">
+<key name="Enable" type="bool" default="false">Toggles algorithmic post-processing effects on inactive window widgets and text. When false, inactive windows retain identical colors to active windows unless explicit Inactive subgroups exist.</key>
+<key name="ChangeSelectionColor" type="bool" default="true" fallback="Enable">When true, unfocused selection highlights in inactive windows revert to Colors:Window/BackgroundNormal tinted with Colors:Selection/BackgroundNormal at 40% (0.4) opacity, simulating GTK-style inactive selection.</key>
+<key name="IntensityEffect" type="int" default="0" min="0" max="3">Intensity filter algorithm: 0=NoEffect, 1=Shade (KColorUtils::shade), 2=Darken (KColorUtils::darken), 3=Lighten (KColorUtils::lighten). Modulates luma of all background, foreground, and decoration roles.</key>
+<key name="IntensityAmount" type="qreal" default="0.0" min="-1.0" max="1.0">Intensity scaling factor passed to KColorUtils functions. Positive values lighten; negative darken.</key>
+<key name="ColorEffect" type="int" default="1" min="0" max="3">Color adjustment algorithm: 0=NoEffect, 1=Desaturate (darken with 0.0 amount and 1.0 - amount chroma), 2=Fade (mix with Color key), 3=Tint (tint with Color key).</key>
+<key name="ColorAmount" type="qreal" default="-0.9" min="-1.0" max="1.0">Color effect blending amount. When ColorEffect=1, desaturates chroma by (1.0 - ColorAmount). For Fade/Tint, determines blend ratio with Color.</key>
+<key name="Color" type="QColor" default="112,111,110">Target tint/fade color used when ColorEffect is set to 2 (Fade) or 3 (Tint). Ignored if ColorEffect is 0 or 1.</key>
+<key name="ContrastEffect" type="int" default="2" min="0" max="2">Foreground-to-background contrast algorithm: 0=NoEffect, 1=Fade (mixes foreground into background), 2=Tint (tints foreground with background). Modulates inactive foreground readability against the background.</key>
+<key name="ContrastAmount" type="qreal" default="0.25" min="0.0" max="1.0">Strength of foreground mixing/tinting against the background. Higher values push text closer to the background tone.</key>
+</section>
+<section id="ColorEffects:Disabled">
+<key name="Enable" type="bool" default="true">Toggles algorithmic disabled-state generation for widgets and text. Enabled by default across upstream Plasma.</key>
+<key name="IntensityEffect" type="int" default="2" min="0" max="3">Intensity filter algorithm: 0=NoEffect, 1=Shade, 2=Darken, 3=Lighten. Darkens disabled elements by default.</key>
+<key name="IntensityAmount" type="qreal" default="0.10" min="-1.0" max="1.0">Intensity scaling factor applied to disabled surfaces. Controls degree of dimming.</key>
+<key name="ColorEffect" type="int" default="0" min="0" max="3">Color adjustment algorithm: 0=NoEffect, 1=Desaturate, 2=Fade, 3=Tint. Default disables chromatic shifts on disabled widgets.</key>
+<key name="ColorAmount" type="qreal" default="0.0" min="-1.0" max="1.0">Blending intensity for ColorEffect on disabled elements. Inactive when ColorEffect=0.</key>
+<key name="Color" type="QColor" default="56,56,56">Target tint color for disabled widgets when ColorEffect is 2 (Fade) or 3 (Tint).</key>
+<key name="ContrastEffect" type="int" default="1" min="0" max="2">Foreground contrast algorithm: 0=NoEffect, 1=Fade, 2=Tint. Blends disabled text into the widget background.</key>
+<key name="ContrastAmount" type="qreal" default="0.65" min="0.0" max="1.0">Fades disabled text 65 percent into the underlying background to produce standard muted disabled text.</key>
+</section>
+<color_sets>
+<role_definitions>
+<role name="BackgroundNormal" type="QColor">Standard widget canvas, dialog backdrop, or view pane background. Fills viewport, canvas, or dialog window base.</role>
+<role name="BackgroundAlternate" type="QColor">Alternating row color for zebra-striped lists, tree views, tables, and differentiated interactive controls.</role>
+<role name="ForegroundNormal" type="QColor">Primary body text, labels, item headers, and standard icon monochrome glyph tint.</role>
+<role name="ForegroundInactive" type="QColor">Secondary, subtitle, de-emphasized, placeholder, caption, or timestamp text.</role>
+<role name="ForegroundActive" type="QColor">Hovered labels, active tab headers, dynamic focus text items, and emphasized status indicators.</role>
+<role name="ForegroundLink" type="QColor">Actionable hyperlinked text, URL references, and inline action triggers.</role>
+<role name="ForegroundVisited" type="QColor">Previously visited hyperlinked text and history-logged links.</role>
+<role name="ForegroundNegative" type="QColor">Error text, destructive action labels, delete prompts, failure notifications, and invalid input borders.</role>
+<role name="ForegroundNeutral" type="QColor">Warning banners, caution strings, transient status labels, and pending state indicators.</role>
+<role name="ForegroundPositive" type="QColor">Success labels, completion banners, valid input ticks, and added diff lines.</role>
+<role name="DecorationFocus" type="QColor">Keyboard focus indicator outlines, selection rings, and active tab indicator strips.</role>
+<role name="DecorationHover" type="QColor">Mouseover borders, hover indicator rings, and glowing edges on interactive buttons and inputs.</role>
+</role_definitions>
+<color_set id="Colors:View" description="Scrollable content areas, item views, text edits, and editable canvases.">
+<fallback_defaults>
+<color role="BackgroundNormal" default="255,255,255"/>
+<color role="BackgroundAlternate" default="247,247,247"/>
+<color role="ForegroundNormal" default="35,38,41"/>
+<color role="ForegroundInactive" default="112,125,138"/>
+<color role="ForegroundActive" default="61,174,233"/>
+<color role="ForegroundLink" default="41,128,185"/>
+<color role="ForegroundVisited" default="155,89,182"/>
+<color role="ForegroundNegative" default="218,68,83"/>
+<color role="ForegroundNeutral" default="246,116,0"/>
+<color role="ForegroundPositive" default="39,174,96"/>
+<color role="DecorationFocus" default="61,174,233"/>
+<color role="DecorationHover" default="147,206,233"/>
+</fallback_defaults>
+</color_set>
+<color_set id="Colors:Window" description="Dialog backdrops, sidebars, toolbars, non-editable window frames, and standard layouts.">
+<fallback_defaults>
+<color role="BackgroundNormal" default="239,240,241"/>
+<color role="BackgroundAlternate" default="227,229,231"/>
+<color role="ForegroundNormal" default="35,38,41"/>
+<color role="ForegroundInactive" default="112,125,138"/>
+<color role="ForegroundActive" default="61,174,233"/>
+<color role="ForegroundLink" default="41,128,185"/>
+<color role="ForegroundVisited" default="155,89,182"/>
+<color role="ForegroundNegative" default="218,68,83"/>
+<color role="ForegroundNeutral" default="246,116,0"/>
+<color role="ForegroundPositive" default="39,174,96"/>
+<color role="DecorationFocus" default="61,174,233"/>
+<color role="DecorationHover" default="147,206,233"/>
+</fallback_defaults>
+</color_set>
+<color_set id="Colors:Button" description="Push buttons, tool buttons, combo boxes, and interactive clickable controls.">
+<fallback_defaults>
+<color role="BackgroundNormal" default="252,252,252"/>
+<color role="BackgroundAlternate" default="163,212,250"/>
+<color role="ForegroundNormal" default="35,38,41"/>
+<color role="ForegroundInactive" default="112,125,138"/>
+<color role="ForegroundActive" default="61,174,233"/>
+<color role="ForegroundLink" default="41,128,185"/>
+<color role="ForegroundVisited" default="155,89,182"/>
+<color role="ForegroundNegative" default="218,68,83"/>
+<color role="ForegroundNeutral" default="246,116,0"/>
+<color role="ForegroundPositive" default="39,174,96"/>
+<color role="DecorationFocus" default="61,174,233"/>
+<color role="DecorationHover" default="147,206,233"/>
+</fallback_defaults>
+</color_set>
+<color_set id="Colors:Selection" description="Selected text, highlighted items in lists, and focused visual items.">
+<fallback_defaults>
+<color role="BackgroundNormal" default="61,174,233"/>
+<color role="BackgroundAlternate" default="163,212,250"/>
+<color role="ForegroundNormal" default="255,255,255"/>
+<color role="ForegroundInactive" default="112,125,138"/>
+<color role="ForegroundActive" default="255,255,255"/>
+<color role="ForegroundLink" default="253,188,75"/>
+<color role="ForegroundVisited" default="155,89,182"/>
+<color role="ForegroundNegative" default="176,55,69"/>
+<color role="ForegroundNeutral" default="198,92,0"/>
+<color role="ForegroundPositive" default="23,104,57"/>
+<color role="DecorationFocus" default="61,174,233"/>
+<color role="DecorationHover" default="147,206,233"/>
+</fallback_defaults>
+</color_set>
+<color_set id="Colors:Tooltip" description="Hover tooltips, info popups, and transient overlay messages.">
+<fallback_defaults>
+<color role="BackgroundNormal" default="247,247,247"/>
+<color role="BackgroundAlternate" default="239,240,241"/>
+<color role="ForegroundNormal" default="35,38,41"/>
+<color role="ForegroundInactive" default="112,125,138"/>
+<color role="ForegroundActive" default="61,174,233"/>
+<color role="ForegroundLink" default="41,128,185"/>
+<color role="ForegroundVisited" default="155,89,182"/>
+<color role="ForegroundNegative" default="218,68,83"/>
+<color role="ForegroundNeutral" default="246,116,0"/>
+<color role="ForegroundPositive" default="39,174,96"/>
+<color role="DecorationFocus" default="61,174,233"/>
+<color role="DecorationHover" default="147,206,233"/>
+</fallback_defaults>
+</color_set>
+<color_set id="Colors:Complementary" description="Dark or inverse panels within light themes (e.g., Plasma desktop panels, OSD overlays, media controls, full-screen HUDs).">
+<fallback_defaults>
+<color role="BackgroundNormal" default="42,46,50"/>
+<color role="BackgroundAlternate" default="27,30,32"/>
+<color role="ForegroundNormal" default="252,252,252"/>
+<color role="ForegroundInactive" default="161,169,177"/>
+<color role="ForegroundActive" default="61,174,233"/>
+<color role="ForegroundLink" default="29,153,243"/>
+<color role="ForegroundVisited" default="155,89,182"/>
+<color role="ForegroundNegative" default="218,68,83"/>
+<color role="ForegroundNeutral" default="246,116,0"/>
+<color role="ForegroundPositive" default="39,174,96"/>
+<color role="DecorationFocus" default="61,174,233"/>
+<color role="DecorationHover" default="147,206,233"/>
+</fallback_defaults>
+</color_set>
+<color_set id="Colors:Header" description="Window titlebars, top toolbars, header bars, and unified client-side decoration headers." inherits="Colors:Window">
+<fallback_defaults>
+<color role="BackgroundNormal" default="222,224,226"/>
+<color role="BackgroundAlternate" default="239,240,241"/>
+<color role="ForegroundNormal" default="35,38,41"/>
+<color role="ForegroundInactive" default="112,125,138"/>
+<color role="ForegroundActive" default="61,174,233"/>
+<color role="ForegroundLink" default="41,128,185"/>
+<color role="ForegroundVisited" default="155,89,182"/>
+<color role="ForegroundNegative" default="218,68,83"/>
+<color role="ForegroundNeutral" default="246,116,0"/>
+<color role="ForegroundPositive" default="39,174,96"/>
+<color role="DecorationFocus" default="61,174,233"/>
+<color role="DecorationHover" default="147,206,233"/>
+</fallback_defaults>
+</color_set>
+<subgroups description="Any ColorSet group can define an [Inactive] child subgroup (e.g. [Colors:Window][Inactive] or [Colors:Header][Inactive]).">
+<behavior>When a ColorSet defines an Inactive child group and the window loses focus, KColorScheme bypasses the entire ColorEffects:Inactive algorithmic calculation and reads the explicit colors from this group instead.</behavior>
+</subgroups>
+</color_sets>
+<derived_roles description="Runtime-calculated roles generated on the fly by KColorScheme. Never defined directly in .colors files.">
+<derived_background role="ActiveBackground" formula="KColorUtils::tint(NormalBackground, ActiveText)">Canvas subtly tinted with active text color; indicates active or pressed widget state.</derived_background>
+<derived_background role="LinkBackground" formula="KColorUtils::tint(NormalBackground, LinkText)">Canvas tinted with link color; used behind actionable link banners.</derived_background>
+<derived_background role="VisitedBackground" formula="KColorUtils::tint(NormalBackground, VisitedText)">Canvas tinted with visited link color.</derived_background>
+<derived_background role="NegativeBackground" formula="KColorUtils::tint(NormalBackground, NegativeText)">Canvas tinted with negative text color; provides soft red warning or error background tint behind error labels and failed inputs.</derived_background>
+<derived_background role="NeutralBackground" formula="KColorUtils::tint(NormalBackground, NeutralText)">Canvas tinted with neutral text color; provides soft yellow or orange warning background behind caution banners.</derived_background>
+<derived_background role="PositiveBackground" formula="KColorUtils::tint(NormalBackground, PositiveText)">Canvas tinted with positive text color; provides soft green confirmation background behind success notifications and added items.</derived_background>
+<shade_role role="LightShade" formula="KColorScheme::shade(color, LightShade, contrast)">Brightest 3D bevel edge highlight; derived from Colors:Window/BackgroundNormal.</shade_role>
+<shade_role role="MidlightShade" formula="KColorScheme::shade(color, MidlightShade, contrast)">Secondary top/left bevel highlight line.</shade_role>
+<shade_role role="MidShade" formula="KColorScheme::shade(color, MidShade, contrast)">Middle shading tone for bevel borders, dividers, and disabled inset lines.</shade_role>
+<shade_role role="DarkShade" formula="KColorScheme::shade(color, DarkShade, contrast)">Dark shadow line for bottom/right inner bevel borders.</shade_role>
+<shade_role role="ShadowShade" formula="KColorScheme::shade(color, ShadowShade, contrast)">Darkest drop-shadow and outer frame boundary edge.</shade_role>
+<shading_algorithm type="luma_adaptive">Evaluates luma y of background color. If y &lt; 0.006 (near black): LightShade uses 0.05 + 0.95 * contrast; MidShade uses 0.01 + 0.20 * contrast; DarkShade uses 0.02 + 0.40 * contrast; default uses 0.03 + 0.60 * contrast. If y &gt; 0.93 (near white): MidlightShade uses -0.02 - 0.20 * contrast; DarkShade uses -0.06 - 0.60 * contrast; ShadowShade uses -0.10 - 0.90 * contrast; default uses -0.04 - 0.40 * contrast. For intermediate luma: lightAmount = (0.05 + y * 0.55) * (0.25 + contrast * 0.75); darkAmount = (-y) * (0.55 + contrast * 0.35); LightShade uses lightAmount; MidlightShade uses (0.15 + 0.35 * (1 - y)) * lightAmount; MidShade uses (0.35 + 0.15 * y) * darkAmount; DarkShade uses darkAmount; ShadowShade darkens DarkShade by 0.5 + 0.3 * y.</shading_algorithm>
+</derived_roles>
+<qpalette_mapping description="Exact mapping produced by KColorScheme::createApplicationPalette() to standard Qt QPalette roles.">
+<map qpalette_role="QPalette::WindowText" source="Colors:Window/ForegroundNormal">Window title labels, static form labels, and general non-editable widget text.</map>
+<map qpalette_role="QPalette::Window" source="Colors:Window/BackgroundNormal">General window background, dialog canvas, sidebar panels, and toolbar backdrops.</map>
+<map qpalette_role="QPalette::Base" source="Colors:View/BackgroundNormal">Text editor backgrounds, document views, table views, list views, and text input canvas.</map>
+<map qpalette_role="QPalette::Text" source="Colors:View/ForegroundNormal">Text editor content, list item labels, and editable line edit text.</map>
+<map qpalette_role="QPalette::Button" source="Colors:Button/BackgroundNormal">Standard push button surface and interactive clickable control base.</map>
+<map qpalette_role="QPalette::ButtonText" source="Colors:Button/ForegroundNormal">Push button labels and button icon monochrome tints.</map>
+<map qpalette_role="QPalette::Highlight" source="Colors:Selection/BackgroundNormal">Selected item fill, selected text backdrop, and active focus highlights.</map>
+<map qpalette_role="QPalette::HighlightedText" source="Colors:Selection/ForegroundNormal">Selected text and active selection label color.</map>
+<map qpalette_role="QPalette::ToolTipBase" source="Colors:Tooltip/BackgroundNormal" quirk="Always forced to QPalette::Active state regardless of window state.">Tooltip and popup info card backdrops.</map>
+<map qpalette_role="QPalette::ToolTipText" source="Colors:Tooltip/ForegroundNormal" quirk="Always forced to QPalette::Active state regardless of window state.">Tooltip label and info popup text color.</map>
+<map qpalette_role="QPalette::PlaceholderText" source="Colors:View/ForegroundInactive">Unfocused text field placeholder hints and empty field guidance prompts.</map>
+<map qpalette_role="QPalette::Accent" source="Colors:Selection/BackgroundNormal">System accent color role in Qt 6 used for focus rings and accent highlights.</map>
+<map qpalette_role="QPalette::Light" source="Colors:Window/LightShade">Top/left 3D bevel bright highlight line.</map>
+<map qpalette_role="QPalette::Midlight" source="Colors:Window/MidlightShade">Secondary top/left bevel highlight line.</map>
+<map qpalette_role="QPalette::Mid" source="Colors:Window/MidShade">Intermediate bevel shading tone and sunken panel divider line.</map>
+<map qpalette_role="QPalette::Dark" source="Colors:Window/DarkShade">Bottom/right sunken bevel border and inner frame shadow.</map>
+<map qpalette_role="QPalette::Shadow" source="Colors:Window/ShadowShade">Drop-shadow cast lines and deepest frame border outline.</map>
+<map qpalette_role="QPalette::AlternateBase" source="Colors:View/BackgroundAlternate">Zebra-striping alternating row color in item views and tables.</map>
+<map qpalette_role="QPalette::Link" source="Colors:View/ForegroundLink">Actionable hyperlinked text color.</map>
+<map qpalette_role="QPalette::LinkVisited" source="Colors:View/ForegroundVisited">Previously visited hyperlink text color.</map>
+</qpalette_mapping>
+<accent_pipeline description="Modifications performed by Plasma session applicator (colorsapplicator.cpp) when AccentColor is present.">
+<rule target="ForegroundActive">Overwritten with AccentColor across all ColorSets.</rule>
+<rule target="ForegroundLink">Overwritten with AccentColor across all ColorSets. If contrast ratio against BackgroundNormal is &lt; 5.0 (WCAG AA), AccentColor is lightened (if lighter than background) or darkened (if darker than background) until the ratio reaches 5.0.</rule>
+<rule target="DecorationFocus">Overwritten with AccentColor across all ColorSets.</rule>
+<rule target="DecorationHover">Overwritten with AccentColor across all ColorSets.</rule>
+<rule target="Colors:Selection/BackgroundNormal">Overwritten with alphaBlend(AccentColor with alpha 0.7, Colors:View/BackgroundNormal).</rule>
+<rule target="Colors:Selection/BackgroundAlternate">Overwritten with alphaBlend(AccentColor with alpha 0.7, Colors:View/BackgroundNormal).</rule>
+<rule target="Colors:Selection/ForegroundNormal">Evaluated against WCAG 4.5:1 ratio against the new selection background: becomes pure white if contrast ratio &gt;= 4.5, else pure black, blended onto selection background.</rule>
+<rule target="Colors:Selection/ForegroundInactive">Same base tone (white or black) as Selection ForegroundNormal, but alpha-blended at 0.6 opacity over selection background.</rule>
+<rule target="Colors:Button/BackgroundAlternate">Overwritten with alphaBlend(AccentColor with alpha 0.7, Colors:Button/BackgroundNormal).</rule>
+<rule target="TintFactor">When TintFactor is defined in [General], all unmodified background and foreground roles are linearly interpolated with AccentColor in OKLab color space: lerp(base.a, accent.a, factor) and lerp(base.b, accent.b, factor). If TintFactor is missing, tintAccent is false and this step is completely bypassed.</rule>
+<rule target="Colors:Header">If TitlebarIsAccentColored is true: Header/BackgroundNormal becomes accentBackground(accent, Window/BackgroundNormal); Header/ForegroundNormal becomes accentForeground(accentedWindowBackground, true); Inactive Header/BackgroundNormal becomes tintColor(Window/BackgroundNormal, accent, tintFactor); Inactive Header/ForegroundNormal becomes accentForeground(inactiveWindowBackground, false).</rule>
+</accent_pipeline>
+<kwin_decoration_contract description="Hierarchy used by KWin decoration engine (decorationpalette.cpp) to extract titlebar colors.">
+<priority level="1" condition="Section [Colors:Header] exists in .colors file">KWin extracts active titlebar and frame color from Colors:Header active background; inactive titlebar and frame from Colors:Header inactive background; active title text from Colors:Header active foreground; inactive title text from Colors:Header inactive foreground; warning title text from Colors:Header inactive ForegroundNegative.</priority>
+<priority level="2" condition="Section [Colors:Header] is missing, but section [WM] exists">KWin falls back to legacy [WM] keys: activeBackground (fallback QPalette::Highlight), inactiveBackground (fallback activeBackground), activeForeground (fallback QPalette::HighlightedText), inactiveForeground (fallback activeForeground.darker()), frame (fallback QPalette::Window), inactiveFrame (fallback frame).</priority>
+<priority level="3" condition="Both [Colors:Header] and [WM] sections are missing">KWin falls back entirely to [Colors:Window]: active background/foreground and inactive background/foreground.</priority>
+<omission_warning>Never author partial Colors:Header sections. If [Colors:Header] exists, colorsapplicator writes it out to kdeglobals, causing KWin to ignore [WM]. If omitted, KWin cleanly respects [WM] and [Colors:Window].</omission_warning>
+</kwin_decoration_contract>
+<anti_hallucination_rules>
+<rule id="no_calculated_bg_keys">Never write ActiveBackground, LinkBackground, VisitedBackground, NegativeBackground, NeutralBackground, or PositiveBackground in a .colors file. The KColorScheme parser does not parse them; they are purely runtime-calculated by tinting BackgroundNormal with the corresponding Foreground role.</rule>
+<rule id="no_custom_color_sets">ColorSet sections are strictly constrained to Colors:View, Colors:Window, Colors:Button, Colors:Selection, Colors:Tooltip, Colors:Complementary, and Colors:Header. The engine recognizes no other sets.</rule>
+<rule id="no_hex_strings">Color entries must use R,G,B or R,G,B,A decimal format. Hexadecimal values (#RRGGBB) are invalid and fail to parse in KConfigGroup color readers.</rule>
+<rule id="tooltip_state_immutability">Do not create [Colors:Tooltip][Inactive] child groups expecting inactive styling. Qt and KColorScheme force tooltips to QPalette::Active state unconditionally.</rule>
+<rule id="clobbered_selection_bg">Do not expect hardcoded Colors:Selection/BackgroundNormal values to persist if the user or theme enables a system accent color. colorsapplicator replaces Selection BackgroundNormal with a 70 percent accent blend.</rule>
+<rule id="clobbered_button_alternate_bg">Do not expect hardcoded Colors:Button/BackgroundAlternate values to persist if an accent color is active. colorsapplicator clobbers Button AlternateBackground with a 70 percent accent blend over Button NormalBackground.</rule>
+<rule id="header_fallback_chain">Missing keys in Colors:Header inherit values directly from Colors:Window of the same file before checking default hardcoded Breeze light constants.</rule>
+<rule id="header_omission_safety">If Colors:Header is omitted from the file, colorsapplicator does not synthesize it into kdeglobals, allowing KWin to cleanly evaluate the [WM] section.</rule>
+<rule id="disabled_selection_isolation">When generating the disabled state for Selection, KColorScheme completely ignores Colors:Selection and instead reads Colors:Window and applies ColorEffects:Disabled.</rule>
+<rule id="inactive_selection_effect_default">If ColorEffects:Inactive does not define Enable, ChangeSelectionColor still defaults to true, forcing inactive selection highlight to use tinted Window background unless ChangeSelectionColor=false is explicitly set.</rule>
+<rule id="tint_factor_opt_in">Defining TintFactor in [General] is strictly required to enable OKLab base surface tinting. Setting AccentColor alone will not tint base colors unless TintFactor is present.</rule>
+<rule id="header_inactive_window_override">In colorsapplicator, if TintFactor is absent and Colors:Header defines an Inactive child group, inactive header background is copied from Colors:Window rather than the active header background.</rule>
+<rule id="preview_swatch_immutability">The scheme preview icon generated by KColorSchemeModel only reads active BackgroundNormal from Colors:Window, Colors:Button, Colors:View, and Colors:Selection. Modifying any other keys will produce zero visual change in the scheme selection icon.</rule>
+</anti_hallucination_rules>
+</KColorScheme>

@@ -1,405 +1,577 @@
 <Kvantum>
 <file_contracts>
-<global_config path="~/.config/Kvantum/kvantum.kvconfig" format="INI">
-<section name="[General]">
-<key name="theme" type="string" description="Globally active Kvantum theme name." />
-</section>
-<section name="[Applications]">
-<key name="$THEME" type="list" format="comma-separated executable names" description="Assigns $THEME to listed application executables, overriding the global active theme." />
-</section>
-</global_config>
-<theme_bundle directory="~/.config/Kvantum/$THEME/">
-<file path="~/.config/Kvantum/$THEME/$THEME.kvconfig" format="INI" required="true" description="Theme configuration defining geometry, margins, colors, SVG element base names, compositing, and widget behavior." />
-<file path="~/.config/Kvantum/$THEME/$THEME.svg" format="SVG" required="true" description="Vector asset file containing 9-slice frames, interiors, indicators, shadows, and patterns addressed by XML id attributes." />
-<file path="~/.config/Kvantum/$THEME/$THEME.colors" format="INI" required="false" description="Companion KColorScheme file distributed inside the Kvantum theme folder." />
-<dark_variant naming_pattern="${THEME}Dark" config_flag="[%General] dark_titlebar=true">
-<bundled_layout files="$THEME/$THEME.svg, $THEME/$THEME.kvconfig, $THEME/${THEME}Dark.svg, $THEME/${THEME}Dark.kvconfig" description="A light theme folder can embed its dark variant directly if the variant files end with 'Dark'." />
-<priority_rule description="A standalone dark theme folder (~/.config/Kvantum/${THEME}Dark/) always takes priority over a dark variant bundled inside ~/.config/Kvantum/$THEME/." />
-</dark_variant>
+<directory_priorities>
+<path priority="1" scope="user" path="~/.config/Kvantum/$THEME/"/>
+<path priority="2" scope="user" path="~/.themes/$THEME/Kvantum/"/>
+<path priority="3" scope="user" path="~/.local/share/themes/$THEME/Kvantum/"/>
+<path priority="4" scope="system" path="$DATADIR/Kvantum/$THEME/"/>
+<path priority="5" scope="system" path="$DATADIR/themes/$THEME/Kvantum/"/>
+</directory_priorities>
+<theme_bundle name="$THEME">
+<file role="config" name="$THEME.kvconfig" format="ini" required="true">Defines geometry, offsets, behavioral flags, palette assignments, and mappings to SVG element identifiers.</file>
+<file role="assets" name="$THEME.svg" format="svg" required="true">Contains vector elements for widget interiors, 9-slice frame borders, indicators, handles, and composite blur hints.</file>
+<file role="palette" name="$THEME.colors" format="kcolorscheme" required="false">Companion KDE color scheme applied automatically when the theme is selected via Kvantum Manager.</file>
 </theme_bundle>
-<search_paths resolution="Highest priority path wins when duplicate theme names exist; user paths always override system paths.">
-<path priority="1" path="~/.config/Kvantum/$THEME/" scope="user" />
-<path priority="2" path="~/.themes/$THEME/Kvantum/" scope="user" />
-<path priority="3" path="~/.local/share/themes/$THEME/Kvantum/" scope="user" />
-<path priority="4" path="$DATADIR/Kvantum/$THEME/" scope="system" description="$DATADIR is typically /usr/share." />
-<path priority="5" path="$DATADIR/themes/$THEME/Kvantum/" scope="system" />
-</search_paths>
+<runtime_configuration path="~/.config/Kvantum/kvantum.kvconfig">
+<section name="General">
+<key name="theme" type="string" default="DefaultCopy">Specifies the active global Kvantum theme name.</key>
+</section>
+<section name="Applications">
+<pattern format="$THEME_NAME=$APP1,$APP2">Assigns specific applications by binary executable name to alternate Kvantum themes, overriding the global theme.</pattern>
+</section>
+</runtime_configuration>
+<dark_variants convention="suffix">
+<rule trigger="-style kvantum-dark">If a theme named $THEME exists alongside $THEMEDark, applications started with dark mode flags automatically load the Dark variant.</rule>
+<rule priority="standalone_over_embedded">A standalone directory ~/.config/Kvantum/$THEMEDark/ takes priority over co-located files $THEMEDark.kvconfig and $THEMEDark.svg within ~/.config/Kvantum/$THEME/.</rule>
+<file role="dark_config" name="$THEMEDark.kvconfig" required="false">Alternative configuration file for the dark theme variant.</file>
+<file role="dark_assets" name="$THEMEDark.svg" required="false">Alternative vector asset file for the dark theme variant.</file>
+</dark_variants>
 </file_contracts>
-<inheritance_rules>
-<svg_inheritance>
-<rule id="stateless_missing" condition="Stateless SVG object ID is absent from $THEME.svg" fallback="Same object ID in built-in default.svg" />
-<rule id="stateful_missing" condition="Stateful SVG object ID (focused, pressed, or toggled) is absent from $THEME.svg" fallback="1. Corresponding 'normal' state object ID in $THEME.svg; 2. Same object ID in built-in default.svg if 'normal' is also absent from $THEME.svg" />
-<rule id="suppress_default_element" condition="Theme wants to omit an element present in built-in default.svg (e.g. grip-normal, grip-focused, grip-pressed)" mechanism="Place an invisible (opacity=0) rectangle with that exact XML id in $THEME.svg." />
-<exception id="arrow_toggled_fallback" scope="IndicatorArrow, DropDownButton, Scrollbar, PanelButtonTool" condition="toggled state arrow indicator is absent from $THEME.svg" fallback="pressed state object is used instead of normal." />
-<exception id="disabled_frame_and_interior" scope="All widget frames and interiors" condition="Widget is in disabled state" mechanism="Do not author disabled state SVG objects for frames or interiors; Kvantum auto-generates them by reducing the opacity of the normal state objects. Disabled state objects SHOULD be authored for indicators." />
-<exception id="dock_indicator_fallback" scope="Dock" condition="Dock indicators (-close, -restore) are absent from $THEME.svg" fallback="Corresponding normal state TitleBar indicators (<TitleBar.indicator.element>-close-normal, <TitleBar.indicator.element>-restore-normal)." />
-<exception id="menuitem_submenu_arrow_fallback" scope="MenuItem" condition="MenuItem submenu arrows (<MenuItem.indicator.element>-left-<STATE>, -right-<STATE>) are absent from $THEME.svg" fallback="Left and right IndicatorArrow elements (<IndicatorArrow.indicator.element>-left-<STATE>, -right-<STATE>)." />
-<exception id="combobox_and_lineedit_dropdown_fallback" scope="ComboBox, LineEdit" condition="Normal state dropdown indicator (<indicator.element>-normal) is absent from $THEME.svg" fallback="DropDownButton indicator (<DropDownButton.indicator.element>-<STATE>)." />
-</svg_inheritance>
-<kvconfig_inheritance>
-<rule id="missing_section" condition="Section is omitted from $THEME.kvconfig" fallback="All keys and values for that section are inherited from built-in default.kvconfig (subject to exceptions 2 and 3)." />
-<rule id="missing_key" condition="Key is omitted from a section present in $THEME.kvconfig" fallback="1. Section named by 'inherits' key in the same section; 2. Same section in built-in default.kvconfig (subject to exceptions 1, 2, and 3)." />
-<exception id="exception_1_inherits_key" key="inherits" behavior="Never inherited from default.kvconfig if omitted in a section." />
-<exception id="exception_2_colors_and_font_styles" keys="All color keys, text.bold, text.italic" behavior="If color keys are omitted, set to an invalid color string (e.g. 'none'), or belong to an omitted section, they fall back to the active system color palette (or [GeneralColors]) rather than default.kvconfig. If a theme defines custom text colors in [PanelButtonCommand] and relies on 'inherits=PanelButtonCommand' for other widgets ([PanelButtonTool], [Tab], [MenuItem], etc.), those dependent section headers MUST be explicitly present in $THEME.kvconfig or their custom text colors will be disabled. Omitted text.bold and text.italic keys are ignored." />
-<exception id="exception_3_compositing_hacks_expanded_element" keys="[%General] compositing keys, all [Hacks] keys, frame.expandedElement" behavior="Never inherited from default.kvconfig; treated as disabled/unset if omitted from $THEME.kvconfig." />
-<alignment_rule target_section="PanelButtonCommand" dependent_sections="PanelButtonTool, ComboBox, LineEdit, IndicatorSpinBox" mechanism="Setting 'inherits=PanelButtonCommand' in dependent sections without overriding frame.top, frame.bottom, text.margin.top, or text.margin.bottom guarantees identical top and bottom border alignment across horizontally adjacent widgets when all have icons or all are iconless." />
-</kvconfig_inheritance>
-</inheritance_rules>
-<configuration_schema>
-<sections_catalog count="48">
-<section name="[%General]" category="global" description="Global theme metadata, layout metrics, and compositing/blur settings. Leading '%' is mandatory because Qt reserves [General]." />
-<section name="[GeneralColors]" category="palette" description="Master theme color palette definitions." />
-<section name="[Hacks]" category="overrides" description="Application-specific and widget-specific visual/behavioral overrides." />
-<section name="[PanelButtonCommand]" category="widget" description="Push buttons and action command buttons." />
-<section name="[PanelButtonTool]" category="widget" description="Tool buttons." />
-<section name="[ToolbarButton]" category="widget" optional="true" implicit_base="PanelButtonTool" allowed_keys="inherits, text.normal.color, text.focus.color, text.press.color, text.toggle.color, text.normal.inactive.color, text.focus.inactive.color, text.press.inactive.color, text.toggle.inactive.color, text.shadow, text.shadow.xshift, text.shadow.yshift, text.shadow.color, text.inactive.shadow.color, text.shadow.alpha, text.shadow.depth, indicator.element, frame.element, frame.expandedElement, interior.element" description="Tool buttons on stylable toolbars. All geometry and margin keys are forced from PanelButtonTool." />
-<section name="[ToolbarComboBox]" category="widget" optional="true" implicit_base="ComboBox" allowed_keys="inherits, text.normal.color, text.focus.color, text.press.color, text.toggle.color, text.normal.inactive.color, text.focus.inactive.color, text.press.inactive.color, text.toggle.inactive.color, text.shadow, text.shadow.xshift, text.shadow.yshift, text.shadow.color, text.inactive.shadow.color, text.shadow.alpha, text.shadow.depth, indicator.element, frame.element, frame.expandedElement, interior.element" description="Combo boxes on stylable toolbars. All geometry and margin keys are forced from ComboBox." />
-<section name="[ToolbarLineEdit]" category="widget" optional="true" implicit_base="LineEdit" allowed_keys="inherits, frame.element, frame.expandedElement, interior.element" description="Line-edits on stylable toolbars. Text color is always forced to the parent toolbar's text color; interior must contrast with toolbar text." />
-<section name="[Dock]" category="widget" stateful_text_colors="false" description="Dock widget container and close/restore indicators." />
-<section name="[DockTitle]" category="widget" description="Dock widget title bar." />
-<section name="[IndicatorSpinBox]" category="widget" description="Spinbox frame, interior, directional/sign indicators, and inline separators." />
-<section name="[RadioButton]" category="widget" description="Radio button indicator (drawn via interior.element) and label." />
-<section name="[CheckBox]" category="widget" description="Check box indicator (drawn via interior.element, including tristate) and label." />
-<section name="[Focus]" category="widget" description="Generic keyboard focus frame drawn around focused widget labels (stateless, no interior, frame thickness clamped to <= 2px)." />
-<section name="[GenericFrame]" category="widget" stateful_text_colors="false" description="Generic frame drawn around item/text views and containers." />
-<section name="[LineEdit]" category="widget" stateful_text_colors="false" description="Single-line text editor. Always uses [GeneralColors] text.color." />
-<section name="[DropDownButton]" category="widget" description="Downward arrow indicator for menu-displaying buttons and fallback for ComboBox/LineEdit." />
-<section name="[ToolboxTab]" category="widget" description="Text colors only for toolbox tab labels." />
-<section name="[Tab]" category="widget" description="Individual tab shape, tab close button, and tab-bar tear indicator." />
-<section name="[TabFrame]" category="widget" stateful_text_colors="false" description="Frame and interior around a tab widget pane." />
-<section name="[TabBarFrame]" category="widget" stateful_text_colors="false" description="Frame drawn for a standalone tab bar not attached to a tab widget." />
-<section name="[TreeExpander]" category="widget" description="Tree view branch expansion (+/-) indicators (frame and interior unused)." />
-<section name="[HeaderSection]" category="widget" description="Item view header sections, labels, sort arrows, and header separator fallback." />
-<section name="[SizeGrip]" category="widget" description="Bottom-right window resize grip handle (max 13px)." />
-<section name="[Toolbar]" category="widget" uniform_frame="true" description="Toolbar panel, frame (uses max of frame.top/bottom/left/right on all sides), float handle, and separator." />
-<section name="[Scrollbar]" category="widget" description="Scrollbar add-line and sub-line directional arrow indicators." />
-<section name="[ScrollbarGroove]" category="widget" description="Scrollbar track groove and top/bottom scroll limit glow indicators." />
-<section name="[ScrollbarSlider]" category="widget" description="Scrollbar slider thumb and decorative center grip indicator." />
-<section name="[ScrollbarTransientSlider]" category="widget" optional="true" implicit_base="ScrollbarSlider" allowed_keys="inherits, frame.element, interior.element, frame.top, frame.bottom, frame.left, frame.right" description="Optional slider thumb styling when transient_scrollbar=true." />
-<section name="[Slider]" category="widget" description="Bounded value slider groove and tick marks." />
-<section name="[SliderCursor]" category="widget" description="Draggable handle of a Slider." />
-<section name="[Progressbar]" category="widget" description="Progressbar outer groove and percentage label." />
-<section name="[ProgressbarContents]" category="widget" description="Progressbar filled indicator bar." />
-<section name="[ItemView]" category="widget" description="Items inside list, tree, and table views." />
-<section name="[Splitter]" category="widget" description="Draggable divider handle between split views." />
-<section name="[Menu]" category="widget" description="Popup menu panel, frame, and composited shadow." />
-<section name="[MenuItem]" category="widget" description="Individual menu items, tear-off handles, menu separators, and submenu arrows." />
-<section name="[MenuBar]" category="widget" description="Menu bar panel, frame, and normal text color source for MenuBarItem." />
-<section name="[MenuBarItem]" category="widget" description="Individual top-level buttons inside a MenuBar." />
-<section name="[TitleBar]" category="widget" description="MDI subwindow titlebar and window control indicators." />
-<section name="[ComboBox]" category="widget" description="Combo box widget, label, arrow indicator, and editable mode separators." />
-<section name="[GroupBox]" category="widget" description="Group box container frame and title label." />
-<section name="[ToolTip]" category="widget" uniform_frame="true" description="Tooltip popup panel, uniform frame (uses max of frame.top/bottom/left/right on all sides), and composited shadow." />
-<section name="[Window]" category="widget" has_frame="false" stateful_text_colors="false" description="Main application window and fallback dialog background." />
-<section name="[WindowTranslucent]" category="widget" optional="true" has_frame="false" stateful_text_colors="false" fallback="[Window]" description="Background styling for translucent windows." />
-<section name="[Dialog]" category="widget" optional="true" has_frame="false" stateful_text_colors="false" fallback="[Window]" description="Background styling for dialogs (any window lacking both a menubar and a toolbar)." />
-<section name="[DialogTranslucent]" category="widget" optional="true" has_frame="false" stateful_text_colors="false" fallback="[Dialog] -> [WindowTranslucent] -> [Window]" description="Background styling for translucent dialogs." />
-<section name="[IndicatorArrow]" category="widget" description="Directional arrow indicators (up/down/left/right) for toolbar/menubar extensions, menu scrollers, and fallback submenu arrows." />
-</sections_catalog>
-<section_keys section="[%General]">
-<key name="author" type="string" description="Theme author name." />
-<key name="comment" type="string" description="Theme description." />
-<key name="respect_DE" type="bool" default="true" description="Respects desktop environment settings. Under KDE: overrides small_icon_size, large_icon_size, button_icon_size, and toolbar_icon_size with KDE globals. Under GNOME/Pantheon: forces iconless_pushbutton=true, iconless_menu=true, blurring=false, and popup_blurring=false." />
-<key name="x11drag" type="enum" allowed_values="none, false, menubar, menubar_and_primary_toolbar, all, true" default="true" description="Window drag area policy on X11. Disabled on Wayland." />
-<key name="alt_mnemonic" type="bool" default="true" description="Shows mnemonic accelerator underlines only while Alt is pressed." />
-<key name="click_behavior" type="int" allowed_values="0, 1, 2" default="0" fallback="0" description="Item view activation mode: 0=follow DE, 1=single-click, 2=double-click." />
-<key name="dark_titlebar" type="bool" default="false" description="Requests a dark window titlebar; set to true on dark themes and Dark variants." />
-<key name="inline_spin_indicators" type="bool" default="false" description="Draws spinbox indicators inside the spinbox line-edit without button panels." />
-<key name="inline_spin_separator" type="bool" default="false" description="When inline_spin_indicators=true, draws the spinbox separator before the inline indicators." />
-<key name="vertical_spin_indicators" type="bool" default="false" description="Draws spinbox indicators stacked vertically inside the line-edit. Overrides inline_spin_indicators and inline_spin_separator." />
-<key name="spin_button_width" type="int" unit="px" min="16" max="32" default="16" description="Width of horizontal spinbox buttons." />
-<key name="combo_as_lineedit" type="bool" default="false" description="Draws editable combo boxes as a single line-edit with an arrow (and icon) rather than separate combo, line-edit, and dropdown elements." />
-<key name="combo_menu" type="bool" default="false" description="Styles combo box popups like popup menus instead of dropdown lists below the combo box." />
-<key name="combo_focus_rect" type="bool" default="false" description="When true, draws focused combo boxes with 'normal' SVG elements plus a generic [Focus] rectangle instead of 'pressed' SVG elements." />
-<key name="square_combo_button" type="bool" default="false" description="Draws editable combo boxes as line-edits attached to square arrow buttons. Ignored if combo_as_lineedit=true." />
-<key name="left_tabs" type="bool" default="false" description="Aligns tabs to the left edge (right edge in RTL). Centered when false." />
-<key name="center_doc_tabs" type="bool" default="false" description="Forces tabs to be centered in document mode even if left_tabs=true." />
-<key name="center_normal_tabs" type="bool" default="false" description="Forces normal (non-document-mode) tabs to be centered even if left_tabs=true." />
-<key name="attach_active_tab" type="bool" default="false" description="Attaches the active tab to the tab widget pane by cutting TabFrame under the active tab and enabling -leftjunct/-rightjunct SVG objects." />
-<key name="embedded_tabs" type="bool" default="false" description="When attach_active_tab=false and not in document mode, embeds tabs halfway into the tab widget." />
-<key name="joined_inactive_tabs" type="bool" default="true" description="Joins adjacent inactive tabs by omitting left/right frames between them and enabling tab separator SVG objects." />
-<key name="mirror_doc_tabs" type="bool" default="true" description="When false, bottom/right tabs use identical unmirrored shapes as top/left tabs whenever in document mode or when attach_active_tab=false." />
-<key name="no_active_tab_separator" type="bool" default="false" description="When true, draws tab separators only between inactive tabs." />
-<key name="active_tab_overlap" type="int | font_multiple" unit="px | font" default="0" formula="if suffix=='font': round(value * app_font_px_height)" description="Pixel overlap of inactive tabs under the active tab (renders active tab in front when > 0)." />
-<key name="no_inactive_tab_expansion" type="bool" default="false" description="Disables frame.expansion on inactive tabs." />
-<key name="tab_button_extra_margin" type="int | font_multiple" unit="px | font" min="0" max="app_font_px_height" default="0" formula="if suffix=='font': round(value * app_font_px_height)" description="Extra margin between the tab frame and internal tab buttons (e.g. close button)." />
-<key name="bold_active_tab" type="bool" default="false" description="Renders active tab text in bold." />
-<key name="group_toolbar_buttons" type="bool" default="false" description="Draws toolbar buttons raised, omits left/right frames between adjacent toolbar buttons, and forces toolbar_item_spacing=0." />
-<key name="toolbar_item_spacing" type="int" unit="px" default="0" description="Space between toolbar buttons (forced to 0 if group_toolbar_buttons=true)." />
-<key name="toolbar_interior_spacing" type="int" unit="px" default="0" description="Padding space around the interior of toolbars." />
-<key name="toolbar_separator_thickness" type="int" unit="px" min="2" default="max(Toolbar.indicator.size, 4)" formula="SVG separator thickness = max(toolbar_separator_thickness, Toolbar.indicator.size, 4)" description="Thickness of toolbar separators." />
-<key name="center_toolbar_handle" type="bool" default="false" description="When true, centers the toolbar handle SVG element with width=height=Toolbar.indicator.size; when false, scales vertically with width=8px." />
-<key name="slim_toolbars" type="bool" default="false" description="Sets toolbar icon size to 16px if unset by the app. Overridden by toolbar_icon_size." />
-<key name="toolbutton_style" type="int" allowed_values="0, 1, 2, 3, 4" default="0" description="Default toolbutton style: 0=follow, 1=icon only, 2=text only, 3=text beside icon, 4=text under icon." />
-<key name="dialog_button_layout" type="int" allowed_values="0, 1, 2, 3, 4, 5" default="0" description="Dialog button box layout: 0=follow, 1=KDE, 2=GNOME, 3=Mac, 4=Windows, 5=Android." />
-<key name="spread_progressbar" type="bool" default="false" description="When true, spreads ProgressbarContents across the entire Progressbar groove so their borders coincide. When false, ProgressbarContents is inset by Progressbar ordinary frame.* widths (Progressbar frame.expanded.* values do not affect this inset)." />
-<key name="progressbar_thickness" type="int | font_multiple" unit="px | font" default="0" formula="if suffix=='font': round(value * app_font_px_height)" description="Maximum progressbar thickness (0=unlimited). If positive and < progressbar text height, text is placed above or in front of the bar." />
-<key name="spread_header" type="bool" default="false" description="Spreads HeaderSection interior to meet the view frame. Keep top, left, and right header frames in SVG for RTL vertical or unstretched headers." />
-<key name="menubar_mouse_tracking" type="bool" default="true" description="Enables hover mouse tracking in menubars." />
-<key name="merge_menubar_with_toolbar" type="bool" default="false" description="Draws adjacent menubars and toolbars as a unified surface using Toolbar SVG interior, frame, and normal text color." />
-<key name="spread_menuitems" type="bool" default="false" description="Spreads menu-items horizontally across the left and right frames of their parent Menu up to the pure shadow boundary." />
-<key name="composite" type="bool" default="false" fallback="false (never inherited from default.kvconfig)" description="Enables compositing for translucent menus, tooltips, windows, and shadows." />
-<key name="scrollable_menu" type="bool" default="true" description="Enables top/bottom scroll arrows on tall menus." />
-<key name="menu_separator_height" type="int" unit="px" min="1" max="16" default="10" description="Height of menu-item separators." />
-<key name="submenu_overlap" type="int" unit="px" max="16" default="0" description="Horizontal overlap between a submenu and its parent menu." />
-<key name="menu_shadow_depth" type="int" unit="px" default="0" description="Depth of menu shadows (0, omitted, or composite=false disables shadow)." />
-<key name="tooltip_shadow_depth" type="int" unit="px" default="0" description="Depth of tooltip shadows (0, omitted, or composite=false disables shadow)." />
-<key name="menu_blur_radius" type="int" unit="px" min="0" max="10" default="0" description="Corner radius for KWin blur behind translucent menus (2 prevents corner artifacts)." />
-<key name="tooltip_blur_radius" type="int" unit="px" min="0" max="10" default="0" description="Corner radius for KWin blur behind translucent tooltips (2 prevents corner artifacts)." />
-<key name="translucent_windows" type="bool" default="false" description="Enables window/dialog translucency. Requires composite=true and either a translucent Window/WindowTranslucent SVG interior or reduce_window_opacity!=0. Disabled automatically if neither [Window] nor [WindowTranslucent] exists (or interior=false) and reduce_window_opacity=0." />
-<key name="reduce_window_opacity" type="int" unit="%" min="-90" max="90" default="0" description="Reduces window opacity by this percentage when translucent_windows=true. Negative values reduce opacity only for inactive windows." />
-<key name="reduce_menu_opacity" type="int" unit="%" min="0" max="90" default="0" description="Reduces menu opacity by this percentage when composite=true." />
-<key name="opaque" type="list" format="comma-separated executable names" default="" description="Executables excluded from window translucency." />
-<key name="blurring" type="bool" default="false" description="Requests KWin blur behind translucent windows (requires composite=true and translucent_windows=true; forces popup_blurring=true)." />
-<key name="popup_blurring" type="bool" default="false" description="Requests KWin blur behind translucent menus and tooltips (forced true if blurring=true)." />
-<key name="shadowless_popup" type="bool" default="false" description="Removes Kvantum's composited shadows from menus and tooltips." />
-<key name="contrast" type="float" min="0.0" max="2.0" default="1.0" description="KWin contrast effect multiplier for translucent windows (active when != 1.0)." />
-<key name="intensity" type="float" min="0.0" max="2.0" default="1.0" description="KWin intensity multiplier for translucent windows (active when != 1.0)." />
-<key name="saturation" type="float" min="0.0" max="2.0" default="1.0" description="KWin saturation multiplier for translucent windows (active when != 1.0)." />
-<key name="animate_states" type="bool" default="false" description="Enables 200ms state transition cross-fade on buttons (under mouse cursor), combo boxes, line-edits, and scroll views." />
-<key name="no_inactiveness" type="bool" default="false" description="Ignores inactive window states globally." />
-<key name="no_window_pattern" type="bool" default="false" description="Disables window and dialog interior tiling patterns." />
-<key name="splitter_width" type="int" unit="px" max="32" default="7" description="Thickness of splitter handles." />
-<key name="scroll_width" type="int" unit="px" max="32" default="12" description="Thickness of scrollbars." />
-<key name="scroll_min_extent" type="int" unit="px" min="16" max="100" default="36" description="Minimum length of the scrollbar slider thumb." />
-<key name="center_scrollbar_indicator" type="bool" default="false" description="When true, sets both width and height of ScrollbarSlider indicator to indicator.size; when false, scales width to slider interior width and height to indicator.size." />
-<key name="scroll_arrows" type="bool" default="true" description="Draws scrollbar add-line and sub-line arrows." />
-<key name="scrollbar_in_view" type="bool" default="false" description="Draws scrollbars inside the view frame." />
-<key name="transient_scrollbar" type="bool" default="false" description="Enables auto-hiding overlay scrollbars. Forces scroll_arrows=false, scrollbar_in_view=false, and omits SVG ScrollbarGroove." />
-<key name="transient_groove" type="bool" default="false" description="When transient_scrollbar=true, paints a translucent groove background using base.color at 25% opacity." />
-<key name="tree_branch_line" type="bool" default="false" description="Draws tree branch connector lines using light.color on dark themes and dark.color on light themes." />
-<key name="groupbox_top_label" type="bool" default="false" description="Draws GroupBox label above the top frame instead of on the top frame. When false, GroupBox cannot have an interior or frame.expansion." />
-<key name="slider_width" type="int" unit="px" max="48" default="8" description="Thickness of Slider grooves." />
-<key name="slider_handle_width" type="int" unit="px" max="48" default="16" description="Width of SliderCursor handles along the groove." />
-<key name="slider_handle_length" type="int" unit="px" max="48" default="16" description="Length of SliderCursor handles perpendicular to the groove. Rotated/mirrored across orientations only if slider_handle_width != slider_handle_length." />
-<key name="tickless_slider_handle_size" type="int" unit="px" max="slider_handle_width" default="slider_handle_width" description="Square size of the slider handle when the slider has no ticks and <SliderCursor.interior.element>-tickless-normal exists in SVG." />
-<key name="check_size" type="int" unit="px" default="13" description="Width and height of checkboxes and radio buttons." />
-<key name="tooltip_delay" type="int" unit="ms" default="-1" description="Delay before showing tooltips (0=instant, <0 or omitted=system default)." />
-<key name="submenu_delay" type="int" unit="ms" default="250" description="Delay before opening submenus (-1=click only, 0=instant)." />
-<key name="layout_spacing" type="int" unit="px" min="2" max="16" default="2" description="Default widget layout spacing." />
-<key name="layout_margin" type="int" unit="px" min="2" max="16" default="4" description="Default layout outer margin." />
-<key name="small_icon_size" type="int" unit="px" default="16" description="Icon size for menu-items and headers (overridden by KDE setting when respect_DE=true)." />
-<key name="large_icon_size" type="int" unit="px" default="32" description="Icon size for icon-views (overridden by KDE setting when respect_DE=true)." />
-<key name="button_icon_size" type="int" unit="px" default="16" description="Icon size for buttons, tabbars, and listviews (overridden by KDE setting when respect_DE=true)." />
-<key name="toolbar_icon_size" type="int | string" allowed_values="integer px | font" default="22" description="Icon size for toolbar buttons ('font' matches application font pixel height; takes priority over slim_toolbars; overridden by KDE setting when respect_DE=true)." />
-<key name="fill_rubberband" type="bool" default="false" description="Fills rubber-band selection and dock/toolbar drop rectangles with highlight.color." />
-<key name="remove_extra_frames" type="bool" default="false" description="Removes extra GenericFrame borders drawn around inner contents by some applications." />
-</section_keys>
-<section_keys section="[GeneralColors]" format="#RRGGBB | #RRGGBBAA | SVG color name" fallback="Active system color palette if omitted or invalid (e.g. 'none')">
-<key name="window.color" type="color" role="Window background (Active)" kcolorscheme_sync="[Colors:Window] BackgroundNormal" description="General window background color. Supports alpha when composite=true and translucent_windows=true." />
-<key name="inactive.window.color" type="color" fallback="window.color" role="Window background (Inactive)" description="Inactive window background color." />
-<key name="base.color" type="color" role="View/text-entry base background (Active)" kcolorscheme_sync="[Colors:View] BackgroundNormal" description="Background color for text entry and item view widgets. Must not have high contrast with window.color." />
-<key name="inactive.base.color" type="color" fallback="base.color" role="View/text-entry base background (Inactive)" description="Inactive base background color." />
-<key name="alt.base.color" type="color" role="Alternating row background (Active)" kcolorscheme_sync="[Colors:View] BackgroundAlternate" description="Alternating row background color in views (composited over base.color if translucent). Must not have high contrast with base.color." />
-<key name="inactive.alt.base.color" type="color" fallback="alt.base.color" role="Alternating row background (Inactive)" description="Inactive alternating row background color." />
-<key name="button.color" type="color" role="Button background" kcolorscheme_sync="[Colors:Button] BackgroundNormal" description="General button background color (typically equal or close to window.color)." />
-<key name="light.color" type="color" role="3D bevel light &amp; dark-theme tree branch lines" description="Lighter than button.color; used in 3D bevels, toolbox tabs, and dark-theme tree branch lines." />
-<key name="mid.light.color" type="color" role="Box frame bevel midlight" description="Between button.color and light.color; used for box frames." />
-<key name="dark.color" type="color" role="3D bevel dark &amp; light-theme tree branch lines" description="Darker than button.color; used in 3D bevels and light-theme tree branch lines." />
-<key name="mid.color" type="color" role="Table grid lines &amp; toolbox tabs midtone" description="Between button.color and dark.color; used for table grid lines and toolbox tabs." />
-<key name="shadow.color" type="color" default="black" role="3D shadow color" description="Very dark shadow color." />
-<key name="highlight.color" type="color" role="Selection background (Active)" kcolorscheme_sync="[Colors:Selection] BackgroundNormal" description="Selection highlight background color." />
-<key name="inactive.highlight.color" type="color" fallback="highlight.color" role="Selection background (Inactive)" description="Unfocused selection highlight background color." />
-<key name="tooltip.base.color" type="color" role="Tooltip background" kcolorscheme_sync="[Colors:Tooltip] BackgroundNormal" description="Tooltip background color (used in WhatsThis tooltips)." />
-<key name="text.color" type="color" role="View/text-entry foreground (Active)" kcolorscheme_sync="[Colors:View] ForegroundNormal" description="Foreground color used over base.color (and always used for LineEdit text). Avoid high contrast with window.text.color." />
-<key name="inactive.text.color" type="color" fallback="text.color" role="View/text-entry foreground (Inactive)" description="Inactive foreground color used over base.color." />
-<key name="window.text.color" type="color" role="Window foreground (Active)" kcolorscheme_sync="[Colors:Window] ForegroundNormal" description="General window foreground color." />
-<key name="inactive.window.text.color" type="color" fallback="window.text.color" role="Window foreground (Inactive)" description="Inactive general window foreground color." />
-<key name="button.text.color" type="color" role="Button foreground" kcolorscheme_sync="[Colors:Button] ForegroundNormal" description="Button label foreground color." />
-<key name="disabled.text.color" type="color" role="Disabled text foreground" description="Disabled widget text color." />
-<key name="tooltip.text.color" type="color" role="Tooltip foreground" kcolorscheme_sync="[Colors:Tooltip] ForegroundNormal" description="Tooltip foreground text color." />
-<key name="highlight.text.color" type="color" role="Selected text foreground (Active)" kcolorscheme_sync="[Colors:Selection] ForegroundNormal" description="Selected text foreground color." />
-<key name="inactive.highlight.text.color" type="color" fallback="highlight.text.color" role="Selected text foreground (Inactive)" description="Inactive selected text foreground color." />
-<key name="link.color" type="color" role="Hyperlink foreground" kcolorscheme_sync="[Colors:View] ForegroundLink" description="Hyperlink foreground color." />
-<key name="link.visited.color" type="color" role="Visited hyperlink foreground" kcolorscheme_sync="[Colors:View] ForegroundVisited" description="Visited hyperlink foreground color." />
-<key name="progress.indicator.text.color" type="color" role="Progressbar filled-area text foreground (Active)" description="Color of the portion of progressbar text overlapping the filled progress indicator." />
-<key name="progress.inactive.indicator.text.color" type="color" fallback="progress.indicator.text.color" role="Progressbar filled-area text foreground (Inactive)" description="Inactive window counterpart of progress.indicator.text.color." />
-</section_keys>
-<section_keys section="[Hacks]" fallback="Never inherited from default.kvconfig if omitted">
-<key name="transparent_dolphin_view" type="bool" default="false" description="Removes background and frame from KDE Dolphin's main view." />
-<key name="transparent_pcmanfm_sidepane" type="bool" default="false" description="Removes background and frame from PCManFM-Qt's side-pane." />
-<key name="transparent_pcmanfm_view" type="bool" default="false" description="Removes background and frame from PCManFM-Qt's folder view." />
-<key name="blur_translucent" type="bool" default="false" description="Requests KWin blur behind windows made translucent directly by their apps." />
-<key name="transparent_ktitle_label" type="bool" default="false" description="Removes background from KDE heading title labels." />
-<key name="transparent_menutitle" type="bool" default="false" description="Removes background from KDE menu titles." />
-<key name="respect_darkness" type="bool" default="false" description="Applies dark-theme contrast fixes for apps with hardcoded light assumptions." />
-<key name="force_size_grip" type="bool" default="false" description="Forces visibility of size grips on dialogs and statusbars." />
-<key name="tint_on_mouseover" type="int" unit="%" default="0" description="Tints label icons with highlight.color by this percentage on mouseover." />
-<key name="no_selection_tint" type="bool" default="false" description="Disables tinting selected label icons with highlight.color. Set to true on dark-and-light themes." />
-<key name="disabled_icon_opacity" type="int" unit="%" default="100" description="Sets opacity percentage of disabled icons." />
-<key name="normal_default_pushbutton" type="bool" default="false" description="Uses normal font weight instead of bold for the default push button." />
-<key name="iconless_pushbutton" type="bool" default="false" description="Suppresses icons on push buttons that have text." />
-<key name="transparent_arrow_button" type="bool" default="false" description="Omits the panel on tool buttons that contain only an arrow." />
-<key name="iconless_menu" type="bool" default="false" description="Suppresses icons in menus." />
-<key name="single_top_toolbar" type="bool" default="false" description="Styles only the top horizontal toolbar immediately below the menubar (or at the top of the main window)." />
-<key name="style_vertical_toolbars" type="bool" default="false" description="Styles vertical toolbars (effective only when single_top_toolbar=false)." />
-<key name="middle_click_scroll" type="bool" default="false" description="Jumps scroll slider to click position on middle-click instead of left-click." />
-<key name="kinetic_scrolling" type="bool" default="false" description="Enables flick scrolling (do not enable in themes due to kinetic scrolling bugs)." />
-</section_keys>
-<section_keys section="[<WidgetSection>]" scope="All widget sections">
-<key name="inherits" type="string" fallback="Never inherited from default.kvconfig" description="Name of another section (without brackets) in the same .kvconfig from which omitted keys are inherited." />
-<key name="frame" type="bool" description="Draws an 8-slice frame around the widget." />
-<key name="frame.element" type="string" description="SVG ID prefix for the 8 frame objects (<frame.element>-<STATE>-<POSITION>)." />
-<key name="frame.expandedElement" type="string" fallback="frame.element (never inherited from default.kvconfig)" description="Optional SVG ID prefix used exclusively for expanded frames (frame.expansion > 0)." />
-<key name="frame.top" type="int" unit="px" description="Top frame thickness." />
-<key name="frame.bottom" type="int" unit="px" description="Bottom frame thickness." />
-<key name="frame.left" type="int" unit="px" description="Left frame thickness." />
-<key name="frame.right" type="int" unit="px" description="Right frame thickness." />
-<key name="frame.expanded.top" type="int" unit="px" fallback="frame.top (if 0, missing, or > frame.top)" description="Top border thickness when frame expansion uses both expand- and border- SVG objects." />
-<key name="frame.expanded.bottom" type="int" unit="px" fallback="frame.bottom (if 0, missing, or > frame.bottom)" description="Bottom border thickness when frame expansion uses border- SVG objects." />
-<key name="frame.expanded.left" type="int" unit="px" fallback="frame.left (if 0, missing, or > frame.left)" description="Left border thickness when frame expansion uses border- SVG objects." />
-<key name="frame.expanded.right" type="int" unit="px" fallback="frame.right (if 0, missing, or > frame.right)" description="Right border thickness when frame expansion uses border- SVG objects." />
-<key name="frame.expansion" type="int | font_multiple" unit="px | font" default="0" formula="if ItemView: min(value, 0.5 * item_height)" description="Expands corner frame objects into equal squares until they meet when min(widget_width, widget_height) <= frame.expansion." />
-<key name="frame.patternsize" type="int" unit="px" default="0" description="Pattern tile size for frame elements (0=no tiling; used for dotted [Focus] frames)." />
-<key name="focusRectElement" type="string" fallback="[Focus] frame.element" scope="Button-like widgets, CheckBox, RadioButton, Tab, GroupBox, Slider" description="Overrides [Focus] frame.element when drawing the generic focus rectangle on this widget." />
-<key name="focusFrame" type="bool" default="false" scope="Button-like widgets, CheckBox, RadioButton, Tab, GroupBox, Slider" description="Replaces the generic focus rectangle with a stateless 8-slice frame named <frame.element>-focus-<POSITION> using this widget's frame sizes (and subject to frame.expansion when frame.expansion > 0). Ignored if frame=false." />
-<key name="focusInterior" type="bool" default="false" scope="Button-like widgets, CheckBox, RadioButton, Tab, GroupBox, Slider" description="When focusFrame=true and interior=true, draws a stateless focus interior named <interior.element>-focus." />
-<key name="interior" type="bool" description="Draws the SVG interior object. When false, Kvantum synthesizes a contrast-safe background whenever widget text lacks contrast with its container." />
-<key name="interior.element" type="string" description="SVG ID prefix for the interior object (<interior.element>-<STATE>)." />
-<key name="interior.x.patternsize" type="int" unit="px" default="0" description="Horizontal tiling pattern width for the interior (0 or omitted=no horizontal tiling)." />
-<key name="interior.y.patternsize" type="int" unit="px" default="0" description="Vertical tiling pattern height for the interior (0 or omitted=no vertical tiling)." />
-<key name="indicator.element" type="string" description="SVG ID prefix for the widget's indicator objects." />
-<key name="indicator.size" type="int" unit="px" description="Target pixel size of the widget's indicator." />
-<key name="text.margin" type="bool" description="Enables padding margins around widget text." />
-<key name="text.margin.top" type="int" unit="px" formula="if button_widget: value - 1; if ItemView: min(value, 6)" description="Top text margin." />
-<key name="text.margin.bottom" type="int" unit="px" formula="if button_widget: value - 1; if ItemView: min(value, 6)" description="Bottom text margin." />
-<key name="text.margin.left" type="int" unit="px" formula="if button_widget: value - 1; if ItemView: min(value, 6)" description="Left text margin (actual left/right margins in LineEdit may slightly exceed configured values)." />
-<key name="text.margin.right" type="int" unit="px" formula="if button_widget: value - 1; if ItemView: min(value, 6)" description="Right text margin." />
-<key name="text.normal.color" type="color" description="Normal state text color. Ignored on Window, Dialog, Dock, LineEdit, GenericFrame, TabFrame, and TabBarFrame. MenuBarItem always reads text.normal.color from MenuBar (or Toolbar when merge_menubar_with_toolbar=true)." />
-<key name="text.focus.color" type="color" description="Focused/hovered state text color (also serves as fallback for unset press/toggle colors in MenuBarItem)." />
-<key name="text.press.color" type="color" description="Pressed state text color." />
-<key name="text.toggle.color" type="color" description="Toggled/active state text color." />
-<key name="text.normal.inactive.color" type="color" fallback="text.normal.color" description="Normal text color in inactive windows." />
-<key name="text.focus.inactive.color" type="color" fallback="text.focus.color" description="Focused text color in inactive windows." />
-<key name="text.press.inactive.color" type="color" fallback="text.press.color" description="Pressed text color in inactive windows." />
-<key name="text.toggle.inactive.color" type="color" fallback="text.toggle.color" description="Toggled text color in inactive windows." />
-<key name="text.bold" type="bool" default="false" fallback="Ignored if omitted" description="Renders widget text in bold (ignored on ComboBox, MenuItem, and ItemView)." />
-<key name="text.boldness" type="int" min="1" max="5" default="3" description="Font weight degree when text.bold=true." />
-<key name="text.italic" type="bool" default="false" fallback="Ignored if omitted" description="Renders widget text in italic (ignored on ComboBox, MenuItem, and ItemView)." />
-<key name="text.shadow" type="bool" default="false" description="Draws text drop shadow (only drawn if text.shadow.color has sufficient contrast with text color)." />
-<key name="text.shadow.xshift" type="int" unit="px" description="Horizontal offset of text shadow." />
-<key name="text.shadow.yshift" type="int" unit="px" description="Vertical offset of text shadow." />
-<key name="text.shadow.color" type="color" description="Text shadow color." />
-<key name="text.inactive.shadow.color" type="color" fallback="text.shadow.color" description="Text shadow color in inactive windows." />
-<key name="text.shadow.alpha" type="int" min="0" max="255" default="255" description="Text shadow opacity." />
-<key name="text.shadow.depth" type="int" default="1" max="1" description="Text shadow depth (values > 1 are clamped to 1)." />
-<key name="min_width" type="int | +int | font_multiple | +font_multiple" unit="px | +px | font | +font" scope="MenuItem, MenuBarItem, PanelButtonCommand, PanelButtonTool, Tab, ComboBox, LineEdit, Window, Dialog, WindowTranslucent, DialogTranslucent" description="Minimum widget width, or width added to natural width when prefixed with '+' (which also increases horizontal text margins on ComboBox and LineEdit). Under Window/Dialog sections, sets minimum drawn width of the SVG background interior (cropping from the right if the window is narrower)." />
-<key name="min_height" type="int | +int | font_multiple | +font_multiple" unit="px | +px | font | +font" scope="MenuItem, MenuBarItem, PanelButtonCommand, PanelButtonTool, Tab, ComboBox, LineEdit, IndicatorSpinBox, CheckBox, RadioButton, ItemView, Window, Dialog, WindowTranslucent, DialogTranslucent" description="Minimum widget height, or height added to natural height when prefixed with '+'. Under Window/Dialog sections, sets minimum drawn height of the SVG background interior (cropping from the bottom if the window is shorter)." />
-</section_keys>
-</configuration_schema>
-<svg_elements>
-<states_and_affixes>
-<primary_states values="normal, focused, pressed, toggled, disabled" />
-<inactive_substate suffix="-inactive" allowed_states="normal, toggled, disabled" forbidden_states="focused, pressed" id_pattern="<element>-<normal|toggled|disabled>-inactive[-<POSITION>]" description="Optional objects drawn when the containing window is unfocused." />
-<widget_state_restrictions>
-<restriction scope="MenuItem, MenuBarItem" allowed_states="focused, pressed, toggled" description="Never use normal or disabled frame/interior states." />
-<restriction scope="Toolbar" allowed_states="normal, disabled" />
-<restriction scope="LineEdit" allowed_states="normal, focused, disabled" />
-<restriction scope="Focus, -focus elements, -default elements" allowed_states="stateless" />
-</widget_state_restrictions>
-<context_affixes>
-<affix type="prefix" token="flat-" scope="All indicators and button-default-indicator" id_pattern="flat-<indicator_id>" trigger_condition="Flat button or widget has high-contrast background shift against container and <usual_indicator> lacks contrast with container; requires flat-<indicator>-down-normal to exist for arrow indicators." />
-<affix type="prefix" token="menu-" scope="CheckBox, RadioButton" id_pattern="menu-<interior.element>-[checked-|tristate-]<normal|focused>[-inactive]" fallback="Ordinary CheckBox/RadioButton objects." />
-<affix type="prefix" token="item-" scope="CheckBox" id_pattern="item-<interior.element>-[checked-|tristate-]<normal|focused>[-inactive]" fallback="Ordinary CheckBox objects (RadioButtons do not appear in view items)." />
-<affix type="prefix" token="floating-" scope="Tab, Tab separators" id_pattern="floating-<tab_or_separator_id>" trigger_condition="Tab bar has no tab widget or tab widget is in document mode, AND floating-<Tab.interior.element>-normal exists in SVG." />
-<affix type="prefix" token="expand-" scope="Frames and interiors with frame.expansion > 0" id_pattern="expand-<frame_or_interior_id>" trigger_condition="expand-<frame.element>-<STATE>-top exists (for full expansion) or expand-<interior.element>-<STATE> exists (for partial expansion)." />
-<affix type="prefix" token="border-" scope="Expanded frames and interiors" id_pattern="border-<frame_or_interior_id>" trigger_condition="Used alongside expand- objects to render an outer border of thickness frame.expanded.* (or frame.*)." />
-<affix type="suffix" token="-pattern" scope="Interiors with interior.x.patternsize > 0 or interior.y.patternsize > 0" id_pattern="<interior.element>-<STATE>-pattern" behavior="If present, <interior.element>-<STATE> is drawn untiled as the base background and <interior.element>-<STATE>-pattern is tiled over it; if absent, <interior.element>-<STATE> itself is tiled. Grouped toolbar buttons, spinbox buttons, and view items never accept patterns." />
-</context_affixes>
-</states_and_affixes>
-<nine_slice_geometry>
-<interior id_pattern="<interior.element>-<STATE>[-inactive]" count_per_state="1" />
-<frame id_pattern="<frame.element>-<STATE>[-inactive]-<POSITION>" positions="top, bottom, left, right, topleft, topright, bottomleft, bottomright" count_per_state="8" />
-<thickness_overrides>
-<override scope="Window, WindowTranslucent, Dialog, DialogTranslucent" behavior="Frames are never drawn even if frame=true." />
-<override scope="ToolTip, Toolbar" formula="effective_frame_all_sides = max(frame.top, frame.bottom, frame.left, frame.right)" />
-<override scope="Focus" formula="effective_frame = min(frame.<side>, 2)" />
-<override scope="PanelButtonCommand, PanelButtonTool (cramped space fallback)" formula="effective_frame = min(frame.<side>, 3); effective_text_margin = min(text.margin.<side>, 2); frame.expansion = 0" />
-</thickness_overrides>
-<thin_element_grouping_rule target_elements="IndicatorSpinBox separators, ComboBox separators, PanelButtonTool group separators, MenuItem -tearoff and -separator" mechanism="Because Kvantum stretches these SVG objects to match frame.left, frame.right, 8px, or menu_separator_height, author visually thinner lines by grouping the visible thin path/rect inside an invisible (opacity=0) bounding rectangle of the full target metric width or height." />
-</nine_slice_geometry>
-<indicators_catalog>
-<shared_base_name_rule sections="TreeExpander, IndicatorSpinBox, HeaderSection, IndicatorArrow, Scrollbar, PanelButtonCommand, PanelButtonTool" description="Setting the same indicator.element value (e.g. 'arrow') across these 7 sections shares a single set of SVG directional/sign objects." />
-<indicator section="[TreeExpander]" base="indicator.element" id_pattern="<base>-<plus|minus>-<STATE>" states="normal, pressed, focused, disabled" notes="Frame and interior are unused." />
-<indicator section="[IndicatorSpinBox]" role="arrows_and_signs" base="indicator.element" id_pattern="<base>-<up|down|left|right|plus|minus>-<STATE>" states="normal, focused, pressed, toggled, disabled" />
-<indicator section="[IndicatorSpinBox]" role="separator" base="indicator.element" id_pattern="<base>-separator-top-<STATE>, <base>-separator-<STATE>, <base>-separator-bottom-<STATE>" states="normal, focused, pressed" width_formula="IndicatorSpinBox.frame.left" height_formula="top=IndicatorSpinBox.frame.top; bottom=IndicatorSpinBox.frame.bottom" condition="Top and bottom objects are drawn only if <base>-separator-normal exists." />
-<indicator section="[HeaderSection]" role="sort_arrows" base="indicator.element" id_pattern="<base>-<down|up>-<STATE>" states="normal, pressed, focused, disabled" />
-<indicator section="[HeaderSection]" role="separator" base="fixed" id_pattern="header-separator" states="stateless" width_formula="HeaderSection.frame.right" fallback="HeaderSection right frame (<HeaderSection.frame.element>-normal-right)" />
-<indicator section="[DropDownButton]" base="indicator.element" id_pattern="<base>-<STATE>" states="normal, focused, pressed, toggled (falls back to pressed), disabled" />
-<indicator section="[Tab]" role="close_button" base="indicator.element" id_pattern="<base>-close-<STATE>" states="normal, pressed, focused, disabled, toggled, toggledFocused, toggledPressed" notes="toggled, toggledFocused, and toggledPressed are optional overrides used on the active tab." />
-<indicator section="[Tab]" role="tear_indicator" base="indicator.element" id_pattern="<base>-tear" states="stateless" width_formula="2px" height_formula="tab_bar_height" />
-<indicator section="[IndicatorArrow]" base="indicator.element" id_pattern="<base>-<up|down|left|right>-<STATE>" states="normal, focused, pressed, toggled (falls back to pressed), disabled" />
-<indicator section="[Scrollbar]" base="indicator.element" id_pattern="<base>-<up|down|left|right>-<STATE>" states="normal, focused, pressed, toggled (falls back to pressed), disabled" condition="scroll_arrows=true and transient_scrollbar=false" />
-<indicator section="[ScrollbarSlider]" base="indicator.element" id_pattern="<base>-<STATE>" states="normal, pressed, focused" />
-<indicator section="[ScrollbarGroove]" base="interior.element" id_pattern="<base>-<topglow|bottomglow>-normal[-inactive]" states="normal, normal-inactive" height_formula="2 * scroll_width" />
-<indicator section="[Toolbar]" role="handle" base="indicator.element" id_pattern="<base>-handle" states="stateless" width_formula="if center_toolbar_handle: Toolbar.indicator.size else: 8px" height_formula="if center_toolbar_handle: Toolbar.indicator.size else: toolbar_interior_height" />
-<indicator section="[Toolbar]" role="separator" base="indicator.element" id_pattern="<base>-separator" states="stateless" width_formula="max(toolbar_separator_thickness, Toolbar.indicator.size, 4)" />
-<indicator section="[SizeGrip]" base="indicator.element" id_pattern="<base>-<STATE>" states="normal, focused" max_size="13px" />
-<indicator section="[PanelButtonCommand]" role="default_button_indicator" base="fixed" id_pattern="button-default-indicator, flat-button-default-indicator" states="stateless" size_formula="PanelButtonCommand.indicator.size" placement="bottom-right (LTR) | bottom-left (RTL)" />
-<indicator section="[PanelButtonCommand]" role="default_button_frame_interior" base="frame.element, interior.element" id_pattern="<interior.element>-default, <frame.element>-default-<POSITION>" states="stateless" notes="Optional stateless overlay/replacement for the default push button." />
-<indicator section="[PanelButtonCommand]" role="dropdown_arrow" base="indicator.element" id_pattern="<base>-down-<STATE>" states="normal, pressed, focused, disabled" />
-<indicator section="[PanelButtonTool] / [ToolbarButton]" role="arrows" base="indicator.element" id_pattern="<base>-<up|down|left|right>-<STATE>" states="normal, focused, pressed, toggled (falls back to pressed), disabled" />
-<indicator section="[PanelButtonTool] / [ToolbarButton]" role="group_separator" base="frame.element" id_pattern="<base>-separator-top, <base>-separator-normal, <base>-separator-bottom" states="stateless (middle object uses -normal suffix; top/bottom have no state suffix)" width_formula="PanelButtonTool.frame.right" height_formula="top=PanelButtonTool.frame.top; bottom=PanelButtonTool.frame.bottom" condition="group_toolbar_buttons=true; drawn between adjacent toggled and non-toggled buttons." />
-<indicator section="[Slider]" role="tick" base="interior.element" id_pattern="<base>-tick-normal[-inactive]" states="normal, normal-inactive" width_formula="5px" height_formula="1px" />
-<indicator section="[SliderCursor]" role="handle" base="interior.element, frame.element, indicator.element" id_pattern="Standard 9-slice + indicator; tickless override (when <interior.element>-tickless-normal exists): <interior.element>-tickless-<STATE>, <frame.element>-tickless-<STATE>-<POSITION>, <indicator.element>-tickless-<STATE>" states="normal, pressed, focused, disabled" size_formula="if tickless: width = height = tickless_slider_handle_size (or slider_handle_width)" />
-<indicator section="[TitleBar]" base="indicator.element" id_pattern="<base>-<maximize|restore|minimize|close|shade>-<STATE>, <base>-menu-normal" states="normal, focused, pressed, disabled (menu: normal only)" />
-<indicator section="[Dock]" base="indicator.element" id_pattern="<base>-<close|restore>" states="stateless" fallback="<TitleBar.indicator.element>-<close|restore>-normal" />
-<indicator section="[MenuItem]" role="tearoff" base="indicator.element" id_pattern="<base>-tearoff-<STATE>" states="normal, focused" width_formula="tiled horizontally every 20px" height_formula="8px" />
-<indicator section="[MenuItem]" role="separator" base="indicator.element" id_pattern="<base>-separator" states="stateless" height_formula="menu_separator_height" />
-<indicator section="[MenuItem]" role="submenu_arrows" base="indicator.element" id_pattern="<base>-<right|left>-<STATE>" states="normal, focused, disabled" fallback="<IndicatorArrow.indicator.element>-<right|left>-<STATE>" />
-<indicator section="[Splitter]" base="interior.element, frame.element, indicator.element" id_pattern="Complete 9-slice + indicator" states="normal, focused, pressed" width_formula="splitter_width" height_formula="Splitter.indicator.size (for vertical splitters)" />
-<indicator section="[ComboBox]" role="dropdown_arrow" base="indicator.element" id_pattern="<base>-<STATE>" states="normal, focused, pressed, toggled, disabled" condition="<base>-normal exists in SVG" fallback="<DropDownButton.indicator.element>-<STATE>" />
-<indicator section="[ComboBox]" role="lineedit_arrow_separator" base="indicator.element" id_pattern="<base>-separator-top-<STATE>, <base>-separator-<STATE>, <base>-separator-bottom-<STATE>" states="normal, focused, pressed, toggled" width_formula="ComboBox.frame.left" height_formula="top=ComboBox.frame.top; bottom=ComboBox.frame.bottom" condition="Editable mode, combo_as_lineedit=false, and <base>-separator-normal exists." />
-<indicator section="[ComboBox]" role="icon_lineedit_separator" base="frame.element" id_pattern="<base>-icon-separator-top-<STATE>, <base>-icon-separator-<STATE>, <base>-icon-separator-bottom-<STATE>" states="normal, focused, pressed, toggled" width_formula="ComboBox.frame.right" height_formula="top=ComboBox.frame.top; bottom=ComboBox.frame.bottom" condition="Editable mode, combo_as_lineedit=false, and <base>-icon-separator-normal exists." />
-<indicator section="[LineEdit]" base="indicator.element" id_pattern="<base>-<STATE>" states="normal, focused" condition="combo_as_lineedit=true and <base>-normal exists in SVG" fallback="<DropDownButton.indicator.element>-<STATE>" />
-<indicator section="[CheckBox] / [RadioButton]" base="interior.element" id_pattern="[menu-|item-]<base>-[checked-|tristate-]<normal|focused>[-inactive]" states="normal, focused (plus -inactive)" notes="tristate- and item- apply to CheckBox only." />
-<indicator section="[ProgressbarContents]" base="interior.element, frame.element" id_pattern="Standard 9-slice frame and interior" states="normal, focused, disabled" />
-<indicator section="(Stateless Dial)" base="fixed" id_pattern="dial, dial-notches, dial-handle, dial-focus" states="stateless" notes="dial, dial-notches, and optional dial-focus must be circular." />
-<indicator section="[Focus]" base="frame.element" id_pattern="<base>-<POSITION>; per-widget override: <Widget.frame.element>-focus-<POSITION>, <Widget.interior.element>-focus" states="stateless" />
-</indicators_catalog>
-<canonical_orientations note="Kvantum auto-rotates/mirrors all widgets for non-canonical orientations at runtime EXCEPT directional arrow indicators, where all 4 directions (-up, -down, -left, -right) must be authored in the SVG.">
-<orientation target="button-default-indicator, SizeGrip" authored_as="Bottom-right corner" />
-<orientation target="Scrollbar (slider, groove, indicator, grip), Slider groove" authored_as="Vertical" />
-<orientation target="SliderCursor (handle)" authored_as="Vertical with tick marks on the right (rotated/mirrored only if slider_handle_width != slider_handle_length)" />
-<orientation target="HeaderSection, Progressbar, ProgressbarContents, Toolbar" authored_as="Horizontal" />
-<orientation target="Tab, Tab separators" authored_as="Horizontal top" />
-<orientation target="header-separator, Splitter handle, Toolbar -handle, Toolbar -separator" authored_as="Vertical" />
-</canonical_orientations>
-</svg_elements>
-<rendering_mechanics>
-<tab_junctions_and_separators>
-<attached_tab_junctions condition="attach_active_tab=true" section="[TabFrame]" id_pattern="<TabFrame.frame.element>-<STATE>-<top|bottom|left|right>-<leftjunct|rightjunct>" count_per_state="8" width_formula="for top/bottom: leftjunct=Tab.frame.left, rightjunct=Tab.frame.right; for left: TabFrame.frame.left; for right: TabFrame.frame.right" height_formula="for top: TabFrame.frame.top; for bottom: TabFrame.frame.bottom; for left/right: leftjunct=Tab.frame.left, rightjunct=Tab.frame.right" note="Not auto-rotated; if top junctions are used, bottom, left, and right junction pairs must also be authored." />
-<tab_separators condition="joined_inactive_tabs=true" section="[Tab]" id_pattern="[floating-]<Tab.frame.element>-separator-<normal|toggled>[-top|-bottom]" width_formula="Tab.frame.right" height_formula="top=Tab.frame.top; bottom=Tab.frame.bottom" condition_note="Middle object ([floating-]<Tab.frame.element>-separator-normal) is mandatory for the separator to render; auto-rotated from top horizontal orientation.">
-<mode name="joined_normal_separated_document" config="joined_inactive_tabs=true" svg_objects="Include floating- tab objects and floating- separator objects; omit ordinary separator objects." />
-<mode name="separated_normal_joined_document" config="joined_inactive_tabs=true" svg_objects="Include floating- tab objects and ordinary separator objects; omit floating- separator objects." />
-<mode name="separators_between_inactive_only" config="joined_inactive_tabs=true; no_active_tab_separator=true" svg_objects="Include separator objects." />
-<mode name="seamless_joined_all_tabs" config="joined_inactive_tabs=true; no_active_tab_separator=false" svg_objects="Add an invisible (opacity=0) rectangle named <Tab.frame.element>-separator-normal." />
-</tab_separators>
-</tab_junctions_and_separators>
-<composited_shadows_and_blur sections="[Menu], [ToolTip]">
-<shadow_frames condition="composite=true and (menu_shadow_depth > 0 or tooltip_shadow_depth > 0)" id_pattern="<frame.element>-shadow-<POSITION>" count="8 per widget" composition="Combines both the outer drop shadow and the widget frame for each slice; interior still uses <interior.element>-normal." />
-<shadow_hints id_pattern="<Menu.frame.element>-shadow-hint-<top|bottom|left|right>, <ToolTip.frame.element>-shadow-hint-<top|bottom|left|right>" count="8 total" formula="hint_top_height = shadow_top_height - frame.top; hint_bottom_height = shadow_bottom_height - frame.bottom; hint_left_width = shadow_left_width - frame.left; hint_right_width = shadow_right_width - frame.right" requirement="Mandatory whenever menu or tooltip shadows are used; excludes pure shadow regions from KWin popup blur, anchors menu positioning, and bounds spread_menuitems=true." />
-</composited_shadows_and_blur>
-<frame_expansion_mechanics key="frame.expansion">
-<full_expansion condition="min(widget_width, widget_height) <= frame.expansion" id_pattern="expand-<frame.element>-<STATE>-<top|bottom|topleft|topright|bottomleft|bottomright>" slices_used="6 (interior, left, and right are unused; vertical widgets with height > width are rotated 90deg before drawing and -90deg after, unless grouped via group_toolbar_buttons=true)" fallback="If expand-<frame.element>-<STATE>-top is absent, ordinary frame objects are expanded into equal corner squares." />
-<partial_expansion condition="widget_width > frame.expansion and widget_height > frame.expansion and interior.element == frame.element and expand-<interior.element>-<STATE> exists in SVG">
-<mode name="dedicated_expand_objects" condition="expand-<frame.element>-<STATE>-top also exists in SVG" behavior="Uses expand- frame and interior objects (including left and right) for partial corner rounding." />
-<mode name="dummy_interior_trick" condition="expand-<interior.element>-<STATE> exists (e.g. a plain black rectangle) and expand-<frame.element>-<STATE>-top is omitted" behavior="Uses ordinary frame objects for partial expansion, achieving larger corner roundness while keeping thin frame.* border metrics." />
-</partial_expansion>
-<expanded_border prefix="border-" id_pattern="border-<frame.element>-<STATE>-<POSITION>, border-<interior.element>-<STATE>" behavior="Insets expand- objects inside identical-shaped border- objects by frame.expanded.<side> (or frame.<side> if frame.expanded.<side> is 0, omitted, or > frame.<side>)." />
-<widget_support unsupported="Slider, Scrollbar, HeaderSection, Menu, TabFrame (when attach_active_tab=true), GroupBox (when groupbox_top_label=false)" conditional="TabFrame (when attach_active_tab=false), GroupBox (when groupbox_top_label=true)" partial_only="ItemView (requires expand-<ItemView.interior.element>-<STATE>; frame.expansion clamped to <= 0.5 * height)" fallback_requirement="Always retain non-expanded ordinary SVG objects for cramped space and app stylesheet fallbacks." />
-</frame_expansion_mechanics>
-<contrast_and_symbolic_icons>
-<rule id="base_vs_window_contrast" sections="[GeneralColors]" constraint="base.color and window.color (and consequently text.color and window.text.color) must NOT have high contrast with each other; SVG symbolic icons and app stylesheets presuppose similar luminance." />
-<rule id="stateful_text_color_interior_constraint" sections="GenericFrame, TabFrame, TabBarFrame, Window, Dialog, Dock" constraint="Because text.normal.color is ignored on these sections, their SVG interiors must NEVER have high contrast with [GeneralColors] window.color. Only sections that accept state-specific text colors (e.g. MenuBar, Toolbar, PanelButtonCommand, PanelButtonTool) may use high-contrast interiors against window.color." />
-<rule id="itemview_selection_sync" sections="[ItemView], [GeneralColors]" constraint="Set [ItemView] text.press.color and text.toggle.color close to [GeneralColors] highlight.text.color; set [ItemView] text.normal.color and text.focus.color close to [GeneralColors] text.color; use a semi-transparent SVG interior for ItemView focused state; if inactiveness is used, set [ItemView] text.toggle.inactive.color close to [GeneralColors] inactive.highlight.text.color and include toggled-inactive SVG objects." />
-<rule id="symbolic_svg_icon_recoloring" sections="[GeneralColors], [<WidgetSection>]" formula="if contrast_ratio(widget_state_text_color, window.color) >= high_contrast_threshold: icon_color = window.text.color else: icon_color = highlight.text.color" constraint="For dark-and-light themes, choose [GeneralColors] highlight.text.color so it does NOT have high contrast with window.color (and therefore DOES have high contrast with window.text.color)." />
-</contrast_and_symbolic_icons>
-</rendering_mechanics>
-<cross_component_synchronization>
-<mapping component="KColorScheme" role="Companion $THEME.colors &amp; QML/Qt Quick Parity" governed_elements="All QML/Kirigami applications (which bypass Kvantum's widget style engine) and fallback palette roles in Qt Widget applications." synchronization_rule="Synchronize [GeneralColors] 1:1 with $THEME.colors ([Colors:Window], [Colors:View], [Colors:Button], [Colors:Selection], [Colors:Tooltip], and [ColorEffects:Disabled]/[ColorEffects:Inactive]) and bundle $THEME.colors inside ~/.config/Kvantum/$THEME/ so QML/Qt Quick applications match Kvantum-styled widgets." />
-<mapping component="Aurorae" role="Window Titlebar &amp; Border Blending" governed_elements="Window decorations abutting Kvantum [Window], [MenuBar], and [Toolbar] surfaces." synchronization_rule="Match Kvantum's [Window] / [Toolbar] / [MenuBar] top interior colors, translucency (translucent_windows, reduce_window_opacity, blurring), and [%General] dark_titlebar flag with the Aurorae titlebar background and border assets." />
-<mapping component="KSvg" role="Plasma Shell &amp; Popup Consistency" governed_elements="Plasma desktop panels, applets, notifications, and OSDs." synchronization_rule="Align Kvantum's [Menu] and [ToolTip] SVG frame radii, shadow depths (menu_shadow_depth, tooltip_shadow_depth), and blur radii (menu_blur_radius, tooltip_blur_radius) with KSvg dialogs/background.svg and widgets/tooltip.svg." />
-<mapping component="Konsole" role="Terminal Chrome &amp; Canvas Blending" governed_elements="Konsole Menubar, Toolbar, TabBar ([Tab], [TabFrame], [TabBarFrame]), Splitter ([Splitter]), Scrollbar ([Scrollbar*]), and Search Bar ([LineEdit], [PanelButtonTool])." synchronization_rule="Align [GeneralColors] base.color, window.color, and text.color with Konsole's [Background] and [Foreground] slots, and match Kvantum's window translucency/blur settings with Konsole's [General] Opacity and Blur keys." />
-</cross_component_synchronization>
+<inheritance_and_fallback_engine>
+<rule type="section_missing" behavior="engine_default">If an entire section is omitted from the theme .kvconfig, all variables for that section are inherited directly from the built-in default.kvconfig.</rule>
+<rule type="key_missing_with_inherits" behavior="section_inherits">If a key is omitted in a widget section that declares inherits=$PARENT, the engine queries $PARENT. If not found in $PARENT, the engine recurses up the inheritance chain until exhausted (with cycle detection).</rule>
+<rule type="key_missing_without_inherits" behavior="engine_default_same_section">If a key is omitted and no inherits key exists (or the inherits chain does not provide it), the engine retrieves the value from the identical section in the built-in default.kvconfig (using default.kvconfig's own inherits chain if needed).</rule>
+<rule type="inherits_variable_exclusion" behavior="no_inheritance">The inherits key itself is never inherited from default.kvconfig; omitting it in a custom section terminates local section inheritance before falling back to default.kvconfig for individual keys.</rule>
+<rule type="local_inherits_bypass_exclusion" behavior="direct_section_lookup_only">The keys frame.expandedElement and focusRectElement are queried without an inherits parameter; they never inherit from a parent section via inherits=$PARENT even within the same .kvconfig file, nor from default.kvconfig.</rule>
+<rule type="parent_config_typography_exclusion" behavior="ignore_if_omitted">All state-specific text color keys (.normal., .focus., .press., .toggle.) as well as text.bold and text.italic are explicitly blocked from falling back to default.kvconfig. They inherit via local inherits=$PARENT, and if still unset, colors fall back to QPalette while text.bold and text.italic default to false.</rule>
+<rule type="color_fallback_exclusion" behavior="system_palette_or_derived">If color keys under [GeneralColors] are omitted, invalid, or assigned &quot;none&quot;, values fall back to the active QPalette (except alt.base.color, tooltip.base.color, and base.color which have internal engine derivations).</rule>
+<rule type="hacks_and_compositing_exclusion" behavior="disable_if_omitted">Keys belonging to [Hacks] and keys controlling window/popup compositing/blur are queried only in the active .kvconfig and never inherit from default.kvconfig; if omitted, they revert to hardcoded struct defaults (false/0).</rule>
+<rule type="svg_stateless_fallback" behavior="default_theme_svg">When an SVG element lacking state suffixes is omitted from $THEME.svg, the renderer falls back to the element with the identical ID in the built-in default.svg.</rule>
+<rule type="svg_stateful_fallback" behavior="local_normal_then_default_svg">When an SVG element for focused, pressed, or toggled states is omitted, the engine falls back to the -normal state element within the current $THEME.svg. Only if the local -normal element also does not exist does it fall back to the identical state element in default.svg.</rule>
+<rule type="svg_disabled_autocreation" behavior="opacity_reduction">Disabled state objects (-disabled) for frames and interiors do not need to be drawn in SVG; Kvantum automatically generates them by reducing the opacity of the normal state element. Disabled indicator objects should be explicitly included in SVG.</rule>
+<rule type="svg_invisible_rect_suppression" behavior="suppress_default_svg">To omit a visual element that exists in default.svg (such as grip-normal, grip-focused, grip-pressed), the author must place an invisible (zero-opacity) rectangle with that exact ID in $THEME.svg to prevent fallback to default.svg.</rule>
+<rule type="svg_indicator_arrow_exception" behavior="pressed_fallback">When the toggled state of an IndicatorArrow element is missing, the engine falls back directly to the pressed state rather than normal.</rule>
+<rule type="svg_dock_exception" behavior="titlebar_fallback">When stateless Dock indicators ({indicator.element}-close, {indicator.element}-restore) are omitted, the engine falls back to the state-aware TitleBar indicators ({TitleBar.indicator.element}-close-{state}, -restore-{state}).</rule>
+<rule type="svg_menu_item_arrow_exception" behavior="indicator_arrow_fallback">When MenuItem submenu arrows are omitted, the engine falls back to IndicatorArrow right and left elements.</rule>
+<rule type="svg_combobox_arrow_exception" behavior="dropdown_button_fallback">When ComboBox (or LineEdit with combo_as_lineedit=true) downward arrow indicator lacks its normal state in SVG, the engine falls back to the DropDownButton indicator element.</rule>
+</inheritance_and_fallback_engine>
+<global_configuration>
+<section name="%General">
+<key name="author" type="string" default="Tsu Jan">Author metadata string.</key>
+<key name="comment" type="string" default="A theme inspired by Enlightenment">Theme descriptive text metadata.</key>
+<key name="respect_DE" type="bool" default="true">When true, honors desktop environment defaults: KDE overrides small_icon_size, large_icon_size, button_icon_size, and toolbar_icon_size; GNOME and Pantheon force iconless_pushbutton=true, iconless_menu=true, blurring=false, and popup_blurring=false.</key>
+<key name="dark_titlebar" type="bool" default="false">Notifies window managers and desktop environments that the theme is dark, requesting dark window frame decorations.</key>
+<key name="x11drag" type="enum" valid="none|menubar|menubar_and_primary_toolbar|all|false|true" default="all">Configures window dragging areas. Values true and 1 map to all; false maps to none. Documented as disabled under Wayland.</key>
+<key name="drag_from_buttons" type="bool" default="false">Enables window dragging from push buttons and tool buttons when x11drag permits widget dragging.</key>
+<key name="alt_mnemonic" type="bool" default="true">When true, hides widget keyboard shortcut underlines until the Alt key is depressed.</key>
+<key name="click_behavior" type="int" min="0" max="2" default="0">Controls view item activation mode: 0 follows DE preference, 1 enforces single click, 2 enforces double click. Any other integer is treated as 0.</key>
+<key name="left_tabs" type="bool" default="false">When true, aligns tab bars to the left (or right in RTL layouts). When false, tab bars are centered.</key>
+<key name="center_doc_tabs" type="bool" default="false">When true, forces tab centering in document mode widgets even if left_tabs is set to true.</key>
+<key name="center_normal_tabs" type="bool" default="false">When true, forces tab centering in non-document mode widgets even if left_tabs is set to true.</key>
+<key name="joined_inactive_tabs" type="bool" default="true">When true, adjacent inactive tabs merge without drawing intervening left/right frames, looking for tab-separator SVG objects.</key>
+<key name="attach_active_tab" type="bool" default="false">When true, cuts the adjacent TabFrame border underneath the active tab to unify tab and body. Overrides and disables embedded_tabs.</key>
+<key name="embedded_tabs" type="bool" default="false">When true and attach_active_tab is false, renders tabs half-embedded into the TabFrame container in non-document mode.</key>
+<key name="no_active_tab_separator" type="bool" default="false">When true, suppresses tab separator rendering next to the active tab, drawing separators exclusively between adjacent inactive tabs.</key>
+<key name="active_tab_overlap" type="dimension" unit="px|font" min="0" default="0">Pixel overlap count by which the active tab draws in front of neighboring inactive tabs. Supports decimal font notation (&lt;val&gt;font) multiplied by font M-bounding-rect height * 1.6.</key>
+<key name="mirror_doc_tabs" type="bool" default="true">When false and attach_active_tab is false or document mode is enabled, prevents mirroring bottom and right tab SVG shapes from top/left shapes, rendering identical shapes across all positions.</key>
+<key name="no_inactive_tab_expansion" type="bool" default="false">When true, restricts frame.expansion strictly to the active tab, leaving inactive tabs unexpanded.</key>
+<key name="tab_button_extra_margin" type="dimension" unit="px|font" min="0" max="1.0font" default="0">Supplemental margin between the tab frame boundary and interior buttons (such as tab close buttons). Value is clamped to a maximum of 1.0font (M-bounding-rect height * 1.6).</key>
+<key name="bold_active_tab" type="bool" default="false">When true, forces bold font typography on the active tab label while inactive tabs remain normal weight.</key>
+<key name="remove_extra_frames" type="bool" default="false">When true, instructs the engine to suppress redundant generic frames rendered by certain Qt applications around item and text views.</key>
+<key name="group_toolbar_buttons" type="bool" default="false">When true, groups adjacent horizontal toolbar buttons into connected raised segments, removing interior left/right frames and utilizing button-separator SVG elements between toggled and non-toggled buttons. Forces toolbar_item_spacing to 0.</key>
+<key name="toolbar_item_spacing" type="int" min="0" default="0">Horizontal spacing between adjacent toolbar items in pixels. Automatically clamped to 0 if group_toolbar_buttons is true.</key>
+<key name="toolbar_interior_spacing" type="int" min="0" default="0">Internal margin padding around toolbar contents.</key>
+<key name="toolbar_separator_thickness" type="int" min="0" default="-1">Thickness of toolbar separators. Parser clamps to &gt;= 0 (-1 when unset); rendering engine enforces a minimum of max(Toolbar indicator.size, 4) (or 2px minimum in config docs).</key>
+<key name="center_toolbar_handle" type="bool" default="false">When true, centers the toolbar drag handle SVG object sized to Toolbar indicator.size in both width and height. When false, scales it vertically with a fixed 8px width.</key>
+<key name="slim_toolbars" type="bool" default="false">When true, sets toolbar_icon_size to 16px if toolbar_icon_size is not explicitly set. Clobbered if toolbar_icon_size is defined.</key>
+<key name="merge_menubar_with_toolbar" type="bool" default="false">When true, unifies an adjacent menubar and toolbar into a singular background using the Toolbar SVG interior and frame, and sources MenuBarItem normal text color from Toolbar.</key>
+<key name="toolbutton_style" type="int" min="0" max="4" default="0">Overrides application toolbutton style when unset by app: 0 follow DE, 1 icon only, 2 text only, 3 text beside icon, 4 text under icon.</key>
+<key name="dialog_button_layout" type="int" min="0" max="5" default="0">Button ordering inside QDialogButtonBox: 0 follow DE, 1 KDE layout, 2 GNOME layout, 3 macOS layout, 4 Windows layout, 5 Android layout.</key>
+<key name="spread_progressbar" type="bool" default="false">When false, renders ProgressbarContents strictly inside the Progressbar frame margins. When true, expands ProgressbarContents across the entire outer groove dimensions.</key>
+<key name="progressbar_thickness" type="dimension" unit="px|font" min="0" default="0">Forces maximum thickness for progress bars. 0 imposes no limit. Supports font suffix. If positive but less than progressbar text height, text is relocated above or in front of the bar.</key>
+<key name="spread_header" type="bool" default="false">When true, stretches the header interior to eliminate seams with the parent view frame. Top, left, and right header frames must still be retained in SVG for RTL vertical or unstretched headers.</key>
+<key name="menubar_mouse_tracking" type="bool" default="true">When true, activates hover transitions across menubar items without requiring an active mouse click.</key>
+<key name="spread_menuitems" type="bool" default="false">When true, expands menu item highlights horizontally to cover the menu frame left and right borders, stopping before the shadow boundary (requires shadow-hint rectangles when shadows are used).</key>
+<key name="composite" type="bool" default="false">Master compositing switch. Enables translucent window/menu rendering, soft shadows, and blur effects. Automatically forced to false if no window compositor is running or if omitted.</key>
+<key name="scrollable_menu" type="bool" default="true">When true, adds up/down navigation scroller arrows to popup menus exceeding display height instead of displaying raw overflowing items.</key>
+<key name="menu_separator_height" type="int" min="1" max="16" default="10">Pixel height allocated to menu separator lines.</key>
+<key name="submenu_overlap" type="int" min="0" max="16" default="0">Horizontal pixel overlap between parent menus and cascaded submenus.</key>
+<key name="submenu_delay" type="int" min="-1" max="1000" unit="ms" default="250">Delay in milliseconds before submenus display on hover. -1 requires a manual click; 0 opens instantly.</key>
+<key name="menu_shadow_depth" type="int" min="0" default="0">Outer shadow thickness in pixels for popup menus. Requires composite=true. Set to 0 or omit to disable menu shadows.</key>
+<key name="tooltip_shadow_depth" type="int" min="0" default="0">Outer shadow thickness in pixels for tooltips. Requires composite=true. Set to 0 or omit to disable tooltip shadows.</key>
+<key name="menu_blur_radius" type="int" min="0" max="10" default="0">KWin blur mask corner rounding radius for translucent popup menus. Value of 2 typically eliminates compositor edge artifacts.</key>
+<key name="tooltip_blur_radius" type="int" min="0" max="10" default="0">KWin blur mask corner rounding radius for translucent tooltips.</key>
+<key name="translucent_windows" type="bool" default="false">Enables window and dialog background translucency. Requires composite=true and either Window/WindowTranslucent interior=true or reduce_window_opacity != 0 (with integer scale or noninteger_translucency=true).</key>
+<key name="reduce_window_opacity" type="int" min="-90" max="90" default="0">Percentage opacity reduction applied to windows when translucent_windows=true. Positive values affect all windows; negative values apply opacity reduction exclusively to inactive windows.</key>
+<key name="reduce_menu_opacity" type="int" min="0" max="90" default="0">Percentage opacity reduction applied to popup menus.</key>
+<key name="opaque" type="string_list" default="kscreenlocker,wine,kaffeine,kmplayer,subtitlecomposer,kdenlive,vlc,smplayer,smplayer2,avidemux,avidemux2_qt4,avidemux3_qt4,avidemux3_qt5,kamoso,QtCreator,VirtualBox,VirtualBoxVM,trojita,dragon,digikam,lyx">Comma-separated executable names excluded from window translucency. Engine permanently initializes list with kscreenlocker,wine and appends theme/default.kvconfig values.</key>
+<key name="blurring" type="bool" default="false">Requests KWin blur effect behind translucent windows. Requires composite=true and translucent_windows=true. When true, automatically forces popup_blurring=true.</key>
+<key name="popup_blurring" type="bool" default="false">Requests KWin blur effect behind translucent menus and tooltips. Automatically forced to true if blurring=true; otherwise requires Menu or ToolTip to have interior=true.</key>
+<key name="shadowless_popup" type="bool" default="false">Suppresses Kvantum-drawn menu and tooltip shadows under compositing, deferring shadow generation to external compositors.</key>
+<key name="contrast" type="qreal" min="0.0" max="2.0" default="1.0">Color contrast factor passed to the KWin background contrast effect for translucent surfaces supporting blur.</key>
+<key name="intensity" type="qreal" min="0.0" max="2.0" default="1.0">Color intensity factor passed to the KWin background contrast effect for translucent surfaces supporting blur.</key>
+<key name="saturation" type="qreal" min="0.0" max="2.0" default="1.0">Color saturation factor passed to the KWin background contrast effect for translucent surfaces supporting blur.</key>
+<key name="animate_states" type="bool" default="false">Enables 200ms alpha cross-fade animation between normal, focused, pressed, and toggled states for buttons, checkable groupboxes, combo boxes, line edits, sliders, scrollbars, and scroll views.</key>
+<key name="no_inactiveness" type="bool" default="false">Disables all -inactive SVG element lookups and inactive palette calculations, enforcing identical rendering regardless of window focus.</key>
+<key name="no_window_pattern" type="bool" default="false">Suppresses tiling pattern rendering across window and dialog interiors.</key>
+<key name="splitter_width" type="int" min="0" max="32" default="7">Thickness of splitter handles in pixels.</key>
+<key name="scroll_width" type="int" min="0" max="32" default="12">Cross-axis thickness of scrollbars in pixels.</key>
+<key name="scroll_min_extent" type="int" min="16" max="100" default="36">Minimum along-axis slider length in pixels for horizontal and vertical scrollbars.</key>
+<key name="center_scrollbar_indicator" type="bool" default="false">When false, scales decorative scrollbar grip indicators to slider interior width. When true, centers the grip maintaining indicator.size in both dimensions.</key>
+<key name="scroll_arrows" type="bool" default="true">When true, displays step increase/decrease arrow buttons at scrollbar ends. Forced to false if transient_scrollbar is true.</key>
+<key name="scrollbar_in_view" type="bool" default="false">When true, positions scrollbars within the view frame border rather than outside it. Forced to false if transient_scrollbar is true.</key>
+<key name="transient_scrollbar" type="bool" default="false">Enables auto-hiding overlay scrollbars that fade out when inactive. Forces scroll_arrows=false, scrollbar_in_view=false, and suppresses the SVG scrollbar groove.</key>
+<key name="transient_groove" type="bool" default="false">When true alongside transient_scrollbar, renders a translucent base.color background (25% opacity) behind active overlay scrollbars.</key>
+<key name="tree_branch_line" type="bool" default="false">When true, draws branch connector lines in QTreeView widgets. Lines use light.color in dark themes and dark.color in light themes.</key>
+<key name="groupbox_top_label" type="bool" default="false">When true, positions the QGroupBox title label fully above the top frame line instead of cutting through the frame border. When false, group boxes cannot have interior or frame expansion.</key>
+<key name="slider_width" type="int" min="0" max="48" default="8">Thickness of the slider groove track in pixels.</key>
+<key name="slider_handle_width" type="int" min="0" max="48" default="16">Cross-axis dimension of the slider handle in pixels.</key>
+<key name="slider_handle_length" type="int" min="0" max="48" default="16">Along-axis dimension of the slider handle in pixels.</key>
+<key name="tickless_slider_handle_size" type="int" min="0" max="slider_handle_width" default="0">Square dimension of slider handles when tick marks are absent and a -tickless-normal SVG element exists. Clamped to slider_handle_width; if 0 or omitted, falls back to slider_handle_width at render time.</key>
+<key name="check_size" type="int" min="0" default="13">Width and height of check box and radio button indicators in pixels.</key>
+<key name="tooltip_delay" type="int" default="-1">Tooltip display delay in milliseconds. 0 shows instantly; negative values or omission restore standard Qt engine delay.</key>
+<key name="vertical_spin_indicators" type="bool" default="false">When true, renders spinbox indicators vertically stacked inside the line edit area. Clobbers and disables inline_spin_indicators and inline_spin_separator.</key>
+<key name="inline_spin_indicators" type="bool" default="false">When true, renders spinbox indicators horizontally inline within the line edit geometry without spin buttons. Ignored if vertical_spin_indicators is true.</key>
+<key name="inline_spin_separator" type="bool" default="false">When true, renders the spinbox separator even when inline_spin_indicators is active and buttons are suppressed. Ignored if vertical_spin_indicators is true.</key>
+<key name="spin_button_width" type="int" min="16" max="32" default="16">Width of horizontal spinbox arrow buttons in pixels.</key>
+<key name="combo_as_lineedit" type="bool" default="false">When true, renders editable combo boxes as unified line edits containing an arrow indicator. Clobbers and disables square_combo_button.</key>
+<key name="square_combo_button" type="bool" default="false">When true, draws editable combo boxes as line-edits attached to square arrow buttons. Ignored if combo_as_lineedit is true.</key>
+<key name="combo_menu" type="bool" default="false">When true, renders combo box popups as desktop popup menus instead of standard combobox list views.</key>
+<key name="hide_combo_checkboxes" type="bool" default="false">When combo_menu is true, hides check marks inside the combo box popup menu.</key>
+<key name="combo_focus_rect" type="bool" default="false">When true, draws focused combo boxes with normal SVG elements and adds a Focus rectangle. When false, keyboard focus renders using the pressed SVG element state.</key>
+<key name="fill_rubberband" type="bool" default="false">When true, fills selection rubberband and dock/toolbar drop rectangles with highlight color rather than rendering a hollow outline.</key>
+<key name="layout_spacing" type="int" min="2" max="16" default="3">Layout grid and box spacing in pixels. Struct initializes to 3 when omitted; explicit values in .kvconfig are clamped between 2 and 16 (documented default 2). Ignored if hardcoded in app.</key>
+<key name="layout_margin" type="int" min="2" max="16" default="6">Outer layout margins in pixels. Struct initializes to 6 when omitted; explicit values in .kvconfig are clamped between 2 and 16 (documented default 4). Ignored if hardcoded in app.</key>
+<key name="small_icon_size" type="int" min="16" max="48" default="16">Size of small icons (menu items, headers, lineedit clear button). Subordinate to KDE system settings when respect_DE=true.</key>
+<key name="large_icon_size" type="int" min="24" max="128" default="32">Size of large icons (icon views). Subordinate to KDE system settings when respect_DE=true.</key>
+<key name="button_icon_size" type="int" min="16" max="64" default="16">Size of icons within push buttons, tab bars, and list views. Subordinate to KDE system settings.</key>
+<key name="toolbar_icon_size" type="dimension" unit="px|font" min="16" max="64" default="22">Toolbar icon dimensions. Accepts integer pixel values or &quot;font&quot; (QFontMetrics::height() clamped to [16, 64]). Overrides slim_toolbars; subordinate to KDE settings.</key>
+</section>
+<section name="GeneralColors">
+<key name="window.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Standard window, dialog, and container background color (Active and Disabled QPalette::Window). In default.kvconfig, #3D3D3E.</key>
+<key name="inactive.window.color" type="color" fallback="window.color" default="system">Window background color when the containing window is inactive (Inactive QPalette::Window).</key>
+<key name="base.color" type="color" format="#RRGGBB|#RRGGBBAA|named" fallback="#ffffff" default="system">Text editor and item view canvas background color (Active and Disabled QPalette::Base). If invalid/omitted, defaults to #ffffff. Should not have high contrast with window.color. In default.kvconfig, #2E2E2E.</key>
+<key name="inactive.base.color" type="color" fallback="base.color" default="system">Canvas background color for text editors and item views in inactive windows (Inactive QPalette::Base).</key>
+<key name="alt.base.color" type="color" format="#RRGGBB|#RRGGBBAA|named" fallback="derived_from_base" default="system">Alternating row background color in item views. If translucent, composites over base.color. If omitted/invalid, auto-derived from base.color by shifting HSL lightness +10 (if lightness &lt; 127) or -10 (if lightness &gt;= 127). In default.kvconfig, #383838.</key>
+<key name="inactive.alt.base.color" type="color" fallback="alt.base.color_or_derived_from_inactive_base" default="system">Alternating row background color for inactive item views. Falls back to alt.base.color if valid, or auto-derives +/-10 lightness from inactive.base.color.</key>
+<key name="button.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">General button background color (QPalette::Button). In default.kvconfig, #494949.</key>
+<key name="light.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Bevel highlight color for 3D visual effects, dark-theme tree branch lines, and toolbox tab shading (QPalette::Light). In default.kvconfig, #626262.</key>
+<key name="mid.light.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Intermediate tone between button.color and light.color for box frames (QPalette::Midlight). In default.kvconfig, #555555.</key>
+<key name="dark.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Bevel shadow color for 3D visual effects and light-theme tree branch lines (QPalette::Dark). In default.kvconfig, #171717.</key>
+<key name="mid.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Intermediate tone between button.color and dark.color used for table grid lines and toolbox tabs (QPalette::Mid). In default.kvconfig, #3C3C3C.</key>
+<key name="shadow.color" type="color" default="#000000">Very dark shadow tone (QPalette::Shadow).</key>
+<key name="highlight.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Selection background color for text and active list items (Active and Disabled QPalette::Highlight). In default.kvconfig, #737373.</key>
+<key name="inactive.highlight.color" type="color" fallback="auto_shift_value" default="system">Selection background color when unfocused. If omitted, invalid, or equal to highlight.color (or if no_inactiveness=true), HSV value of highlight.color is automatically stepped +1 (if 0) or -1 to circumvent a Qt inactive widget repaint bug. In default.kvconfig, #4A4A4A.</key>
+<key name="tooltip.base.color" type="color" fallback="derived_from_tooltip_text" default="black">Background fill color for QWhatsThis tooltips (QPalette::ToolTipBase). If omitted/invalid, derived from tooltip.text.color gray luminance (&gt;= 127 yields #000000, &lt; 127 yields #ffffff).</key>
+<key name="text.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Foreground text color for controls using base.color (Active QPalette::Text). Also auto-derives QPalette::PlaceholderText by forcing alpha to 128. Should not have high contrast with window.text.color. In default.kvconfig, white.</key>
+<key name="inactive.text.color" type="color" fallback="text.color" default="system">Foreground text color for controls using base.color in inactive windows (Inactive QPalette::Text).</key>
+<key name="window.text.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">General foreground text color for window chrome, labels, and high-contrast symbolic SVG icons (Active QPalette::WindowText). In default.kvconfig, white.</key>
+<key name="inactive.window.text.color" type="color" fallback="window.text.color" default="system">General foreground text color in inactive windows (Inactive QPalette::WindowText).</key>
+<key name="button.text.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Pushbutton text color for both Active and Inactive QPalette::ButtonText. In default.kvconfig, white.</key>
+<key name="disabled.text.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Text color assigned simultaneously to Disabled QPalette::Text, QPalette::WindowText, and QPalette::ButtonText. In default.kvconfig, #A0A0A0.</key>
+<key name="tooltip.text.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Foreground text color displayed on tooltips (QPalette::ToolTipText). In default.kvconfig, white.</key>
+<key name="highlight.text.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Foreground color of selected text (Active QPalette::HighlightedText) and low-contrast symbolic SVG icons. Also auto-derives Disabled QPalette::HighlightedText by forcing alpha to 102 (40% opacity). In default.kvconfig, white.</key>
+<key name="inactive.highlight.text.color" type="color" fallback="highlight.text.color" default="system">Foreground color of selected text in unfocused widgets (Inactive QPalette::HighlightedText).</key>
+<key name="link.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Standard hypertext hyperlink color (QPalette::Link). In default.kvconfig, #2EB8E6.</key>
+<key name="link.visited.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Visited hypertext hyperlink color (QPalette::LinkVisited). In default.kvconfig, #FF6666.</key>
+<key name="progress.indicator.text.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Text color for the percentage text portion situated inside the active progress indicator bar.</key>
+<key name="progress.inactive.indicator.text.color" type="color" fallback="progress.indicator.text.color" default="system">Progress indicator text color in inactive windows.</key>
+</section>
+<section name="Hacks">
+<key name="transparent_dolphin_view" type="bool" default="false">Disables autoFillBackground on Dolphin file manager viewports (while forcing Kvantum base.color role) to expose window background gradients.</key>
+<key name="transparent_pcmanfm_sidepane" type="bool" default="false">Suppresses background fill on PCManFM-Qt directory tree and side pane.</key>
+<key name="transparent_pcmanfm_view" type="bool" default="false">Suppresses background fill on PCManFM-Qt main window folder view (excluding desktop window).</key>
+<key name="lxqtmainmenu_iconsize" type="int" min="0" max="32" default="0">Explicitly overrides icon dimensions in the LXQt application main menu. 0 leaves default.</key>
+<key name="blur_translucent" type="bool" default="false">Forces KWin blur effect behind windows (not in opaque list) that have requested WA_TranslucentBackground via hardcoded application code. Requires composite=true.</key>
+<key name="transparent_ktitle_label" type="bool" default="false">Disables autoFillBackground on the inner QFrame of KTitleWidget heading labels.</key>
+<key name="transparent_menutitle" type="bool" default="false">Removes background fills behind KDE popup menu title headers.</key>
+<key name="respect_darkness" type="bool" default="false">When true and Active Window color gray luminance &lt;= 100, inspects QAbstractScrollArea (non-desktop), QTabWidget, and non-empty QLabel instances (excluding QTextEdit/QPlainTextEdit) and forces the Kvantum standardPalette onto widgets whose text/background contrast is insufficient.</key>
+<key name="force_size_grip" type="bool" default="false">Forces visibility of QSizeGrip resize handles on resizable QDialog instances (with non-fixed QLayout) and QStatusBar inside resizable QMainWindow instances.</key>
+<key name="tint_on_mouseover" type="int" min="0" max="100" unit="percent" default="0">Percentage tint applied to label icons using highlight.color upon mouse hover.</key>
+<key name="no_selection_tint" type="bool" default="false">When true, prevents highlight color tinting on selected label icons. Essential for dark-and-light themes where Kvantum switches monochrome icons to Selected mode for contrast.</key>
+<key name="disabled_icon_opacity" type="int" min="0" max="100" unit="percent" default="100">Opacity percentage applied to disabled state icons.</key>
+<key name="normal_default_pushbutton" type="bool" default="false">When true, suppresses bold font rendering on default action push buttons.</key>
+<key name="iconless_pushbutton" type="bool" default="false">Suppresses icon rendering inside push buttons that contain text.</key>
+<key name="transparent_arrow_button" type="bool" default="false">Suppresses button panel background rendering on tool buttons that display only a bare arrow.</key>
+<key name="iconless_menu" type="bool" default="false">Suppresses icon rendering on popup menu actions.</key>
+<key name="single_top_toolbar" type="bool" default="false">Restricts Kvantum toolbar styling exclusively to the top horizontal toolbar immediately below the menubar or at the top of the main window; clobbers style_vertical_toolbars to false.</key>
+<key name="style_vertical_toolbars" type="bool" default="false">Enables styling on vertical toolbars. Clobbered and forced to false if single_top_toolbar is true.</key>
+<key name="middle_click_scroll" type="bool" default="false">When true, middle mouse clicks on scrollbar grooves jump slider directly to click coordinate instead of left click.</key>
+<key name="centered_forms" type="bool" default="false">Centers QFormLayout fields horizontally within parent windows.</key>
+<key name="kinetic_scrolling" type="bool" default="false">DEAD KEY: Parser assignment in ThemeConfig::getHacksSpec() is commented out in upstream C++ source; setting this key in .kvconfig has no effect and remains permanently false.</key>
+<key name="noninteger_translucency" type="bool" default="false">When false and devicePixelRatio &gt; 1.0 is non-integer (fractional scaling), Kvantum strips interiors and translucency from Window, WindowTranslucent, and Dialog. Set to true to force window interiors and translucency under fractional scaling.</key>
+<key name="blur_only_active_window" type="bool" default="false">Restricts KWin background blur exclusively to the currently active focused window.</key>
+</section>
+</global_configuration>
+<common_widget_keys>
+<key name="inherits" type="string" default="">Target section in the same config file from which unspecified geometry, margins, colors, and elements are copied. Never inherited from default.kvconfig.</key>
+<key name="frame" type="bool" default="false">Determines whether a 9-slice frame border is rendered around the widget boundary.</key>
+<key name="frame.element" type="string" default="">Base SVG element name matching 9-slice frame pieces: {element}-{state}-{position}.</key>
+<key name="frame.expandedElement" type="string" default="">Alternative base SVG element name employed strictly when frame expansion is active. Never inherited via inherits or default.kvconfig; falls back to frame.element.</key>
+<key name="focusRectElement" type="string" default="">Custom stateless SVG element identifier ({focusRectElement}-{position}) used to render generic keyboard focus rectangles for button-like widgets, tabs, group boxes, and sliders instead of Focus section frame.element. Never inherited via inherits or default.kvconfig.</key>
+<key name="focusFrame" type="bool" default="false">When true on button-like widgets (including CheckBox/RadioButton), Tab, GroupBox, or Slider, replaces the generic focus rectangle with stateless 8-slice frame {frame.element}-focus-{position} using the widget's own frame sizes and expansion. Ignored if frame is false.</key>
+<key name="frame.top" type="int" min="0" unit="px" default="0">Height of top frame slice. Clamped to maximum 6px in ItemView.</key>
+<key name="frame.bottom" type="int" min="0" unit="px" default="0">Height of bottom frame slice. Clamped to maximum 6px in ItemView.</key>
+<key name="frame.left" type="int" min="0" unit="px" default="0">Width of left frame slice. Clamped to maximum 6px in ItemView.</key>
+<key name="frame.right" type="int" min="0" unit="px" default="0">Width of right frame slice. Clamped to maximum 6px in ItemView.</key>
+<key name="frame.expanded.top" type="int" min="0" max="frame.top" unit="px" default="frame.top">Thickness of expanded top border when border-* SVG objects are used. Requires frame.expansion &gt; 0. Defaults to frame.top if &lt; 0, omitted, or &gt; frame.top (0 is valid in parser, though doc states 0 falls back to ordinary frame size).</key>
+<key name="frame.expanded.bottom" type="int" min="0" max="frame.bottom" unit="px" default="frame.bottom">Thickness of expanded bottom border when border-* SVG objects are used. Requires frame.expansion &gt; 0. Defaults to frame.bottom if &lt; 0, omitted, or &gt; frame.bottom.</key>
+<key name="frame.expanded.left" type="int" min="0" max="frame.left" unit="px" default="frame.left">Thickness of expanded left border when border-* SVG objects are used. Requires frame.expansion &gt; 0. Defaults to frame.left if &lt; 0, omitted, or &gt; frame.left.</key>
+<key name="frame.expanded.right" type="int" min="0" max="frame.right" unit="px" default="frame.right">Thickness of expanded right border when border-* SVG objects are used. Requires frame.expansion &gt; 0. Defaults to frame.right if &lt; 0, omitted, or &gt; frame.right.</key>
+<key name="frame.expansion" type="dimension" unit="px|font" min="0" default="0">Pixel threshold for corner rounding expansion. Requires at least one of frame.top/bottom/left/right &gt; 0. When widget width or height &lt;= expansion, corners expand into equal squares. Supports &lt;val&gt;font notation. Clamped to half widget height in ItemView.</key>
+<key name="frame.patternsize" type="int" min="0" default="0">Repeat pitch size for tiling pattern frames (e.g., dotted focus lines). 0 disables pattern tiling.</key>
+<key name="interior" type="bool" default="true">Determines whether an interior background fill is rendered inside the widget frame. Setting interior=false (unlike a transparent SVG element) enables Kvantum to automatically draw a contrasting background whenever widget text lacks contrast with its container.</key>
+<key name="interior.element" type="string" default="">Base SVG element name matching interior background: {element}-{state}.</key>
+<key name="focusInterior" type="bool" default="false">When true, draws stateless interior {interior.element}-focus when the widget has keyboard focus. Ignored if focusFrame, interior, or frame is false.</key>
+<key name="interior.x.patternsize" type="int" min="0" default="0">Horizontal tiling pitch of interior pattern. 0 disables horizontal pattern repeat. Ignored on grouped toolbar buttons, spinbox buttons, and ItemView.</key>
+<key name="interior.y.patternsize" type="int" min="0" default="0">Vertical tiling pitch of interior pattern. 0 disables vertical pattern repeat. Ignored on grouped toolbar buttons, spinbox buttons, and ItemView.</key>
+<key name="indicator.element" type="string" default="">Base SVG element name used for arrows, grips, separators, and sub-controls.</key>
+<key name="indicator.size" type="int" min="0" unit="px" default="15">Bounding box dimension allocated for drawing indicator SVG objects (struct default 15; PanelButtonCommand in default.kvconfig sets 9).</key>
+<key name="text.margin" type="bool" default="false">Enforces padding margins between widget frame edges and text labels (in default.kvconfig, PanelButtonCommand sets 1/true).</key>
+<key name="text.margin.top" type="int" min="0" unit="px" default="0">Top text padding in pixels. PanelButtonCommand, PanelButtonTool, ComboBox, and LineEdit receive an automatic -1px engine compacting deduction (clamped &gt;= 0). Clamped to max 6px in ItemView.</key>
+<key name="text.margin.bottom" type="int" min="0" unit="px" default="0">Bottom text padding in pixels. PanelButtonCommand, PanelButtonTool, ComboBox, and LineEdit receive an automatic -1px engine compacting deduction (clamped &gt;= 0). Clamped to max 6px in ItemView.</key>
+<key name="text.margin.left" type="int" min="0" unit="px" default="0">Left text padding in pixels. PanelButtonCommand, PanelButtonTool, and ComboBox receive an automatic -1px engine compacting deduction (clamped &gt;= 0). Clamped to max 6px in ItemView.</key>
+<key name="text.margin.right" type="int" min="0" unit="px" default="0">Right text padding in pixels. PanelButtonCommand, PanelButtonTool, and ComboBox receive an automatic -1px engine compacting deduction (clamped &gt;= 0). Clamped to max 6px in ItemView.</key>
+<key name="text.iconspacing" type="int" min="0" unit="px" default="0">Pixel spacing separating label icon and label text. Clamped between 6px and 12px in ItemView.</key>
+<key name="text.normal.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Label text color in normal unhovered state. Also determines high-contrast flat indicator switching and symbolic SVG icon coloring. Never inherited from default.kvconfig.</key>
+<key name="text.normal.inactive.color" type="color" fallback="text.normal.color" default="system">Label text color in normal state when containing window is inactive. Never inherited from default.kvconfig.</key>
+<key name="text.focus.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Label text color under mouse hover or keyboard focus. Never inherited from default.kvconfig.</key>
+<key name="text.focus.inactive.color" type="color" fallback="text.focus.color" default="system">Label text color under hover/focus when window is inactive. Never inherited from default.kvconfig.</key>
+<key name="text.press.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Label text color when button/widget is actively pressed down. Never inherited from default.kvconfig; in MenuItem and MenuBarItem, does not inherit via inherits either (falls back to text.focus.color).</key>
+<key name="text.press.inactive.color" type="color" fallback="text.press.color" default="system">Label text color when pressed in an inactive window. Ignored in MenuItem and MenuBarItem.</key>
+<key name="text.toggle.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="system">Label text color when widget is toggled on / checked / active tab. Never inherited from default.kvconfig; in MenuItem and MenuBarItem, does not inherit via inherits either (falls back to text.focus.color).</key>
+<key name="text.toggle.inactive.color" type="color" fallback="text.toggle.color" default="system">Label text color when toggled on in an inactive window. Ignored in MenuItem and MenuBarItem.</key>
+<key name="text.bold" type="bool" default="false">Forces bold font rendering on widget labels. Ignored for LineEdit, ComboBox, ToolbarComboBox, MenuItem, and ItemView. Never inherited from default.kvconfig.</key>
+<key name="text.boldness" type="int" min="1" max="5" default="3">Font weight level when text.bold=true: 1 Medium, 2 DemiBold, 3 Bold, 4 ExtraBold, 5 Black.</key>
+<key name="text.italic" type="bool" default="false">Forces italic typography on widget labels. Ignored for LineEdit, ComboBox, ToolbarComboBox, MenuItem, and ItemView. Never inherited from default.kvconfig.</key>
+<key name="text.shadow" type="bool" default="false">Enables drop shadow rendering behind label text. Ignored for LineEdit.</key>
+<key name="text.shadow.xshift" type="int" unit="px" default="0">Horizontal pixel displacement of text drop shadow (in default.kvconfig, PanelButtonCommand sets 1).</key>
+<key name="text.shadow.yshift" type="int" unit="px" default="1">Vertical pixel displacement of text drop shadow.</key>
+<key name="text.shadow.color" type="color" format="#RRGGBB|#RRGGBBAA|named" default="#000000">Color of text drop shadow. If contrast against text color is insufficient, shadow is suppressed.</key>
+<key name="text.inactive.shadow.color" type="color" fallback="text.shadow.color" default="#000000">Color of text drop shadow in inactive windows.</key>
+<key name="text.shadow.alpha" type="int" min="0" max="255" default="255">Opacity level of text drop shadow.</key>
+<key name="text.shadow.depth" type="int" min="0" max="1" default="1">Drawing passes for text shadow. Values &gt; 1 are clamped to 1 by the engine.</key>
+<key name="min_width" type="dimension" unit="px|font" min="0" default="0">Minimum widget width (or incremental width if prefixed with +, e.g. +0.5font). Applies to MenuItem, MenuBarItem, PanelButtonCommand, PanelButtonTool, Tab, ComboBox, LineEdit (where + also increases horizontal text margins), and Window/Dialog (minimum drawn interior SVG width before right-clipping).</key>
+<key name="min_height" type="dimension" unit="px|font" min="0" default="0">Minimum widget height (or incremental height if prefixed with +). Odd pixel values are rounded up to the next even integer (minH += minH % 2) for vertical centering. Applies to all min_width widgets plus IndicatorSpinBox, CheckBox, RadioButton, and ItemView.</key>
+</common_widget_keys>
+<widget_sections>
+<section name="PanelButtonCommand" description="Push buttons (QPushButton, QCommandLinkButton)" default_inherits="" default_kvconfig="frame=true;frame.element=button;frame.top=3;frame.bottom=3;frame.left=3;frame.right=3;interior=true;interior.element=button;indicator.size=9;indicator.element=arrow;text.normal.color=white;text.focus.color=#80C0FF;text.press.color=white;text.toggle.color=white;text.shadow=false;text.margin=1;text.iconspacing=4;text.margin.top=3;text.margin.bottom=3;text.margin.left=4;text.margin.right=4;text.shadow.xshift=1;text.shadow.yshift=1;text.shadow.color=#000000;text.shadow.alpha=255;text.shadow.depth=1">
+<quirk>Button text margins automatically have 1px subtracted internally from top, bottom, left, and right (clamped &gt;= 0) to maintain compactness.</quirk>
+<quirk>Default push button indicator uses fixed stateless SVG ID button-default-indicator (or flat-button-default-indicator) sized to indicator.size and positioned at bottom-right (bottom-left in RTL).</quirk>
+<quirk>Default push button special frame and interior use stateless SVG objects {frame.element}-default-{position} and {interior.element}-default.</quirk>
+</section>
+<section name="PanelButtonTool" description="Standalone tool buttons (QToolButton)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand">
+<quirk>Text margins automatically have 1px subtracted internally from top, bottom, left, and right.</quirk>
+<quirk>Subject to transparent_arrow_button=true when button contains solely an arrow.</quirk>
+<quirk>When grouped via group_toolbar_buttons=true on horizontal toolbars, right and left frames between adjacent buttons are omitted and stateless {frame.element}-separator-normal, -separator-top, and -separator-bottom objects are drawn between toggled and non-toggled buttons.</quirk>
+</section>
+<section name="ToolbarButton" description="Optional section for tool buttons situated on stylable QToolBar" default_inherits="PanelButtonTool" default_kvconfig="omitted">
+<clobbered_keys keys="frame|focusFrame|frame.top|frame.bottom|frame.left|frame.right|frame.patternsize|frame.expansion|frame.expanded.*|interior|focusInterior|interior.x.patternsize|interior.y.patternsize|indicator.size|text.margin|text.margin.*|text.iconspacing|min_width|min_height">All geometry, frame sizes, pattern sizes, indicator.size, text margins, and min sizes are forcibly read from PanelButtonTool. Only frame.element, frame.expandedElement, focusRectElement, interior.element, indicator.element, text.* colors, text.bold*, text.italic, and text.shadow* are read from ToolbarButton.</clobbered_keys>
+</section>
+<section name="ComboBox" description="Drop-down selection boxes (QComboBox)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand">
+<quirk>text.bold, text.boldness, and text.italic are completely ignored by the parser.</quirk>
+<quirk>Text margins automatically have 1px subtracted internally from top, bottom, left, and right.</quirk>
+<quirk>Downward arrow indicator uses {indicator.element}-{state} only if its normal state exists in SVG; otherwise falls back to DropDownButton indicator.</quirk>
+<quirk>When editable and combo_as_lineedit=false, optional separators can be drawn across normal, focused, pressed, and toggled states: (1) between line-edit and arrow button using {indicator.element}-separator-{state}[-top|-bottom] with width = left frame width; (2) between icon button and line-edit using {frame.element}-icon-separator-{state}[-top|-bottom] with width = right frame width. Top and bottom objects are drawn only if the normal middle object exists.</quirk>
+</section>
+<section name="ToolbarComboBox" description="Optional section for combo boxes situated on stylable QToolBar" default_inherits="ComboBox" default_kvconfig="omitted">
+<clobbered_keys keys="frame|focusFrame|frame.top|frame.bottom|frame.left|frame.right|frame.patternsize|frame.expansion|frame.expanded.*|interior|focusInterior|interior.x.patternsize|interior.y.patternsize|indicator.size|text.bold|text.boldness|text.italic|text.margin|text.margin.*|text.iconspacing|min_width|min_height">Takes all metrics from ComboBox; only element names, text.* colors, and text.shadow* are read from ToolbarComboBox. Palette text color override on toolbars activates only if ToolbarComboBox has a non-empty frame.element or interior.element.</clobbered_keys>
+</section>
+<section name="LineEdit" description="Single-line text editors (QLineEdit)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame.element=lineedit;interior.element=lineedit">
+<quirk>All state-specific text colors, text.bold*, text.italic, and text.shadow* are skipped by getLabelSpec(); text color is governed by GeneralColors text.color.</quirk>
+<quirk>Top and bottom text margins automatically have 1px subtracted internally (left and right margins are not reduced, and real left/right margins in Qt may be slightly larger).</quirk>
+<quirk>Has no indicator unless combo_as_lineedit=true, in which case editable combo boxes use {LineEdit.indicator.element}-normal and -focused if its normal state exists in SVG, falling back to DropDownButton indicator.</quirk>
+</section>
+<section name="ToolbarLineEdit" description="Optional section for line edits situated on stylable QToolBar" default_inherits="LineEdit" default_kvconfig="omitted">
+<clobbered_keys keys="frame|focusFrame|frame.top|frame.bottom|frame.left|frame.right|frame.patternsize|frame.expansion|frame.expanded.*|interior|focusInterior|interior.x.patternsize|interior.y.patternsize|indicator.size|text.*|min_width|min_height">Takes all geometry and margins from LineEdit. Only frame.element, frame.expandedElement, focusRectElement, interior.element, and indicator.element are read from ToolbarLineEdit. If frame.element or interior.element is non-empty, its text color is forcibly locked to the parent Toolbar text.normal.color.</clobbered_keys>
+</section>
+<section name="CheckBox" description="Binary and tristate toggle boxes (QCheckBox)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;interior.element=checkbox;text.margin.top=2;text.margin.bottom=2;text.margin.left=3;text.margin.right=3">
+<quirk>CheckBox indicators are drawn purely as interior elements: {interior.element}-normal, -focused, -checked-normal, -checked-focused, -tristate-normal, -tristate-focused (plus -inactive counterparts, and menu- or item- prefixes in menus and item views). Frame and indicator.element are unused for the check box itself (unless focusFrame=true).</quirk>
+<quirk>Box width and height are governed by %General check_size; min_width is ignored (only min_height applies).</quirk>
+</section>
+<section name="RadioButton" description="Mutually exclusive radio options (QRadioButton)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;interior.element=radio;text.margin.top=2;text.margin.bottom=2;text.margin.left=3;text.margin.right=3">
+<quirk>RadioButton indicators are drawn purely as interior elements: {interior.element}-normal, -focused, -checked-normal, -checked-focused (plus -inactive counterparts, and menu- prefix in menus; radio buttons cannot be placed in item views).</quirk>
+<quirk>Box width and height are governed by %General check_size; min_width is ignored (only min_height applies).</quirk>
+</section>
+<section name="Tab" description="Tab buttons within tab bars (QTabBar)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;interior.element=tab;frame.element=tab;indicator.element=tab;text.margin.left=8;text.margin.right=8;frame.top=2;frame.bottom=2;frame.left=2;frame.right=2">
+<quirk>Drawn in top horizontal orientation; automatically rotated/mirrored by the engine for bottom, left, and right tab positions.</quirk>
+<quirk>Close button uses {indicator.element}-close-{state} (normal, pressed, focused, disabled) plus optional active-tab overrides -close-toggled, -close-toggledPressed, and -close-toggledFocused.</quirk>
+<quirk>Tear indicator uses stateless SVG element {indicator.element}-tear (fixed 2px width, tab bar height).</quirk>
+<quirk>When joined_inactive_tabs=true, tab separators use {frame.element}-separator-{state}, -separator-{state}-top, and -separator-{state}-bottom (states: normal, toggled; width = Tab right frame width, top/bottom heights = Tab top/bottom frame heights). Drawn only if the middle normal object exists.</quirk>
+<quirk>In document mode or standalone tab bars, if floating-{interior.element}-normal exists in SVG, Kvantum switches to floating-{interior.element}-{state}, floating-{frame.element}-{state}-{position}, and floating-{frame.element}-separator-{state}[-top|-bottom].</quirk>
+</section>
+<section name="TabFrame" description="Container body frame of tab widgets (QTabWidget)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame.element=tabframe;interior.element=common">
+<quirk>When attach_active_tab=true, the frame border underneath the active tab is cut; custom junctions use {frame.element}-normal-{position}-leftjunct and -rightjunct (where position is top, bottom, left, right; width of top/bottom junctions = Tab left/right frame widths, height = TabFrame top/bottom frame width).</quirk>
+<quirk>Supports frame expansion only when attach_active_tab=false.</quirk>
+<quirk>State-specific text colors have no meaning; interior colors must not have high contrast with window.color.</quirk>
+</section>
+<section name="TabBarFrame" description="Standalone frame drawn for a tab bar not attached to a tab widget" default_inherits="GenericFrame" default_kvconfig="inherits=GenericFrame;frame=false;interior=false;text.shadow=false">
+<quirk>State-specific text colors have no meaning.</quirk>
+</section>
+<section name="ToolboxTab" description="Accordion tab section headers inside QToolBox" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand">
+<quirk>Only text colors and label properties have visual effect; backgrounds are drawn using GeneralColors light.color and mid.color bevels.</quirk>
+</section>
+<section name="GenericFrame" description="Generic frame borders around item/text views and containers" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame=true;interior=false;frame.element=common;interior.element=common">
+<quirk>State-specific text colors have no meaning; interior colors (if any) must not have high contrast with window.color.</quirk>
+<quirk>Extra generic frames drawn by some applications are suppressed when %General remove_extra_frames=true.</quirk>
+</section>
+<section name="GroupBox" description="Group boxes and boundary outlines (QGroupBox)" default_inherits="GenericFrame" default_kvconfig="inherits=GenericFrame;frame=true;frame.element=group;interior=true;interior.element=group;text.shadow=false;text.margin=0;frame.top=3;frame.bottom=3;frame.left=3;frame.right=3">
+<quirk>When %General groupbox_top_label=false (default), the label is drawn on the top frame and both interior and frame expansion are disabled. When groupbox_top_label=true, the label is drawn above the top frame and both interior and frame expansion are supported.</quirk>
+</section>
+<section name="Scrollbar" description="Scrollbar step increase/decrease arrow buttons" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;indicator.size=8">
+<quirk>Indicator arrows use {indicator.element}-up-{state}, -down-{state}, -left-{state}, -right-{state} across all 5 states (if toggled is omitted, pressed is used).</quirk>
+<quirk>Indicators are suppressed when %General scroll_arrows=false or transient_scrollbar=true.</quirk>
+</section>
+<section name="ScrollbarGroove" description="Track area inside which the scrollbar slider glides" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;interior.element=slider;frame.element=slider;frame.top=0;frame.bottom=0;frame.left=4;frame.right=4">
+<quirk>Drawn in vertical orientation; automatically rotated for horizontal tracks. Not drawn when transient_scrollbar=true.</quirk>
+<quirk>Top and bottom interior scroll-limit glow indicators use {interior.element}-topglow-normal and {interior.element}-bottomglow-normal (plus -inactive counterparts); their extent is fixed to twice the scrollbar thickness.</quirk>
+<quirk>Does not support frame expansion.</quirk>
+</section>
+<section name="ScrollbarSlider" description="Movable scrollbar thumb/handle" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame.element=scrollbarslider;interior.element=scrollbarslider;frame.top=2;frame.bottom=2;frame.left=2;frame.right=2;indicator.element=grip;indicator.size=13">
+<quirk>Drawn in vertical orientation; automatically rotated for horizontal tracks.</quirk>
+<quirk>Decorative handle grip uses {indicator.element}-normal, -focused, -pressed. Scaled to slider interior width with height = indicator.size unless center_scrollbar_indicator=true (which sets both width and height to indicator.size).</quirk>
+<quirk>Does not support frame expansion, but edges can be rounded by setting interior=false and setting left/right frame widths equal to half of scroll_width.</quirk>
+</section>
+<section name="ScrollbarTransientSlider" description="Optional section for overlay scrollbar slider when transient_scrollbar=true" default_inherits="ScrollbarSlider" default_kvconfig="omitted">
+<quirk>Takes all variables from ScrollbarSlider except frame.element, interior.element, and optional frame.top/bottom/left/right. Parser quirk: must explicitly declare inherits=ScrollbarSlider or set frame=true and frame.element locally for frame sizes to be read or inherited from ScrollbarSlider.</quirk>
+</section>
+<section name="Slider" description="Groove track for QSlider controls" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame.element=slider;interior.element=slider;frame.top=2;frame.bottom=2;frame.left=2;frame.right=2">
+<quirk>Drawn in vertical orientation. Thickness governed by %General slider_width.</quirk>
+<quirk>Tick marks use horizontal rectangle {interior.element}-tick-normal (and {interior.element}-tick-normal-inactive) with fixed 5px width and 1px height.</quirk>
+<quirk>Does not support frame expansion.</quirk>
+</section>
+<section name="SliderCursor" description="Movable handle/thumb for QSlider controls" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame=false;interior.element=slidercursor">
+<quirk>Complete element with interior, frame, and indicator parts (states: normal, pressed, focused, disabled). Drawn in vertical orientation with tick marks to the right; rotated or mirrored only if slider_handle_width != slider_handle_length.</quirk>
+<quirk>When the slider has no tick marks and {interior.element}-tickless-normal exists in SVG, Kvantum switches to {interior.element}-tickless-{state} (and -tickless frame/indicator) with square dimensions equal to tickless_slider_handle_size (or slider_handle_width if 0/omitted).</quirk>
+</section>
+<section name="Progressbar" description="Outer trough/groove and label of progress bars (QProgressBar)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame.element=progress;interior.element=progress;frame.top=2;frame.bottom=2;frame.left=2;frame.right=2;text.focus.color=white;text.bold=true">
+<quirk>Drawn in horizontal orientation.</quirk>
+<quirk>Values of frame.expanded.* under Progressbar do not affect the border distance between Progressbar and ProgressbarContents when spread_progressbar=false.</quirk>
+</section>
+<section name="ProgressbarContents" description="Active filling indicator bar inside QProgressBar" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame=false;interior.element=progress-pattern">
+<quirk>Consists of frame and interior parts across normal, focused, and disabled states (typically only normal and disabled are needed).</quirk>
+<quirk>When spread_progressbar=false, drawn inside Progressbar frame widths; when spread_progressbar=true, spread across the entire Progressbar outer bounds.</quirk>
+</section>
+<section name="ItemView" description="Item entries within lists, tables, and tree views (QAbstractItemView)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;text.margin=0;frame.element=itemview;interior.element=itemview;frame.top=2;frame.bottom=2;frame.left=2;frame.right=2">
+<quirk>Never accepts interior tiling patterns even if interior.x/y.patternsize &gt; 0.</quirk>
+<quirk>text.bold and text.italic have no visual effect on view items.</quirk>
+<quirk>Frame widths (top, bottom, left, right) and text margins (top, bottom, left, right) are clamped to a maximum of 6px; text.iconspacing is clamped to [6, 12]; min_width is ignored (only min_height applies).</quirk>
+<quirk>Supports only partial frame expansion (requires expand-{interior.element}-{state} in SVG with interior.element == frame.element), and frame.expansion is clamped to half the item height.</quirk>
+</section>
+<section name="HeaderSection" description="Header columns and sorting bars in item views (QHeaderView)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand">
+<quirk>Drawn in horizontal orientation.</quirk>
+<quirk>Sorting arrows use {indicator.element}-down-{state} and {indicator.element}-up-{state} (states: normal, pressed, focused, disabled).</quirk>
+<quirk>Between-column separator uses stateless SVG ID header-separator (vertical orientation, width = HeaderSection right frame width). If header-separator is absent from SVG, the right frame of HeaderSection is used as separator.</quirk>
+<quirk>Does not support frame expansion.</quirk>
+</section>
+<section name="TreeExpander" description="Expand/collapse branch signs in QTreeView" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame=false;interior=false;indicator.size=9">
+<quirk>Indicators use {indicator.element}-minus-{state} and {indicator.element}-plus-{state} (states: normal, pressed, focused, disabled). Frame and interior are unused.</quirk>
+</section>
+<section name="Toolbar" description="Toolbars (QToolBar)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;indicator.element=toolbar;indicator.size=5;frame.element=toolbar;interior.element=toolbar">
+<quirk>Drawn in horizontal orientation; only normal and disabled states are used. Frame thickness on all four sides is forced to max(frame.top, frame.bottom, frame.left, frame.right).</quirk>
+<quirk>Floatable handle uses stateless vertical SVG element {indicator.element}-handle: if center_toolbar_handle=true, width = height = indicator.size; else width = 8px and height = toolbar interior height.</quirk>
+<quirk>Between-button separator uses stateless vertical SVG element {indicator.element}-separator with thickness = max(toolbar_separator_thickness, indicator.size, 4).</quirk>
+<quirk>When Toolbar text.normal.color has high contrast with standardPalette Active/Text, child widgets on stylable toolbars have their ButtonText, WindowText, and QLabel Text palettes forced to Toolbar text.normal.color (Active), text.normal.inactive.color (Inactive), and alpha 102 (Disabled).</quirk>
+</section>
+<section name="Splitter" description="Splitter bar handle separating resizable panes (QSplitter)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;interior.element=splitter;frame.element=splitter;frame.top=0;frame.bottom=0;frame.left=1;frame.right=1;indicator.element=splitter-grip;indicator.size=16">
+<quirk>Complete element with interior, frame, and indicator parts across normal, focused, and pressed states. Drawn vertically (for a horizontal splitter); indicator height is indicator.size and width is %General splitter_width.</quirk>
+</section>
+<section name="Menu" description="Popup and context menu backgrounds and outer frames (QMenu)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame.top=3;frame.bottom=3;frame.left=3;frame.right=3;frame.element=menu;interior.element=menu">
+<quirk>Does not support frame expansion.</quirk>
+<quirk>When composite=true and menu_shadow_depth &gt; 0, outer shadow and frame are combined into 8 stateless objects: {frame.element}-shadow-{position}, while interior uses {interior.element}-normal.</quirk>
+<quirk>KWin blur exclusion and spread_menuitems=true require 4 pure-shadow hint rectangles: {frame.element}-shadow-hint-top, -bottom, -left, -right.</quirk>
+</section>
+<section name="MenuItem" description="Individual action rows, separators, and tear-off strips within popup menus" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame=false;interior.element=menuitem;indicator.element=menuitem;min_height=22;text.focus.color=#4DA6FF;text.margin.top=2;text.margin.bottom=2;text.margin.left=3;text.margin.right=3">
+<quirk>MenuItem frames/interiors do not use normal or disabled states (drawn only in focused/pressed/toggled states).</quirk>
+<quirk>text.bold, text.boldness, and text.italic are completely ignored by the parser.</quirk>
+<quirk>text.press.color and text.toggle.color do not inherit via inherits (falling back to text.focus.color if unset locally), and text.press.inactive.color / text.toggle.inactive.color are never read.</quirk>
+<quirk>Detachable menu tear-off indicator uses {indicator.element}-tearoff-normal and -focused (fixed 8px height, repeated every 20px horizontally).</quirk>
+<quirk>Menu separator uses stateless {indicator.element}-separator with height = %General menu_separator_height.</quirk>
+<quirk>Submenu arrows use {indicator.element}-right-{state} and -left-{state} (states: normal, focused, disabled), falling back to IndicatorArrow right/left elements if absent.</quirk>
+</section>
+<section name="MenuBar" description="Horizontal menubar background strip (QMenuBar)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame.top=0;frame.bottom=0;frame.left=2;frame.right=2;frame.element=menuitem;interior.element=menuitem">
+<quirk>Supplies the normal text color for MenuBarItem (unless merge_menubar_with_toolbar=true, in which case Toolbar supplies both background and normal text color).</quirk>
+</section>
+<section name="MenuBarItem" description="Top-level menu buttons on menubars" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;interior.element=menubaritem;frame.element=menubaritem;frame.top=2;frame.bottom=2;frame.left=2;frame.right=2;text.margin.top=2;text.margin.bottom=2">
+<quirk>Does not use normal or disabled SVG states for its panel.</quirk>
+<quirk>Normal text color is always taken from MenuBar (or Toolbar when merge_menubar_with_toolbar=true). text.press.color and text.toggle.color do not inherit via inherits, falling back to MenuBarItem text.focus.color; press/toggle inactive colors are ignored.</quirk>
+</section>
+<section name="DropDownButton" description="Downward arrow indicator for drop-down buttons and combo boxes" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;indicator.element=arrow-down">
+<quirk>Always downward pointing ({indicator.element}-{state}) across all 5 states; serves as fallback for ComboBox and LineEdit (combo_as_lineedit=true) downward arrows.</quirk>
+</section>
+<section name="IndicatorArrow" description="Directional arrows for toolbar/menubar extensions and menu scrollers" default_inherits="" default_kvconfig="indicator.element=arrow;indicator.size=9">
+<quirk>Elements: {indicator.element}-up-{state}, -down-{state}, -left-{state}, -right-{state} across all 5 states. If the toggled state is omitted in SVG, the pressed state is used instead of normal.</quirk>
+</section>
+<section name="IndicatorSpinBox" description="Up/down and plus/minus indicators and separators for spin widgets (QAbstractSpinBox)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;indicator.element=arrow;frame.element=spin;interior.element=spin;frame.top=3;frame.bottom=3;frame.left=3;frame.right=3;indicator.size=9">
+<quirk>Never accepts interior tiling patterns on spinbox buttons. min_width is ignored (only min_height applies).</quirk>
+<quirk>Indicators: {indicator.element}-up-{state}, -down-{state}, -left-{state}, -right-{state}, -plus-{state}, -minus-{state} across all 5 states.</quirk>
+<quirk>Optional separator between line-edit and horizontal buttons (or before inline indicators when inline_spin_separator=true): {indicator.element}-separator-{state}, -separator-{state}-top, -separator-{state}-bottom across normal, focused, and pressed states. Width = left frame width; top/bottom heights = top/bottom frame heights. Top and bottom objects are drawn only if the normal middle object exists.</quirk>
+</section>
+<section name="Dock" description="Dock widget container panel and buttons (QDockWidget)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame=false;interior=false">
+<quirk>State-specific text colors have no meaning.</quirk>
+<quirk>Indicators: stateless {indicator.element}-close and {indicator.element}-restore. If missing from SVG, Kvantum falls back to state-aware TitleBar indicators ({TitleBar.indicator.element}-close-{state} and -restore-{state}).</quirk>
+</section>
+<section name="DockTitle" description="Titlebar of a dock widget" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame=false;interior=true;interior.element=dock;text.focus.color=white;text.bold=true;text.margin.top=2;text.margin.bottom=2;text.margin.left=3;text.margin.right=3">
+<quirk>Renders interior element {interior.element}-{state} and title text.</quirk>
+</section>
+<section name="TitleBar" description="Titlebars of MDI sub-windows (QMdiSubWindow)" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;frame=false;interior.element=titlebar;indicator.size=12;indicator.element=mdi;text.normal.color=black;text.focus.color=white;text.margin.top=2;text.margin.bottom=2;text.margin.left=3;text.margin.right=3">
+<quirk>Indicators: {indicator.element}-maximize-{state}, -restore-{state}, -minimize-{state}, -close-{state}, -shade-{state} across normal, focused, pressed, and disabled states; menu button uses only {indicator.element}-menu-normal.</quirk>
+<quirk>In QMdiSubWindow system menus, if MenuItem text.normal.color has high contrast with TitleBar text.focus.color, Kvantum suppresses the minimize, maximize, close, and restore menu icons by returning empty transparent pixmaps.</quirk>
+</section>
+<section name="SizeGrip" description="Window resize handle (QSizeGrip)" default_inherits="" default_kvconfig="indicator.element=sizegrip">
+<quirk>Drawn for the right-bottom corner with a maximum size of 13px. Uses only {indicator.element}-normal and {indicator.element}-focused (plus -inactive counterparts).</quirk>
+</section>
+<section name="ToolTip" description="Tooltip panels and frames (QTipLabel)" default_inherits="GenericFrame" default_kvconfig="inherits=GenericFrame;frame.top=3;frame.bottom=3;frame.left=3;frame.right=3;interior=true;text.shadow=false;text.margin=0;interior.element=tooltip;frame.element=tooltip">
+<quirk>Frame thickness on all four sides is forced to a uniform value equal to max(frame.top, frame.bottom, frame.left, frame.right).</quirk>
+<quirk>When composite=true and tooltip_shadow_depth &gt; 0, outer shadows use {frame.element}-shadow-{position} and KWin blur hints use {frame.element}-shadow-hint-top, -bottom, -left, -right.</quirk>
+</section>
+<section name="Focus" description="Generic keyboard focus rectangle drawn around focused widgets or labels" default_inherits="PanelButtonCommand" default_kvconfig="inherits=PanelButtonCommand;interior=false;frame=true;frame.element=focus;frame.top=1;frame.bottom=1;frame.left=1;frame.right=1;frame.patternsize=20">
+<quirk>Has no interior and no state: SVG objects are named {frame.element}-{position} (e.g., focus-top, focus-topleft). Frame thickness is clamped to a maximum of 2px regardless of frame.* values.</quirk>
+<quirk>Supports tiling frame patterns via frame.patternsize &gt; 0.</quirk>
+</section>
+<section name="Window" description="Main window and dialog backgrounds" default_inherits="" default_kvconfig="interior=false">
+<quirk>Windows never have frames; setting frame=true or frame.element under Window has no effect.</quirk>
+<quirk>State-specific text colors have no meaning.</quirk>
+<quirk>min_width and min_height specify the minimum drawn width/height of the background interior SVG element; if the window is smaller, the SVG background is clipped from the right/bottom rather than squashed.</quirk>
+<quirk>When devicePixelRatio &gt; 1.0 is non-integer and Hacks/noninteger_translucency is false, interior is forcibly set to false.</quirk>
+</section>
+<section name="WindowTranslucent" description="Optional section for translucent windows when composite=true and translucent_windows=true" default_inherits="Window" default_kvconfig="omitted">
+<quirk>Used to distinguish translucent window backgrounds from opaque ones. If omitted, Window is used. Stripped (interior=false) under fractional scaling unless noninteger_translucency=true.</quirk>
+</section>
+<section name="Dialog" description="Optional section for dialogs (windows lacking both menubar and toolbar)" default_inherits="Window" default_kvconfig="omitted">
+<quirk>If omitted, Window is used for both windows and dialogs. Stripped (interior=false) under fractional scaling unless noninteger_translucency=true.</quirk>
+</section>
+<section name="DialogTranslucent" description="Optional section for translucent dialogs" default_inherits="WindowTranslucent" default_kvconfig="omitted">
+<quirk>Like WindowTranslucent but for dialogs; if omitted, falls back to Dialog / WindowTranslucent / Window.</quirk>
+</section>
+</widget_sections>
+<svg_asset_architecture>
+<slice_regions>
+<region position="topleft" role="corner" scalable="none"/>
+<region position="topright" role="corner" scalable="none"/>
+<region position="bottomleft" role="corner" scalable="none"/>
+<region position="bottomright" role="corner" scalable="none"/>
+<region position="top" role="border" scalable="horizontal"/>
+<region position="bottom" role="border" scalable="horizontal"/>
+<region position="left" role="border" scalable="vertical"/>
+<region position="right" role="border" scalable="vertical"/>
+<region position="center" role="interior" scalable="both"/>
+</slice_regions>
+<naming_templates>
+<template type="frame" pattern="{frame.element}-{state}-{position}"/>
+<template type="stateless_focus_frame" pattern="{frame.element}-{position}"/>
+<template type="widget_focus_frame" pattern="{frame.element}-focus-{position}"/>
+<template type="default_button_frame" pattern="{frame.element}-default-{position}"/>
+<template type="interior" pattern="{interior.element}-{state}"/>
+<template type="widget_focus_interior" pattern="{interior.element}-focus"/>
+<template type="default_button_interior" pattern="{interior.element}-default"/>
+<template type="interior_pattern" pattern="{interior.element}-{state}-pattern"/>
+<template type="indicator" pattern="{indicator.element}-{state}"/>
+<template type="directional_indicator" pattern="{indicator.element}-{direction}-{state}"/>
+<template type="expanded_frame" pattern="expand-{frame.element}-{state}-{position}"/>
+<template type="expanded_interior" pattern="expand-{interior.element}-{state}"/>
+<template type="border_frame" pattern="border-{frame.element}-{state}-{position}"/>
+<template type="border_interior" pattern="border-{interior.element}-{state}"/>
+<template type="flat_indicator" pattern="flat-{indicator.element}-{direction}-{state}"/>
+<template type="shadow_frame" pattern="{frame.element}-shadow-{position}"/>
+<template type="shadow_hint" pattern="{frame.element}-shadow-hint-{position}"/>
+<template type="tab_junction" pattern="{frame.element}-normal-{position}-{side}junct"/>
+<template type="tab_separator" pattern="{frame.element}-separator-{state}[-{position}]"/>
+<template type="floating_tab_frame" pattern="floating-{frame.element}-{state}-{position}"/>
+<template type="floating_tab_interior" pattern="floating-{interior.element}-{state}"/>
+<template type="floating_tab_separator" pattern="floating-{frame.element}-separator-{state}[-{position}]"/>
+<template type="menu_checkbox_radio" pattern="menu-{interior.element}[-checked|-tristate]-{state}"/>
+<template type="item_checkbox" pattern="item-{interior.element}[-checked|-tristate]-{state}"/>
+</naming_templates>
+<states>
+<state name="normal" description="Resting interactive state."/>
+<state name="focused" description="Mouse hover or keyboard focus state."/>
+<state name="pressed" description="Actively activated or depressed state."/>
+<state name="toggled" description="Checked, selected, or active tab state."/>
+<state name="disabled" description="Inactive control state. Auto-generated via opacity reduction if omitted in frames/interiors, but should be explicitly drawn for indicators."/>
+</states>
+<substates>
+<substate name="inactive" suffix="-inactive" applies_to="normal|toggled|disabled">Appended immediately after the state string (e.g., {element}-normal-inactive-top) when the containing window lacks focus. Forbidden on focused and pressed states.</substate>
+</substates>
+<orientations>
+<rule element="Scrollbar" drawn="vertical" rotated="true">Slider, groove, indicator, and grip are drawn in vertical orientation; automatically rotated 90 degrees by engine for horizontal scrollbars.</rule>
+<rule element="Slider" drawn="vertical" rotated="true">Groove and handle are drawn in vertical orientation with tick marks to the right; handle is rotated/mirrored only if slider_handle_width != slider_handle_length.</rule>
+<rule element="Splitter" drawn="vertical" rotated="true">Splitter handle is drawn vertically (representing a horizontal splitter technically); automatically rotated for vertical splitters.</rule>
+<rule element="Tab" drawn="top_horizontal" rotated="true">Tab and tab separators are drawn for top horizontal tabs; rotated/mirrored automatically for bottom, left, and right tabs.</rule>
+<rule element="Toolbar" drawn="horizontal" rotated="true">Toolbar is drawn horizontal; toolbar handle and toolbar separator are drawn vertical.</rule>
+<rule element="HeaderSection" drawn="horizontal" rotated="true">Header is drawn horizontal; header-separator is drawn vertical.</rule>
+<rule element="Progressbar" drawn="horizontal" rotated="true">Groove and pattern/indicator are drawn horizontal; automatically rotated for vertical progressbars.</rule>
+<rule element="SizeGrip" drawn="bottom_right" rotated="false">Drawn strictly for the bottom-right corner (mirrored in RTL).</rule>
+<rule element="DefaultButtonIndicator" drawn="bottom_right" rotated="false">Drawn for the bottom-right corner (mirrored to bottom-left in RTL).</rule>
+<rule element="IndicatorArrow" drawn="all_four_directions" rotated="false">All four orientations (-up, -down, -left, -right) must be explicitly drawn in the SVG file; Kvantum never auto-rotates arrow indicators.</rule>
+</orientations>
+<frame_expansion_pipeline>
+<step sequence="1" condition="height_or_width_le_expansion">When widget width OR height is &lt;= frame.expansion (and not horizontally grouped when only height &lt;= frame.expansion), corner frames expand until they meet horizontally or vertically as equal squares.</step>
+<step sequence="2" element_lookup="expand_top_gatekeeper">Engine checks if expand-{frame.element}-{state}-top (or frame.expandedElement) exists. Only if -top is found does it use expand-* objects (-topleft, -topright, -bottomleft, -bottomright, -bottom); otherwise it uses standard frame objects for full expansion. Left, right, and interior objects are omitted during full expansion (tall widgets are rotated 90 degrees, drawn, and rotated back).</step>
+<step sequence="3" partial_expansion="expand_interior_gatekeeper">When both widget width AND height are &gt; frame.expansion, Kvantum performs partial frame expansion ONLY if expand-{interior.element}-{state} exists in SVG AND interior.element has the exact same base name as frame.element. If expand-{frame.element}-{state}-top (along with left/right) also exists, expand-* frame objects are used; otherwise standard frame objects are used with expanded corner sizes (allowing dummy black expand-{interior}-normal rectangles to trigger partial rounding with standard frames).</step>
+<step sequence="4" borders="border_prefix">If border-{frame.element}-{state}-{position} objects exist alongside expand-* objects, Kvantum shrinks the expand-* objects inward by frame.expanded.* (or frame.* if unset) and renders them inside the border-* objects. For partial frame expansion with borders, border-{interior}, border-*-left, and border-*-right must also be present.</step>
+</frame_expansion_pipeline>
+<shadow_and_blur_hints>
+<concept name="menu_tooltip_shadows">Composited menus and tooltips divide outer shadow and frame into 8 stateless objects named {frame.element}-shadow-{position} (top, bottom, left, right, topleft, topright, bottomleft, bottomright). The interior continues to use {interior.element}-normal.</concept>
+<concept name="1D_shadow_hints">To prevent KWin blur from blurring outer shadows and to compute offsets when spread_menuitems=true, 4 rectangles must be drawn: {frame.element}-shadow-hint-top (only height matters: pure top shadow thickness excluding top frame), {frame.element}-shadow-hint-bottom (only height matters), {frame.element}-shadow-hint-left (only width matters), and {frame.element}-shadow-hint-right (only width matters).</concept>
+<concept name="qstyle_menu_shadow_property">Kvantum publishes resolved menu shadow thicknesses on the QStyle QObject property &quot;menu_shadow&quot; as QList&lt;int&gt; ordered: left, top, right, bottom.</concept>
+</shadow_and_blur_hints>
+<flat_indicators_and_symbolic_icons>
+<concept name="flat_indicator_gatekeeper">When flat push/tool buttons or stylable toolbars/menubars have a normal text color (text.normal.color) that has high contrast with the container/window text color, Kvantum checks if flat-{indicator.element}-down-normal exists in SVG (or flat-button-default-indicator for default buttons). Only if flat-{indicator.element}-down-normal exists will Kvantum use flat-{indicator.element}-{direction}-{state} objects.</concept>
+<concept name="symbolic_svg_icon_coloring">Kvantum colors symbolic SVG icons (which carry CSS stylesheets) per widget state by testing contrast between the widget's state-specific text.{state}.color and GeneralColors window.color: if they have high contrast, the symbolic icon is colored with window.text.color; otherwise it is colored with highlight.text.color.</concept>
+</flat_indicators_and_symbolic_icons>
+<indicator_specifications>
+<indicator widget="CheckBox" element_pattern="{interior}-normal|{interior}-focused|{interior}-checked-normal|{interior}-checked-focused|{interior}-tristate-normal|{interior}-tristate-focused" states="normal|focused|checked-normal|checked-focused|tristate-normal|tristate-focused" inactive_supported="true"/>
+<indicator widget="MenuCheckBox" element_pattern="menu-{interior}-normal|menu-{interior}-focused|menu-{interior}-checked-normal|menu-{interior}-checked-focused|menu-{interior}-tristate-normal|menu-{interior}-tristate-focused" states="normal|focused|checked-normal|checked-focused|tristate-normal|tristate-focused" fallback="CheckBox"/>
+<indicator widget="ItemCheckBox" element_pattern="item-{interior}-normal|item-{interior}-focused|item-{interior}-checked-normal|item-{interior}-checked-focused|item-{interior}-tristate-normal|item-{interior}-tristate-focused" states="normal|focused|checked-normal|checked-focused|tristate-normal|tristate-focused" fallback="CheckBox"/>
+<indicator widget="RadioButton" element_pattern="{interior}-normal|{interior}-focused|{interior}-checked-normal|{interior}-checked-focused" states="normal|focused|checked-normal|checked-focused" inactive_supported="true"/>
+<indicator widget="MenuRadioButton" element_pattern="menu-{interior}-normal|menu-{interior}-focused|menu-{interior}-checked-normal|menu-{interior}-checked-focused" states="normal|focused|checked-normal|checked-focused" fallback="RadioButton"/>
+<indicator widget="TreeExpander" element_pattern="{base}-minus-{state}|{base}-plus-{state}" states="normal|pressed|focused|disabled"/>
+<indicator widget="IndicatorSpinBox" element_pattern="{base}-up-{state}|{base}-down-{state}|{base}-left-{state}|{base}-right-{state}|{base}-plus-{state}|{base}-minus-{state}" states="normal|focused|pressed|toggled|disabled"/>
+<indicator widget="IndicatorSpinBoxSeparator" element_pattern="{base}-separator-{state}|{base}-separator-{state}-top|{base}-separator-{state}-bottom" states="normal|focused|pressed"/>
+<indicator widget="HeaderSection" element_pattern="{base}-down-{state}|{base}-up-{state}" states="normal|pressed|focused|disabled"/>
+<indicator widget="HeaderSeparator" element_pattern="header-separator" states="none" fallback="HeaderSection right frame"/>
+<indicator widget="DropDownButton" element_pattern="{base}-{state}" states="normal|focused|pressed|toggled|disabled"/>
+<indicator widget="TabClose" element_pattern="{base}-close-{state}|{base}-close-toggled|{base}-close-toggledPressed|{base}-close-toggledFocused" states="normal|pressed|focused|disabled|toggled|toggledPressed|toggledFocused"/>
+<indicator widget="TabTear" element_pattern="{base}-tear" states="none"/>
+<indicator widget="IndicatorArrow" element_pattern="{base}-up-{state}|{base}-down-{state}|{base}-left-{state}|{base}-right-{state}" states="normal|focused|pressed|toggled|disabled"/>
+<indicator widget="ScrollbarArrows" element_pattern="{base}-up-{state}|{base}-down-{state}|{base}-left-{state}|{base}-right-{state}" states="normal|focused|pressed|toggled|disabled"/>
+<indicator widget="ScrollbarGrip" element_pattern="{base}-normal|{base}-focused|{base}-pressed" states="normal|focused|pressed"/>
+<indicator widget="ScrollbarGlow" element_pattern="{interior}-topglow-normal|{interior}-bottomglow-normal" states="normal" inactive_supported="true"/>
+<indicator widget="ToolbarHandle" element_pattern="{base}-handle" states="none"/>
+<indicator widget="ToolbarSeparator" element_pattern="{base}-separator" states="none"/>
+<indicator widget="GroupedButtonSeparator" element_pattern="{frame}-separator-normal|{frame}-separator-top|{frame}-separator-bottom" states="none"/>
+<indicator widget="SizeGrip" element_pattern="{base}-normal|{base}-focused" states="normal|focused" inactive_supported="true"/>
+<indicator widget="DefaultButton" element_pattern="button-default-indicator|flat-button-default-indicator" states="none"/>
+<indicator widget="PanelButtonCommandDropMenu" element_pattern="{base}-down-{state}" states="normal|pressed|focused|disabled"/>
+<indicator widget="SliderTick" element_pattern="{interior}-tick-normal" states="normal" inactive_supported="true"/>
+<indicator widget="SliderHandleTickless" element_pattern="{interior}-tickless-{state}" states="normal|pressed|focused|disabled"/>
+<indicator widget="TitleBarMdi" element_pattern="{base}-maximize-{state}|{base}-restore-{state}|{base}-minimize-{state}|{base}-close-{state}|{base}-shade-{state}|{base}-menu-normal" states="normal|focused|pressed|disabled"/>
+<indicator widget="DockButtons" element_pattern="{base}-close|{base}-restore" states="none" fallback="TitleBarMdi"/>
+<indicator widget="MenuItemTearOff" element_pattern="{base}-tearoff-{state}" states="normal|focused"/>
+<indicator widget="MenuItemSeparator" element_pattern="{base}-separator" states="none"/>
+<indicator widget="MenuItemSubmenu" element_pattern="{base}-right-{state}|{base}-left-{state}" states="normal|focused|disabled" fallback="IndicatorArrow"/>
+<indicator widget="SplitterHandle" element_pattern="{base}-{state}" states="normal|focused|pressed"/>
+<indicator widget="ComboBoxArrow" element_pattern="{base}-{state}" states="normal|focused|pressed|toggled|disabled" fallback="DropDownButton"/>
+<indicator widget="ComboBoxSeparators" element_pattern="{base}-separator-{state}[-top|-bottom]|{frame}-icon-separator-{state}[-top|-bottom]" states="normal|focused|pressed|toggled"/>
+<indicator widget="LineEditComboArrow" element_pattern="{base}-{state}" states="normal|focused" fallback="DropDownButton"/>
+<indicator widget="Dial" element_pattern="dial|dial-notches|dial-handle|dial-focus" states="none"/>
+</indicator_specifications>
+</svg_asset_architecture>
+<rendering_quirks_and_clobbering>
+<quirk origin="ThemeConfig" trigger="insufficient_space">When insufficient screen space is allocated for button text, Kvantum forcibly clamps button frame widths to a maximum of 3px and text margins to 2px, ignoring theme .kvconfig values.</quirk>
+<quirk origin="ThemeConfig" trigger="font_relative_parsing">Dimensions parsed with the font suffix (active_tab_overlap, tab_button_extra_margin, progressbar_thickness, frame.expansion, min_width, min_height) are calculated strictly as: max(float(val), 0.0) * QFontMetrics(qApp-&gt;font()).boundingRect('M').height() * 1.6. By contrast, toolbar_icon_size=font uses QFontMetrics(qApp-&gt;font()).height() clamped to [16, 64].</quirk>
+<quirk origin="ThemeConfig" trigger="transient_scrollbar">Setting transient_scrollbar=true forces scrollbar_in_view=false and scroll_arrows=false, suppresses SVG groove drawing, and ignores scrollbar groove space reservations.</quirk>
+<quirk origin="ThemeConfig" trigger="vertical_spin_indicators">When vertical_spin_indicators=true, inline_spin_indicators and inline_spin_separator are clobbered and have no visual or functional effect.</quirk>
+<quirk origin="ThemeConfig" trigger="group_toolbar_buttons">When group_toolbar_buttons=true, toolbar_item_spacing is clamped to 0, right and left frames between adjacent horizontal buttons are removed, and intervening {frame.element}-separator-normal/-top/-bottom elements are rendered between toggled and non-toggled buttons.</quirk>
+<quirk origin="ThemeConfig" trigger="single_top_toolbar">When single_top_toolbar=true, only the top horizontal toolbar is styled; style_vertical_toolbars is clobbered to false and all vertical toolbars are left unstyled.</quirk>
+<quirk origin="ThemeConfig" trigger="combo_as_lineedit">When combo_as_lineedit=true, square_combo_button is clobbered to false; editable combo boxes render as a unified line-edit containing an arrow.</quirk>
+<quirk origin="ThemeConfig" trigger="non_integer_scaling">When fractional display scaling is detected (devicePixelRatio &gt; 1.0 and not an integer), window interiors (hasInterior=false) and translucency for Window, WindowTranslucent, and Dialog are forcibly stripped unless Hacks/noninteger_translucency is explicitly set to true.</quirk>
+<quirk origin="ThemeConfig" trigger="respect_DE">Under KDE, small_icon_size, large_icon_size, button_icon_size, and toolbar_icon_size are clobbered by KDE system settings. Under GNOME and Pantheon, forces iconless_pushbutton=true, iconless_menu=true, blurring=false, and popup_blurring=false.</quirk>
+<quirk origin="polishing" trigger="respect_darkness">When Active Window color gray luminance &lt;= 100 and Hacks/respect_darkness=true, Kvantum inspects non-desktop QAbstractScrollArea, QTabWidget, and non-empty QLabel widgets (excluding QTextEdit/QPlainTextEdit) and forces standardPalette() onto any widget whose Base/Text, Window/WindowText, or AlternateBase/Text contrast is insufficient.</quirk>
+<quirk origin="polishing" trigger="translucent_base_flattening">When base.color has alpha &lt; 255, Kvantum flattens QPalette::Base (and translucent QPalette::AlternateBase) by compositing it over opaque window.color (alpha 255) for QMenu, QComboBoxPrivateContainer, non-menu QComboBoxListView, QTextEdit, QPlainTextEdit, widgets inside QAbstractItemView, KSignalPlotter, and QAbstractItemView in opaque apps.</quirk>
+<quirk origin="ThemeConfig" trigger="itemview_clamping">In ItemView, frame metrics (top, bottom, left, right) and text margins (top, bottom, left, right) are clamped to a maximum of 6px; text.iconspacing is clamped to [6, 12]; frame.expansion is clamped to half item height.</quirk>
+<quirk origin="ThemeConfig" trigger="button_compactness">PanelButtonCommand, PanelButtonTool, and ComboBox automatically have 1px subtracted internally from top, bottom, left, and right text margins (clamped &gt;= 0); LineEdit has 1px subtracted from top and bottom text margins.</quirk>
+<quirk origin="ThemeConfig" trigger="text_font_restrictions">The text.bold, text.boldness, and text.italic settings are skipped in getLabelSpec() for LineEdit, ComboBox, ToolbarComboBox, and MenuItem, and ignored during rendering for ItemView.</quirk>
+<quirk origin="ThemeConfig" trigger="state_text_color_restrictions">State-specific text colors have no meaning on Window, Dialog, Dock, LineEdit, GenericFrame, TabFrame, and TabBarFrame. LineEdit text color is governed by GeneralColors text.color.</quirk>
+<quirk origin="ThemeConfig" trigger="menubar_and_menuitem_text_fallback">MenuBarItem always takes its normal text color from MenuBar (or Toolbar if merge_menubar_with_toolbar=true). For both MenuItem and MenuBarItem, text.press.color and text.toggle.color do not inherit via inherits (falling back to text.focus.color if unset locally), and text.press.inactive.color / text.toggle.inactive.color are ignored.</quirk>
+<quirk origin="polishing" trigger="toolbar_child_and_lineedit_text">When Toolbar text.normal.color has high contrast with standardPalette Active/Text, immediate child widgets on stylable toolbars have ButtonText and WindowText forced to Toolbar text.normal.color. ToolbarLineEdit (when its frame.element or interior.element is non-empty) has its Text and PlaceholderText locked to Toolbar text.normal.color, clobbering custom line-edit text colors.</quirk>
+<quirk origin="ThemeConfig" trigger="text_shadow_contrast">Drop shadow is suppressed if contrast between text.shadow.color and the text foreground is insufficient (e.g., black shadow behind black text). text.shadow.depth is clamped to [0, 1].</quirk>
+<quirk origin="ThemeConfig" trigger="tooltip_and_toolbar_frame_uniformity">ToolTip and Toolbar frames enforce uniform thickness on all four sides equal to max(frame.top, frame.bottom, frame.left, frame.right).</quirk>
+<quirk origin="ThemeConfig" trigger="focus_frame_clamping">Focus section frame thickness is clamped to a maximum of 2px regardless of frame.* settings, and its SVG elements ({frame.element}-{position}) are stateless with no interior.</quirk>
+<quirk origin="ThemeConfig" trigger="frame_expansion_unsupported_widgets">Sliders, scrollbars, header sections, and container widgets (menus, tab widgets) do not support frame expansion. Exceptions: TabFrame supports frame expansion only when attach_active_tab=false; GroupBox supports frame expansion (and interior) only when groupbox_top_label=true.</quirk>
+<quirk origin="ThemeConfig" trigger="window_and_popup_translucency_prerequisites">Window translucency requires composite=true, translucent_windows=true, app binary not in opaque, and either Window/WindowTranslucent interior=true or reduce_window_opacity != 0 (with integer scale or noninteger_translucency=true). Popup blurring requires composite=true and either blurring=true or (popup_blurring=true with Menu or ToolTip interior=true).</quirk>
+<quirk origin="ThemeConfig" trigger="inactive_state_restrictions">Inactive SVG suffixes (-inactive) cannot be applied to focused or pressed states. Setting no_inactiveness=true completely disables all -inactive SVG lookups and inactive palette color shifts.</quirk>
+<quirk origin="ThemeConfig" trigger="kinetic_scrolling_dead_key">In ThemeConfig::getHacksSpec(), the parser lookup for kinetic_scrolling is commented out in C++ source; setting kinetic_scrolling=true in .kvconfig is ignored by Kvantum.</quirk>
+</rendering_quirks_and_clobbering>
 </Kvantum>
