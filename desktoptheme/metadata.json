@@ -2,7 +2,7 @@
     "KPackageStructure": "Plasma/Theme",
     "KPlugin": {
         "Category": "Plasma Theme",
-        "Description": "Terminal green on smoked glass",
+        "Description": "Hacker green on smoked glass.",
         "EnabledByDefault": true,
         "Id": "UtterLEET",
         "Name": "UtterLEET",
