@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 440 440">
+  <g id="kget">
+    <path d="M 220,40 A 180,180 0 0,0 40,220 A 180,180 0 0,0 220,400 A 180,180 0 0,0 400,220 A 180,180 0 0,0 220,40 Z M 180,100 H 260 V 240 H 320 L 220,360 L 120,240 H 180 Z" fill="#ffffff"/>
+    <rect x="0" y="0" width="440" height="440" rx="5" fill="none"/>
+    <path d="M 180,200 V 240 H 120 L 220,360 L 320,240 H 260 V 200 C 260,200 240,212 220,200 C 200,188 192,195 180,200 Z" fill="#ffffff" fill-opacity="0.4"/>
+  </g>
+</svg>

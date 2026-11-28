@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 110 110">
+  <g id="go-home">
+    <rect x="0" y="0" width="110" height="110" fill="none"/>
+    <path d="M 15,55 H 25 V 95 H 50 V 75 H 60 V 95 H 85 V 55 H 95 L 55,15 Z" fill="#ffffff"/>
+  </g>
+  <g id="go-previous">
+    <rect x="360" y="0" width="110" height="110" fill="none"/>
+    <path d="M 429,16 L 390,55 L 429,94 L 436,87 L 404,55 L 436,23 Z" fill="#ffffff"/>
+  </g>
+  <g id="go-next">
+    <rect x="495" y="0" width="110" height="110" fill="none"/>
+    <path d="M 536,16 L 575,55 L 536,94 L 529,87 L 561,55 L 529,23 Z" fill="#ffffff"/>
+  </g>
+  <g id="go-down">
+    <rect x="245" y="0" width="110" height="110" fill="none"/>
+    <path d="M 261,41 L 300,80 L 339,41 L 332,34 L 300,66 L 268,34 Z" fill="#ffffff"/>
+  </g>
+  <g id="go-up">
+    <rect x="120" y="0" width="110" height="110" fill="none"/>
+    <path d="M 136,69 L 175,30 L 214,69 L 207,76 L 175,44 L 143,76 Z" fill="#ffffff"/>
+  </g>
+</svg>

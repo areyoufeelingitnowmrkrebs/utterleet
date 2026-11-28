@@ -1,50 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="70" height="128" viewBox="0 0 70 128">
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <g id="normal">
-    <rect x="0" y="0" width="32" height="32" opacity="0"/>
-    <circle cx="16" cy="16" r="13" fill="#00ff00" opacity="0.1"/>
+    <rect x="0" y="0" width="32" height="32" fill="none"/>
+    <circle cx="16" cy="16" r="13" fill="#000000" fill-opacity="0.1"/>
   </g>
-  <g id="22-22-normal" transform="translate(32,0)">
-    <rect x="0" y="0" width="22" height="22" opacity="0"/>
-    <circle cx="11" cy="11" r="9" fill="#00ff00" opacity="0.1"/>
+  <g id="22-22-normal">
+    <rect x="40" y="5" width="22" height="22" fill="none"/>
+    <circle cx="51" cy="16" r="9" fill="#000000" fill-opacity="0.1"/>
   </g>
-  <g id="16-16-normal" transform="translate(54,0)">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#00ff00" opacity="0.1"/>
+  <g id="16-16-normal">
+    <rect x="68" y="8" width="16" height="16" fill="none"/>
+    <circle cx="76" cy="16" r="7" fill="#000000" fill-opacity="0.1"/>
   </g>
-  <g id="hover" transform="translate(0,32)">
-    <rect x="0" y="0" width="32" height="32" opacity="0"/>
-    <circle cx="16" cy="16" r="13" fill="#00ff00" opacity="0.5"/>
+  <g id="hover">
+    <rect x="0" y="32" width="32" height="32" fill="none"/>
+    <path d="M 16,35 A 13,13 0 0,0 3,48 A 13,13 0 0,0 3,49 A 13,13 0 0,1 16,36 A 13,13 0 0,1 29,48 A 13,13 0 0,0 16,35 Z" fill="none"/>
+    <circle cx="16" cy="48" r="13" fill="#00ff00" fill-opacity="0.8"/>
   </g>
-  <g id="22-22-hover" transform="translate(32,32)">
-    <rect x="0" y="0" width="22" height="22" opacity="0"/>
-    <circle cx="11" cy="11" r="9" fill="#00ff00" opacity="0.5"/>
+  <g id="22-22-hover">
+    <rect x="40" y="37" width="22" height="22" fill="none"/>
+    <path d="M 51,39 A 9,9 0 0,0 42,48 A 9,9 0 0,1 51,40 A 9,9 0 0,1 60,48 A 9,9 0 0,0 51,39 Z" fill="none"/>
+    <circle cx="51" cy="48" r="9" fill="#00ff00" fill-opacity="0.8"/>
   </g>
-  <g id="16-16-hover" transform="translate(54,32)">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#00ff00" opacity="0.5"/>
+  <g id="16-16-hover">
+    <rect x="68" y="40" width="16" height="16" fill="none"/>
+    <circle cx="76" cy="48" r="7" fill="#00ff00" fill-opacity="0.8"/>
   </g>
-  <g id="focus" transform="translate(0,64)">
-    <rect x="0" y="0" width="32" height="32" opacity="0"/>
-    <circle cx="16" cy="16" r="13" fill="#00ff00" opacity="0.3"/>
+  <g id="focus">
+    <rect x="0" y="64" width="32" height="32" fill="none"/>
+    <path d="M 16,67 A 13,13 0 0,0 3,80 A 13,13 0 0,0 3,81 A 13,13 0 0,1 16,68 A 13,13 0 0,1 29,80 A 13,13 0 0,0 16,67 Z" fill="none"/>
+    <circle cx="16" cy="80" r="13" fill="#00ff00" fill-opacity="0.6"/>
   </g>
-  <g id="22-22-focus" transform="translate(32,64)">
-    <rect x="0" y="0" width="22" height="22" opacity="0"/>
-    <circle cx="11" cy="11" r="9" fill="#00ff00" opacity="0.3"/>
+  <g id="22-22-focus">
+    <rect x="40" y="69" width="22" height="22" fill="none"/>
+    <path d="M 51,71 A 9,9 0 0,0 42,80 A 9,9 0 0,1 51,72 A 9,9 0 0,1 60,80 A 9,9 0 0,0 51,71 Z" fill="none"/>
+    <circle cx="51" cy="80" r="9" fill="#00ff00" fill-opacity="0.6"/>
   </g>
-  <g id="16-16-focus" transform="translate(54,64)">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#00ff00" opacity="0.3"/>
+  <g id="16-16-focus">
+    <rect x="68" y="72" width="16" height="16" fill="none"/>
+    <circle cx="76" cy="80" r="7" fill="#00ff00" fill-opacity="0.6"/>
   </g>
-  <g id="pressed" transform="translate(0,96)">
-    <rect x="0" y="0" width="32" height="32" opacity="0"/>
-    <circle cx="16" cy="16" r="13" fill="#00ff00" opacity="0.2"/>
+  <g id="pressed">
+    <rect x="0" y="96" width="32" height="32" fill="none"/>
+    <circle cx="16" cy="112" r="13" fill="#00ff00" fill-opacity="0.4"/>
   </g>
-  <g id="22-22-pressed" transform="translate(32,96)">
-    <rect x="0" y="0" width="22" height="22" opacity="0"/>
-    <circle cx="11" cy="11" r="9" fill="#00ff00" opacity="0.2"/>
+  <g id="22-22-pressed">
+    <rect x="40" y="101" width="22" height="22" fill="none"/>
+    <circle cx="51" cy="112" r="9" fill="#00ff00" fill-opacity="0.4"/>
   </g>
-  <g id="16-16-pressed" transform="translate(54,96)">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#00ff00" opacity="0.2"/>
+  <g id="16-16-pressed">
+    <rect x="68" y="104" width="16" height="16" fill="none"/>
+    <circle cx="76" cy="112" r="7" fill="#00ff00" fill-opacity="0.4"/>
   </g>
 </svg>

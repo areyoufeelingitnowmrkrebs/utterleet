@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 440 440">
+  <g id="22-22-kdeconnect">
+    <path d="M 140,0 A 60,60 0 0,0 80,60 V 380 A 60,60 0 0,0 140,440 H 300 A 60,60 0 0,0 360,380 V 60 A 60,60 0 0,0 300,0 Z M 140,40 H 160 A 20,20 0 0,0 180,60 H 260 A 20,20 0 0,0 280,40 H 300 C 308,40 315,45 318,52 C 319,55 320,57 320,60 V 380 A 20,20 0 0,1 300,400 H 140 A 20,20 0 0,1 120,380 V 60 C 120,57 121,55 122,52 C 125,45 132,40 140,40 Z" fill="#ffffff"/>
+    <rect x="120" y="40" width="200" height="360" rx="20" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="0" y="0" width="440" height="440" fill="none"/>
+    <rect x="160" y="360" width="120" height="20" rx="10" fill="#ffffff" fill-opacity="0.5"/>
+  </g>
+  <g id="16-16-kdeconnect">
+    <path d="M 100,540 A 40,40 0 0,0 60,580 V 780 A 40,40 0 0,0 100,820 H 220 A 40,40 0 0,0 260,780 V 580 A 40,40 0 0,0 220,540 Z M 100,560 H 220 A 20,20 0 0,1 240,580 V 780 A 20,20 0 0,1 220,800 H 100 A 20,20 0 0,1 80,780 V 580 A 20,20 0 0,1 100,560 Z" fill="#ffffff"/>
+    <rect x="80" y="560" width="160" height="240" rx="20" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="0" y="520" width="320" height="320" fill="none"/>
+    <rect x="120" y="540" width="80" height="40" rx="20" fill="#ffffff"/>
+    <rect x="120" y="760" width="80" height="20" rx="13" ry="10" fill="#ffffff" fill-opacity="0.5"/>
+  </g>
+  <g id="kdeconnect">
+    <rect x="180" y="-620" width="280" height="520" rx="20" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="0" y="-680" width="640" height="640" fill="none"/>
+    <rect x="260" y="-640" width="120" height="40" rx="20" fill="#ffffff"/>
+    <rect x="240" y="-140" width="160" height="20" rx="11" ry="20" fill="#ffffff" fill-opacity="0.5"/>
+    <path d="M 200,-660 A 60,60 0 0,0 140,-600 V -120 A 60,60 0 0,0 200,-60 H 440 A 60,60 0 0,0 500,-120 V -600 A 60,60 0 0,0 440,-660 Z M 200,-620 H 440 A 20,20 0 0,1 460,-600 V -120 A 20,20 0 0,1 440,-100 H 200 A 20,20 0 0,1 180,-120 V -600 A 20,20 0 0,1 200,-620 Z" fill="#ffffff"/>
+  </g>
+</svg>

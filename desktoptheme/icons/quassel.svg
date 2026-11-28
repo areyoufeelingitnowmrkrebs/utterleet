@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+  <g id="quassel">
+    <rect x="0" y="0" width="22" height="22" fill="none"/>
+    <path d="M 11,3 A 8,8 0 1,0 11,19 A 8,8 0 0,0 11,3 Z M 11,4 A 7,7 0 1,1 11,18 A 7,7 0 0,1 11,4 Z M 13,11 A 3,3 0 1,0 13,17 A 3,3 0 0,0 13,11 Z" fill="#ffffff"/>
+  </g>
+  <g id="quassel_inactive">
+    <rect x="-24" y="0" width="22" height="22" fill="none"/>
+    <path d="M -13,3 A 8,8 0 1,0 -13,19 A 8,8 0 0,0 -13,3 Z M -13,4 A 7,7 0 1,1 -13,18 A 7,7 0 0,1 -13,4 Z M -11,11 A 3,3 0 1,0 -11,17 A 3,3 0 0,0 -11,11 Z" fill="#ffffff" fill-opacity="0.4"/>
+  </g>
+  <g id="quassel_message">
+    <rect x="24" y="0" width="22" height="22" fill="none"/>
+    <path d="M 35,3 A 8,8 0 1,0 35,19 A 8,8 0 0,0 35,3 Z M 35,4 A 7,7 0 1,1 35,18 A 7,7 0 0,1 35,4 Z M 37,11 A 3,3 0 1,0 37,17 A 3,3 0 0,0 37,11 Z" fill="#00ff00"/>
+  </g>
+</svg>

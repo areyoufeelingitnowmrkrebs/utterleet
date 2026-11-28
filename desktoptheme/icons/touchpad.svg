@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 110 110">
+  <g id="touchpad_enabled">
+    <rect x="0" y="0" width="110" height="110" fill="none"/>
+    <path d="M 20,25 C 15,25 15,30 15,30 V 85 C 15,85 15,90 20,90 H 85 C 85,90 90,90 90,85 V 30 C 90,25 85,25 85,25 Z M 25,35 H 80 V 65 H 25 Z M 25,70 H 50 V 80 H 25 Z M 55,70 H 80 V 80 H 55 Z" fill="#ffffff"/>
+  </g>
+  <g id="touchpad_disabled">
+    <rect x="0" y="122" width="110" height="110" fill="none"/>
+    <rect x="15" y="137" width="80" height="80" fill="none"/>
+    <path d="M 20,147 C 15,147 15,152 15,152 V 207 C 15,207 15,212 20,212 H 85 C 85,212 90,212 90,207 V 152 C 90,147 85,147 85,147 Z M 25,157 H 80 V 187 H 25 Z M 25,192 H 50 V 202 H 25 Z M 55,192 H 80 V 202 H 55 Z" fill="#ffffff" fill-opacity="0.5"/>
+  </g>
+</svg>

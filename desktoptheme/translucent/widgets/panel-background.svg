@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="72" viewBox="0 0 124 72">
+  <rect id="top" x="26" y="10" width="20" height="16" fill="#000000" fill-opacity="0.1"/>
+  <path id="topleft" d="M 26,10 A 16,16 0 0,0 10,26 H 26 Z" fill="#000000" fill-opacity="0.1"/>
+  <rect id="bottom" x="26" y="46" width="20" height="16" fill="#000000" fill-opacity="0.1"/>
+  <rect id="left" x="10" y="26" width="16" height="20" fill="#000000" fill-opacity="0.1"/>
+  <rect id="right" x="46" y="26" width="16" height="20" fill="#000000" fill-opacity="0.1"/>
+  <rect id="center" x="26" y="26" width="20" height="20" fill="#000000" fill-opacity="0.1"/>
+  <rect id="hint-top-margin" x="34" y="10" width="4" height="5" fill="#ff00ff"/>
+  <rect id="hint-bottom-margin" x="34" y="57" width="4" height="5" fill="#ff00ff"/>
+  <rect id="hint-right-margin" x="57" y="34" width="5" height="4" fill="#ff00ff"/>
+  <rect id="hint-left-margin" x="10" y="34" width="5" height="4" fill="#ff00ff"/>
+  <path id="topright" d="M 46,10 A 16,16 0 0,1 62,26 H 46 Z" fill="#000000" fill-opacity="0.1"/>
+  <path id="bottomleft" d="M 10,46 A 16,16 0 0,0 26,62 V 46 Z" fill="#000000" fill-opacity="0.1"/>
+  <path id="bottomright" d="M 46,62 A 16,16 0 0,0 62,46 H 46 Z" fill="#000000" fill-opacity="0.1"/>
+  <rect id="hint-stretch-borders" x="-5" y="-5" width="5" height="5" fill="#00ff00"/>
+  <rect id="mask-top" x="88" y="10" width="20" height="16" fill="#000000"/>
+  <path id="mask-topleft" d="M 88,10 A 16,16 0 0,0 72,26 H 88 Z" fill="#000000"/>
+  <rect id="mask-bottom" x="88" y="46" width="20" height="16" fill="#000000"/>
+  <rect id="mask-left" x="72" y="26" width="16" height="20" fill="#000000"/>
+  <rect id="mask-right" x="108" y="26" width="16" height="20" fill="#000000"/>
+  <rect id="mask-center" x="88" y="26" width="20" height="20" fill="#000000"/>
+  <path id="mask-topright" d="M 108,10 A 16,16 0 0,1 124,26 H 108 Z" fill="#000000"/>
+  <path id="mask-bottomleft" d="M 72,46 A 16,16 0 0,0 88,62 V 46 Z" fill="#000000"/>
+  <path id="mask-bottomright" d="M 108,62 A 16,16 0 0,0 124,46 H 108 Z" fill="#000000"/>
+</svg>

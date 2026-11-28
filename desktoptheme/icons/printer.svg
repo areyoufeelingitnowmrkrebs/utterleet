@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+  <g id="printer">
+    <path d="M 8,2 A 2,2 0 0,0 6,4 V 5 H 16 V 4 A 2,2 0 0,0 14,2 Z" fill="#ffffff" fill-opacity="0.75"/>
+    <rect x="5" y="5" width="12" height="1" fill="#ffffff"/>
+    <path d="M 7,11 A 1,1 0 0,0 6,12 V 19 A 1,1 0 0,0 7,20 V 12 H 15 V 20 A 1,1 0 0,0 16,19 V 12 A 1,1 0 0,0 15,11 Z" fill="#ffffff"/>
+    <rect x="0" y="0" width="22" height="22" fill="none"/>
+    <path d="M 4,7 A 2,2 0 0,0 2,9 V 13 A 2,2 0 0,0 4,15 H 5 V 12 A 2,2 0 0,1 7,10 H 15 A 2,2 0 0,1 17,12 V 15 H 18 A 2,2 0 0,0 20,13 V 9 A 2,2 0 0,0 18,7 Z M 18,8 A 1,1 0 0,1 19,9 A 1,1 0 0,1 18,10 A 1,1 0 0,1 17,9 A 1,1 0 0,1 18,8 Z" fill="#ffffff"/>
+    <rect x="7" y="12" width="8" height="8" fill="#ffffff" fill-opacity="0.5"/>
+  </g>
+</svg>

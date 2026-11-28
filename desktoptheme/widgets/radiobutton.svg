@@ -1,23 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="30" height="20" viewBox="0 0 30 20">
-  <rect id="hint-size" x="0" y="0" width="10" height="10" opacity="0"/>
-  <g id="normal">
-    <rect x="0" y="0" width="10" height="10" opacity="0"/>
-    <circle cx="5" cy="5" r="4" fill="#000000"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="40" viewBox="0 0 60 40">
+  <circle id="checked" cx="10" cy="30" r="8" fill="#00ff00"/>
+  <g id="focus">
+    <path d="M 50,20 A 10,10 0 0,0 40,30 A 10,10 0 0,0 50,40 A 10,10 0 0,0 60,30 A 10,10 0 0,0 50,20 Z M 50,23 A 7,7 0 0,1 57,30 A 7,7 0 0,1 50,37 A 7,7 0 0,1 43,30 A 7,7 0 0,1 50,23 Z" fill="#00ff00" fill-opacity="0.4"/>
+    <circle cx="50" cy="30" r="8" fill="#00ff00"/>
   </g>
-  <g id="symbol" transform="translate(10,0)">
-    <rect x="0" y="0" width="10" height="10" opacity="0"/>
-    <circle cx="5" cy="5" r="2" fill="#000000"/>
-  </g>
-  <g id="checked" transform="translate(0,10)">
-    <rect x="0" y="0" width="10" height="10" opacity="0"/>
-    <circle cx="5" cy="5" r="4" fill="#00ff00"/>
-  </g>
-  <g id="hover" transform="translate(10,10)">
-    <rect x="0" y="0" width="10" height="10" opacity="0"/>
-    <circle cx="5" cy="5" r="4" fill="#00ff00" opacity="0.5"/>
-  </g>
-  <g id="focus" transform="translate(20,10)">
-    <circle cx="5" cy="5" r="5" fill="#00ff00" opacity="0.3"/>
-    <circle cx="5" cy="5" r="4" fill="#00ff00"/>
-  </g>
+  <circle id="hover" cx="29" cy="30" r="8" fill="#00ff00"/>
+  <circle id="normal" cx="10" cy="10" r="8" fill="#000000" fill-opacity="0.1"/>
+  <circle id="hint-size" cx="10" cy="-10" r="8" fill="#ff0000"/>
+  <circle id="symbol" cx="30" cy="10" r="3" fill="#ffffff"/>
 </svg>

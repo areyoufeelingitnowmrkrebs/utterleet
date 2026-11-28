@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="8" height="16" viewBox="0 0 8 16">
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="32" viewBox="0 0 32 64">
   <g id="checkbox">
-    <rect x="0" y="0" width="8" height="8" rx="1" ry="1" fill="#00ff00"/>
-    <path d="M 2,4 L 3,5 L 6,2" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1" y="1" width="30" height="30" rx="5" fill="#00ff00"/>
+    <path d="M 22,10 C 22,10 21,10 21,11 L 14,17 L 11,15 C 11,14 9,14 9,15 C 8,15 8,17 8,17 L 13,21 V 22 C 13,22 15,22 15,21 L 23,13 C 24,13 24,11 23,11 C 23,10 23,10 22,10 Z" fill="#ffffff"/>
   </g>
   <g id="radiobutton">
-    <circle cx="4" cy="12" r="4" fill="#00ff00"/>
-    <circle cx="4" cy="12" r="2" fill="#000000"/>
+    <circle cx="16" cy="48" r="15" fill="#00ff00"/>
+    <circle cx="16" cy="48" r="6" fill="#ffffff"/>
   </g>
 </svg>

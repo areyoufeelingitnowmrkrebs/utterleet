@@ -1,16 +1,14 @@
 {
     "KPackageStructure": "Plasma/Theme",
     "KPlugin": {
-        "Authors": [
-            {
-                "Name": "UtterLEET"
-            }
-        ],
         "Category": "Plasma Theme",
-        "Description": "Terminal green on smoked glass.",
+        "Description": "Terminal green on smoked glass",
         "EnabledByDefault": true,
         "Id": "UtterLEET",
         "Name": "UtterLEET",
+        "ServiceTypes": [
+            "Plasma/Theme"
+        ],
         "Version": "1.0"
     },
     "X-Plasma-API": "6.0"

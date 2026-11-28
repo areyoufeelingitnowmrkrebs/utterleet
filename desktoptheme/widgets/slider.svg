@@ -1,39 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="72" height="63" viewBox="0 0 72 63">
-  <rect id="hint-tile-center" x="0" y="0" width="4" height="4" fill="#00ff00" opacity="0"/>
-  <circle id="hint-handle-size" cx="12" cy="12" r="10" fill="#00ff00" opacity="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="66" viewBox="0 0 76 66">
   <g id="vertical-slider-handle">
-    <rect x="0" y="0" width="24" height="24" opacity="0"/>
-    <circle cx="12" cy="12" r="6" fill="#00ff00"/>
+    <rect x="0" y="0" width="24" height="24" fill="none"/>
+    <circle cx="12" cy="12" r="12" fill="none"/>
+    <circle cx="12" cy="12" r="7" fill="#ffffff"/>
   </g>
-  <g id="vertical-slider-hover" transform="translate(24,0)">
-    <rect x="0" y="0" width="24" height="24" opacity="0"/>
-    <circle cx="12" cy="12" r="11" fill="#00ff00" opacity="0.3"/>
-    <circle cx="12" cy="12" r="6" fill="#00ff00"/>
+  <g id="vertical-slider-hover">
+    <circle cx="36" cy="12" r="12" fill="#00ff00" fill-opacity="0.6"/>
+    <rect x="24" y="0" width="24" height="24" fill="none"/>
+    <circle cx="36" cy="12" r="7" fill="#00ff00"/>
   </g>
-  <g id="vertical-slider-focus" transform="translate(48,0)">
-    <rect x="0" y="0" width="24" height="24" opacity="0"/>
-    <circle cx="12" cy="12" r="11" fill="#00ff00" opacity="0.5"/>
-    <circle cx="12" cy="12" r="6" fill="#00ff00"/>
+  <g id="vertical-slider-focus">
+    <circle cx="60" cy="12" r="12" fill="#00ff00" fill-opacity="0.6"/>
+    <rect x="48" y="0" width="24" height="24" fill="none"/>
+    <circle cx="60" cy="12" r="7" fill="#00ff00"/>
   </g>
-  <use id="horizontal-slider-handle" xlink:href="#vertical-slider-handle" transform="translate(0,24)"/>
-  <use id="horizontal-slider-hover" xlink:href="#vertical-slider-hover" transform="translate(0,24)"/>
-  <use id="horizontal-slider-focus" xlink:href="#vertical-slider-focus" transform="translate(0,24)"/>
-  <path id="groove-topleft" d="M 1,59 A 3,3 0 0 1 4,56 V 59 H 1 Z" fill="#00ff00" opacity="0.2"/>
-  <rect id="groove-top" x="4" y="56" width="3" height="3" fill="#00ff00" opacity="0.2"/>
-  <path id="groove-topright" d="M 7,56 A 3,3 0 0 1 10,59 H 7 V 56 Z" fill="#00ff00" opacity="0.2"/>
-  <rect id="groove-left" x="1" y="59" width="3" height="1" fill="#00ff00" opacity="0.2"/>
-  <rect id="groove-center" x="4" y="59" width="3" height="1" fill="#00ff00" opacity="0.2"/>
-  <rect id="groove-right" x="7" y="59" width="3" height="1" fill="#00ff00" opacity="0.2"/>
-  <path id="groove-bottomleft" d="M 1,60 H 4 V 63 A 3,3 0 0 1 1,60 Z" fill="#00ff00" opacity="0.2"/>
-  <rect id="groove-bottom" x="4" y="60" width="3" height="3" fill="#00ff00" opacity="0.2"/>
-  <path id="groove-bottomright" d="M 7,60 H 10 A 3,3 0 0 1 7,63 V 60 Z" fill="#00ff00" opacity="0.2"/>
-  <path id="groove-highlight-topleft" d="M 16,59 A 3,3 0 0 1 19,56 V 59 H 16 Z" fill="#00ff00" opacity="1"/>
-  <rect id="groove-highlight-top" x="19" y="56" width="3" height="3" fill="#00ff00" opacity="1"/>
-  <path id="groove-highlight-topright" d="M 22,56 A 3,3 0 0 1 25,59 H 22 V 56 Z" fill="#00ff00" opacity="1"/>
-  <rect id="groove-highlight-left" x="16" y="59" width="3" height="1" fill="#00ff00" opacity="1"/>
-  <rect id="groove-highlight-center" x="19" y="59" width="3" height="1" fill="#00ff00" opacity="1"/>
-  <rect id="groove-highlight-right" x="22" y="59" width="3" height="1" fill="#00ff00" opacity="1"/>
-  <path id="groove-highlight-bottomleft" d="M 16,60 H 19 V 63 A 3,3 0 0 1 16,60 Z" fill="#00ff00" opacity="1"/>
-  <rect id="groove-highlight-bottom" x="19" y="60" width="3" height="3" fill="#00ff00" opacity="1"/>
-  <path id="groove-highlight-bottomright" d="M 22,60 H 25 A 3,3 0 0 1 22,63 V 60 Z" fill="#00ff00" opacity="1"/>
+  <rect id="hint-tile-center" x="10" y="-24" width="12" height="12" rx="12" fill="#00ff00"/>
+  <circle id="hint-handle-size" cx="49" cy="-17" r="10" fill="#ff0000"/>
+  <path id="groove-topleft" d="M 4,54 A 3,3 0 0,0 1,57 H 4 Z" fill="#00ff00" fill-opacity="0.2"/>
+  <rect id="groove-center" x="6" y="59" width="3" height="1" fill="#00ff00" fill-opacity="0.2"/>
+  <rect id="groove-top" x="6" y="54" width="3" height="3" fill="#00ff00" fill-opacity="0.2"/>
+  <path id="groove-topright" d="M 11,54 A 3,3 0 0,1 14,57 H 11 Z" fill="#00ff00" fill-opacity="0.2"/>
+  <rect id="groove-left" x="1" y="59" width="3" height="1" fill="#00ff00" fill-opacity="0.2"/>
+  <rect id="groove-right" x="11" y="59" width="3" height="1" fill="#00ff00" fill-opacity="0.2"/>
+  <path id="groove-bottomleft" d="M 4,65 A 3,3 0 0,1 1,62 H 4 Z" fill="#00ff00" fill-opacity="0.2"/>
+  <path id="groove-bottomright" d="M 11,65 A 3,3 0 0,0 14,62 H 11 Z" fill="#00ff00" fill-opacity="0.2"/>
+  <rect id="groove-bottom" x="6" y="62" width="3" height="3" fill="#00ff00" fill-opacity="0.2"/>
+  <rect id="groove-highlight-top" x="21" y="54" width="3" height="3" fill="#00ff00"/>
+  <path id="groove-highlight-topleft" d="M 19,54 A 3,3 0 0,0 16,57 H 19 Z" fill="#00ff00"/>
+  <rect id="groove-highlight-center" x="21" y="59" width="3" height="1" fill="#00ff00"/>
+  <rect id="groove-highlight-left" x="16" y="59" width="3" height="1" fill="#00ff00"/>
+  <path id="groove-highlight-topright" d="M 26,54 A 3,3 0 0,1 29,57 H 26 Z" fill="#00ff00"/>
+  <path id="groove-highlight-bottomleft" d="M 19,65 A 3,3 0 0,1 16,62 H 19 Z" fill="#00ff00"/>
+  <path id="groove-highlight-bottomright" d="M 29,62 A 3,3 0 0,1 26,65 V 62 Z" fill="#00ff00"/>
+  <rect id="groove-highlight-bottom" x="21" y="62" width="3" height="3" fill="#00ff00"/>
+  <rect id="groove-highlight-right" x="26" y="59" width="3" height="1" fill="#00ff00"/>
+  <g id="horizontal-slider-handle">
+    <rect x="0" y="24" width="24" height="24" fill="none"/>
+    <circle cx="12" cy="36" r="12" fill="none"/>
+    <circle cx="12" cy="36" r="7" fill="#ffffff"/>
+  </g>
+  <g id="horizontal-slider-hover">
+    <circle cx="36" cy="36" r="12" fill="#00ff00" fill-opacity="0.6"/>
+    <rect x="24" y="24" width="24" height="24" fill="none"/>
+    <circle cx="36" cy="36" r="7" fill="#00ff00"/>
+  </g>
+  <g id="horizontal-slider-focus">
+    <circle cx="60" cy="36" r="12" fill="#00ff00" fill-opacity="0.6"/>
+    <rect x="48" y="24" width="24" height="24" fill="none"/>
+    <circle cx="60" cy="36" r="7" fill="#00ff00"/>
+  </g>
 </svg>

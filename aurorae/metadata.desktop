@@ -2,8 +2,7 @@
 Name=UtterLEET
 Comment=Terminal green on smoked glass
 Type=Service
-X-KDE-ServiceTypes=aurorae
-X-KDE-PluginInfo-Author=UtterLEET
+X-KDE-ServiceTypes=KWin/Aurorae
 X-KDE-PluginInfo-Name=UtterLEET
 X-KDE-PluginInfo-Version=1.0
 X-KDE-PluginInfo-EnabledByDefault=true

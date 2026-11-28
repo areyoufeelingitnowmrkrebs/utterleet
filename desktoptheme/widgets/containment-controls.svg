@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect id="hint-stretch-borders" x="-10" y="0" width="5" height="5" fill="#00ff00"/>
+  <rect id="north-center" x="112" y="105" width="5" height="6" fill="#000000" fill-opacity="0.45"/>
+  <rect id="north-top" x="112" y="100" width="5" height="4" fill="#000000" fill-opacity="0.45"/>
+  <rect id="north-bottom" x="112" y="112" width="5" height="6" fill="#000000" fill-opacity="0.45"/>
+  <rect id="south-center" x="99" y="107" width="5" height="6" fill="#000000" fill-opacity="0.45"/>
+  <rect id="south-top" x="99" y="100" width="5" height="6" fill="#000000" fill-opacity="0.45"/>
+  <rect id="south-bottom" x="99" y="114" width="5" height="4" fill="#000000" fill-opacity="0.45"/>
+  <rect id="east-center" x="94" y="65" width="7" height="5" fill="#000000" fill-opacity="0.45"/>
+  <rect id="east-left" x="87" y="65" width="6" height="5" fill="#000000" fill-opacity="0.45"/>
+  <rect id="east-right" x="102" y="65" width="4" height="5" fill="#000000" fill-opacity="0.45"/>
+  <rect id="west-center" x="96" y="78" width="6" height="5" fill="#000000" fill-opacity="0.45"/>
+  <rect id="west-left" x="91" y="78" width="4" height="5" fill="#000000" fill-opacity="0.45"/>
+  <rect id="west-right" x="103" y="78" width="6" height="5" fill="#000000" fill-opacity="0.45"/>
+  <g id="vertical-centerindicator">
+    <rect x="12" y="47" width="42" height="1" fill="#ffffff" fill-opacity="0.35"/>
+    <rect x="12" y="48" width="42" height="1" fill="none"/>
+    <rect x="12" y="46" width="42" height="1" fill="none"/>
+  </g>
+  <g id="horizontal-centerindicator">
+    <rect x="4" y="6" width="1" height="42" fill="#ffffff" fill-opacity="0.35"/>
+    <rect x="5" y="6" width="1" height="42" fill="none"/>
+    <rect x="3" y="6" width="1" height="42" fill="none"/>
+  </g>
+  <path id="west-minslider" d="M 19,79 L 18,80 L 14,77 V 84 H 12 V 77 L 8,80 L 7,79 L 13,73 Z M 15,70 A 2,2 0 0,1 13,72 A 2,2 0 0,1 11,70 A 2,2 0 0,1 13,68 A 2,2 0 0,1 15,70 Z" fill="#ffffff"/>
+  <path id="north-offsetslider" d="M 39,116 L 40,117 L 44,114 V 122 H 46 V 114 L 50,117 L 51,116 L 45,110 Z" fill="#ffffff"/>
+  <path id="north-maxslider" d="M 12,92 L 11,93 L 14,97 H 7 V 99 H 14 L 11,103 L 12,104 L 18,98 Z M 21,96 A 2,2 0 0,0 19,98 A 2,2 0 0,0 21,100 A 2,2 0 0,0 23,98 A 2,2 0 0,0 21,96 Z" fill="#ffffff"/>
+  <path id="east-offsetslider" d="M 13,110 L 12,111 L 15,115 H 7 V 117 H 15 L 12,121 L 13,122 L 19,116 Z" fill="#ffffff"/>
+  <path id="east-minslider" d="M 36,79 L 35,80 L 31,77 V 84 H 29 V 77 L 25,80 L 24,79 L 30,73 Z M 32,70 A 2,2 0 0,1 30,72 A 2,2 0 0,1 28,70 A 2,2 0 0,1 30,68 A 2,2 0 0,1 32,70 Z" fill="#ffffff"/>
+  <path id="west-maxslider" d="M 52,73 L 51,72 L 47,75 V 68 H 45 V 75 L 41,72 L 40,73 L 46,79 Z M 48,82 A 2,2 0 0,0 46,80 A 2,2 0 0,0 44,82 A 2,2 0 0,0 46,84 A 2,2 0 0,0 48,82 Z" fill="#ffffff"/>
+  <path id="east-maxslider" d="M 69,73 L 68,72 L 64,75 V 68 H 62 V 75 L 58,72 L 57,73 L 63,79 Z M 65,82 A 2,2 0 0,0 63,80 A 2,2 0 0,0 61,82 A 2,2 0 0,0 63,84 A 2,2 0 0,0 65,82 Z" fill="#ffffff"/>
+  <path id="south-maxslider" d="M 31,92 L 30,93 L 33,97 H 26 V 99 H 33 L 30,103 L 31,104 L 37,98 Z M 40,96 A 2,2 0 0,0 38,98 A 2,2 0 0,0 40,100 A 2,2 0 0,0 42,98 A 2,2 0 0,0 40,96 Z" fill="#ffffff"/>
+  <path id="north-minslider" d="M 56,92 L 57,93 L 54,97 H 61 V 99 H 54 L 57,103 L 56,104 L 50,98 Z M 47,96 A 2,2 0 0,1 49,98 A 2,2 0 0,1 47,100 A 2,2 0 0,1 45,98 A 2,2 0 0,1 47,96 Z" fill="#ffffff"/>
+  <path id="south-minslider" d="M 75,92 L 76,93 L 73,97 H 80 V 99 H 73 L 76,103 L 75,104 L 69,98 Z M 66,96 A 2,2 0 0,1 68,98 A 2,2 0 0,1 66,100 A 2,2 0 0,1 64,98 A 2,2 0 0,1 66,96 Z" fill="#ffffff"/>
+  <path id="west-offsetslider" d="M 29,110 L 30,111 L 27,115 H 35 V 117 H 27 L 30,121 L 29,122 L 23,116 Z" fill="#ffffff"/>
+  <path id="south-offsetslider" d="M 54,116 L 55,115 L 59,118 V 110 H 61 V 118 L 65,115 L 66,116 L 60,122 Z" fill="#ffffff"/>
+</svg>

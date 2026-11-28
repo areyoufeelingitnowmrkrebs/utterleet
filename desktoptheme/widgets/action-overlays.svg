@@ -1,47 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g id="remove-normal">
+    <rect x="0" y="16" width="16" height="16" fill="none"/>
+    <circle cx="8" cy="24" r="7" fill="#000000" fill-opacity="0.1"/>
+    <rect x="4" y="23" width="8" height="2" fill="#ffffff"/>
+  </g>
   <g id="add-normal">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#000000" opacity="0.4"/>
-    <path d="M 7,4 H 9 V 7 H 12 V 9 H 9 V 12 H 7 V 9 H 4 V 7 H 7 Z" fill="#ffffff"/>
-  </g>
-  <g id="add-hover" transform="translate(16,0)">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#00ff00" opacity="0.5"/>
-    <path d="M 7,4 H 9 V 7 H 12 V 9 H 9 V 12 H 7 V 9 H 4 V 7 H 7 Z" fill="#ffffff"/>
-  </g>
-  <g id="add-pressed" transform="translate(32,0)">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#00ff00" opacity="0.8"/>
-    <path d="M 7,4 H 9 V 7 H 12 V 9 H 9 V 12 H 7 V 9 H 4 V 7 H 7 Z" fill="#000000"/>
-  </g>
-  <g id="remove-normal" transform="translate(0,16)">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#000000" opacity="0.4"/>
+    <rect x="0" y="0" width="16" height="16" fill="none"/>
+    <circle cx="8" cy="8" r="7" fill="#000000" fill-opacity="0.1"/>
+    <rect x="7" y="4" width="2" height="8" fill="#ffffff"/>
     <rect x="4" y="7" width="8" height="2" fill="#ffffff"/>
   </g>
-  <g id="remove-hover" transform="translate(16,16)">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#ff0000" opacity="0.6"/>
-    <rect x="4" y="7" width="8" height="2" fill="#ffffff"/>
+  <g id="open-normal">
+    <rect x="0" y="32" width="16" height="16" fill="none"/>
+    <circle cx="8" cy="40" r="7" fill="#000000" fill-opacity="0.1"/>
+    <path d="M 8,37 L 10,40 L 12,42 H 4 L 6,40 Z" fill="#ffffff"/>
   </g>
-  <g id="remove-pressed" transform="translate(32,16)">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#ff0000"/>
-    <rect x="4" y="7" width="8" height="2" fill="#000000"/>
+  <g id="remove-hover">
+    <rect x="16" y="16" width="16" height="16" fill="none"/>
+    <circle cx="24" cy="24" r="7" fill="#00ff00"/>
+    <rect x="20" y="23" width="8" height="2" fill="#ffffff"/>
   </g>
-  <g id="open-normal" transform="translate(0,32)">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#000000" opacity="0.4"/>
-    <path d="M 8,5 L 12,10 H 4 Z" fill="#ffffff"/>
+  <g id="add-hover">
+    <rect x="16" y="0" width="16" height="16" fill="none"/>
+    <circle cx="24" cy="8" r="7" fill="#00ff00"/>
+    <rect x="23" y="4" width="2" height="8" fill="#ffffff"/>
+    <rect x="20" y="7" width="8" height="2" fill="#ffffff"/>
   </g>
-  <g id="open-hover" transform="translate(16,32)">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#00ff00" opacity="0.5"/>
-    <path d="M 8,5 L 12,10 H 4 Z" fill="#ffffff"/>
+  <g id="open-hover">
+    <rect x="16" y="32" width="16" height="16" fill="none"/>
+    <circle cx="24" cy="40" r="7" fill="#00ff00"/>
+    <path d="M 24,37 L 26,40 L 28,42 H 20 L 22,40 Z" fill="#ffffff"/>
   </g>
-  <g id="open-pressed" transform="translate(32,32)">
-    <rect x="0" y="0" width="16" height="16" opacity="0"/>
-    <circle cx="8" cy="8" r="7" fill="#00ff00" opacity="0.8"/>
-    <path d="M 8,5 L 12,10 H 4 Z" fill="#000000"/>
+  <g id="remove-pressed">
+    <rect x="32" y="16" width="16" height="16" fill="none"/>
+    <circle cx="40" cy="24" r="7" fill="#00ff00"/>
+    <rect x="36" y="23" width="8" height="2" fill="#ffffff"/>
+  </g>
+  <g id="add-pressed">
+    <rect x="32" y="0" width="16" height="16" fill="none"/>
+    <circle cx="40" cy="8" r="7" fill="#00ff00"/>
+    <rect x="39" y="4" width="2" height="8" fill="#ffffff"/>
+    <rect x="36" y="7" width="8" height="2" fill="#ffffff"/>
+  </g>
+  <g id="open-pressed">
+    <rect x="32" y="32" width="16" height="16" fill="none"/>
+    <circle cx="40" cy="40" r="7" fill="#00ff00"/>
+    <path d="M 40,37 L 42,40 L 44,42 H 36 L 38,40 Z" fill="#ffffff"/>
   </g>
 </svg>

@@ -1,16 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
-  <g id="ClockFace">
-    <circle cx="60" cy="60" r="60" fill="#000000" opacity="0.1"/>
-    <circle cx="60" cy="60" r="59" fill="none" stroke="#00ff00" stroke-width="1" opacity="0.4"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">
+  <path id="ClockFace" d="M 225,225 C 216,234 204,232 193,239 C 181,245 177,257 165,260 C 152,263 143,255 130,255 C 117,255 108,263 95,260 C 83,257 79,245 67,239 C 56,232 44,234 35,225 C 26,216 28,204 21,193 C 15,181 3,177 0,165 C -3,152 5,143 5,130 C 5,117 -3,108 0,95 C 3,83 15,79 21,67 C 28,56 26,44 35,35 C 44,26 56,28 67,21 C 79,15 83,3 95,0 C 108,-3 117,5 130,5 C 143,5 152,-3 165,0 C 177,3 181,15 193,21 C 204,28 216,26 225,35 C 234,44 232,56 239,67 C 245,79 257,83 260,95 C 263,108 255,117 255,130 C 255,143 263,152 260,165 C 257,177 245,181 239,193 C 232,204 234,216 225,225 Z" fill="#000000" fill-opacity="0.1"/>
   <g id="HourHand">
-    <rect x="57" y="25" width="6" height="38" rx="3" ry="3" fill="#ffffff"/>
+    <rect x="120" y="65" width="20" height="75" rx="10" fill="#ffffff"/>
+    <rect x="120" y="65" width="20" height="75" rx="10" fill="#000000" fill-opacity="0.1"/>
+    <rect x="120" y="65" width="20" height="75" rx="10" fill="#00ff00" fill-opacity="0.2"/>
   </g>
   <g id="MinuteHand">
-    <rect x="58" y="11" width="4" height="51" rx="2" ry="2" fill="#00ff00"/>
+    <rect x="120" y="120" width="20" height="100" rx="10" fill="#ffffff"/>
+    <rect x="120" y="120" width="20" height="100" rx="10" fill="#00ff00" fill-opacity="0.8"/>
   </g>
   <g id="SecondHand">
-    <rect x="59" y="5" width="2" height="56" rx="1" ry="1" fill="#00ffff"/>
+    <rect x="120" y="120" width="20" height="125" fill="none"/>
+    <circle cx="130" cy="235" r="10" fill="#ff0000"/>
+    <circle cx="130" cy="235" r="10" fill="#00ff00" fill-opacity="0.8"/>
   </g>
-  <circle id="HandCenterScrew" cx="60" cy="60" r="3" fill="#000000"/>
+  <circle id="HandCenterScrew" cx="130" cy="130" r="10" fill="none"/>
 </svg>

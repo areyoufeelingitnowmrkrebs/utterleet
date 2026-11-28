@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 220 220">
+  <g id="22-22-phone">
+    <rect x="60" y="20" width="100" height="180" rx="10" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="0" y="0" width="220" height="220" fill="none"/>
+    <path d="M 70,10 A 20,20 0 0,0 50,30 V 190 A 20,20 0 0,0 70,210 H 150 A 20,20 0 0,0 170,190 V 30 A 20,20 0 0,0 150,10 Z M 70,20 H 80 A 10,10 0 0,0 90,30 H 130 A 10,10 0 0,0 140,20 H 150 A 10,10 0 0,1 160,30 V 190 A 10,10 0 0,1 150,200 H 70 A 10,10 0 0,1 60,190 V 30 A 10,10 0 0,1 70,20 Z" fill="#ffffff"/>
+    <rect x="80" y="180" width="60" height="10" rx="5" fill="#ffffff" fill-opacity="0.5"/>
+  </g>
+  <g id="16-16-phone">
+    <path d="M 50,270 A 20,20 0 0,0 30,290 V 390 A 20,20 0 0,0 50,410 H 110 A 20,20 0 0,0 130,390 V 290 A 20,20 0 0,0 110,270 Z M 50,280 H 110 A 10,10 0 0,1 120,290 V 390 A 10,10 0 0,1 110,400 H 50 A 10,10 0 0,1 40,390 V 290 A 10,10 0 0,1 50,280 Z" fill="#ffffff"/>
+    <rect x="40" y="280" width="80" height="120" rx="10" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="0" y="260" width="160" height="160" fill="none"/>
+    <rect x="60" y="270" width="40" height="20" rx="10" fill="#ffffff"/>
+    <rect x="60" y="380" width="40" height="10" rx="6" ry="5" fill="#ffffff" fill-opacity="0.5"/>
+  </g>
+  <g id="phone">
+    <path d="M 100,-310 A 20,20 0 0,0 80,-290 V -70 A 20,20 0 0,0 100,-50 H 220 A 20,20 0 0,0 240,-70 V -290 A 20,20 0 0,0 220,-310 Z M 100,-300 H 220 A 10,10 0 0,1 230,-290 V -70 A 10,10 0 0,1 220,-60 H 100 A 10,10 0 0,1 90,-70 V -290 A 10,10 0 0,1 100,-300 Z" fill="#ffffff"/>
+    <rect x="90" y="-300" width="140" height="240" rx="10" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="0" y="-340" width="320" height="320" fill="none"/>
+    <rect x="130" y="-310" width="60" height="20" rx="10" fill="#ffffff"/>
+    <rect x="120" y="-80" width="80" height="10" rx="5" ry="10" fill="#ffffff" fill-opacity="0.5"/>
+  </g>
+  <g id="phone-battery">
+    <path d="M 470,-310 A 20,20 0 0,0 450,-290 V -70 A 20,20 0 0,0 470,-50 H 590 A 20,20 0 0,0 610,-70 V -290 A 20,20 0 0,0 590,-310 Z M 470,-300 H 590 A 10,10 0 0,1 600,-290 V -70 A 10,10 0 0,1 590,-60 H 470 A 10,10 0 0,1 460,-70 V -290 A 10,10 0 0,1 470,-300 Z" fill="#ffffff"/>
+    <rect x="460" y="-300" width="140" height="240" rx="10" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="370" y="-340" width="320" height="320" fill="none"/>
+    <rect x="500" y="-310" width="60" height="20" rx="10" fill="#ffffff"/>
+    <rect x="490" y="-80" width="80" height="10" rx="5" ry="10" fill="#ffffff" fill-opacity="0.5"/>
+    <path d="M 500,-190 A 30,30 0 0,0 520,-162 V -150 H 540 V -162 A 30,30 0 0,0 560,-190 H 550 V -210 H 540 V -190 H 520 V -210 H 510 V -190 Z" fill="#00ff00"/>
+  </g>
+  <g id="22-22-phone-battery">
+    <rect x="430" y="20" width="100" height="180" rx="10" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="370" y="0" width="220" height="220" fill="none"/>
+    <path d="M 440,10 A 20,20 0 0,0 420,30 V 190 A 20,20 0 0,0 440,210 H 520 A 20,20 0 0,0 540,190 V 30 A 20,20 0 0,0 520,10 Z M 440,20 H 450 A 10,10 0 0,0 460,30 H 500 A 10,10 0 0,0 510,20 H 520 A 10,10 0 0,1 530,30 V 190 A 10,10 0 0,1 520,200 H 440 A 10,10 0 0,1 430,190 V 30 A 10,10 0 0,1 440,20 Z" fill="#ffffff"/>
+    <rect x="450" y="180" width="60" height="10" rx="5" fill="#ffffff" fill-opacity="0.5"/>
+    <path d="M 450,100 A 30,30 0 0,0 470,128 V 140 H 490 V 128 A 30,30 0 0,0 510,100 H 500 V 80 H 490 V 100 H 470 V 80 H 460 V 100 Z" fill="#00ff00"/>
+  </g>
+  <g id="16-16-phone-battery">
+    <path d="M 420,270 A 20,20 0 0,0 400,290 V 390 A 20,20 0 0,0 420,410 H 480 A 20,20 0 0,0 500,390 V 290 A 20,20 0 0,0 480,270 Z M 420,280 H 480 A 10,10 0 0,1 490,290 V 390 A 10,10 0 0,1 480,400 H 420 A 10,10 0 0,1 410,390 V 290 A 10,10 0 0,1 420,280 Z" fill="#ffffff"/>
+    <rect x="410" y="280" width="80" height="120" rx="10" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="370" y="260" width="160" height="160" fill="none"/>
+    <rect x="430" y="270" width="40" height="20" rx="10" fill="#ffffff"/>
+    <rect x="430" y="380" width="40" height="10" rx="6" ry="5" fill="#ffffff" fill-opacity="0.5"/>
+    <path d="M 420,330 A 30,30 0 0,0 440,358 V 370 H 460 V 358 A 30,30 0 0,0 480,330 H 470 V 310 H 460 V 330 H 440 V 310 H 430 V 330 Z" fill="#00ff00"/>
+  </g>
+</svg>

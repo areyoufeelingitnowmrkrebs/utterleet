@@ -44,13 +44,13 @@ Color=119,119,0
 Color=255,255,0
 
 [Color4]
-Color=0,0,255
+Color=0,127,255
 
 [Color4Faint]
-Color=0,0,119
+Color=0,64,128
 
 [Color4Intense]
-Color=0,127,255
+Color=64,170,255
 
 [Color5]
 Color=255,0,255

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=UtterLEET
+Comment=Terminal green on smoked glass
+Type=Service
+X-KDE-ServiceTypes=Plasma/Theme
+X-KDE-PluginInfo-Name=UtterLEET
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-EnabledByDefault=true
