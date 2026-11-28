@@ -1,5 +1,6 @@
 # UtterLEET
 Hacker green on smoked glass for KDE Plasma.
+> Made with Google Antigravity
 
 ## Depends
 * KDE Plasma 6
