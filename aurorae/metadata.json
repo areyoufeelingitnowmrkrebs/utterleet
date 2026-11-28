@@ -2,7 +2,7 @@
     "KPackageStructure": "KWin/Aurorae",
     "KPlugin": {
         "Category": "Plasma 6 Window Decorations",
-        "Description": "Terminal green on smoked glass",
+        "Description": "Hacker green on smoked glass.",
         "EnabledByDefault": true,
         "Id": "UtterLEET",
         "Name": "UtterLEET",
