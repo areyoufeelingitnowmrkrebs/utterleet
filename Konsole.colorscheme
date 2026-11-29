@@ -1,8 +1,8 @@
 [Background]
-Color=0,0,0
+Color=5,11,7
 
 [BackgroundFaint]
-Color=0,0,0
+Color=5,11,7
 
 [BackgroundIntense]
 Color=29,29,29
@@ -92,4 +92,4 @@ Color=255,255,255
 Blur=true
 ColorRandomization=false
 Description=UtterLEET
-Opacity=0.1
+Opacity=0.18

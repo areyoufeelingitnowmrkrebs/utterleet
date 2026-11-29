@@ -75,10 +75,10 @@ tooltip_blur_radius=4
 tooltip_shadow_depth=0
 
 [GeneralColors]
-window.color=#0000001a
-base.color=#0000001a
-alt.base.color=#00000000
-button.color=#0000001a
+window.color=#050b072e
+base.color=#050b0700
+alt.base.color=#050b0700
+button.color=#050b072e
 light.color=#ffffff
 mid.light.color=#ffffff
 dark.color=#000000
@@ -153,12 +153,14 @@ inherits=PanelButtonCommand
 
 [Dock]
 inherits=PanelButtonCommand
+frame=false
+interior=false
 interior.element=dock
 frame.element=dock
-frame.top=5
-frame.bottom=5
-frame.left=5
-frame.right=5
+frame.top=0
+frame.bottom=0
+frame.left=0
+frame.right=0
 
 [DockTitle]
 inherits=PanelButtonCommand
@@ -247,20 +249,21 @@ text.margin.bottom=2
 
 [TabFrame]
 inherits=PanelButtonCommand
-frame=true
+frame=false
 frame.element=tabframe
+interior=false
 interior.element=tabframe
-frame.top=8
-frame.bottom=8
-frame.left=8
-frame.right=8
+frame.top=0
+frame.bottom=0
+frame.left=0
+frame.right=0
 text.margin.top=1
 text.margin.bottom=1
 text.margin.left=1
 text.margin.right=1
 min_width=+0.3font
 min_height=+0.3font
-frame.expansion=2.7font
+frame.expansion=0
 
 [TreeExpander]
 inherits=PanelButtonCommand
@@ -286,14 +289,15 @@ inherits=PanelButtonCommand
 indicator.element=toolbar
 indicator.size=5
 text.margin=0
-frame=true
-interior.element=_menubar
-frame.element=_menubar
+frame=false
+interior=false
+interior.element=menubar
+frame.element=menubar
 frame.left=0
 frame.right=0
 frame.top=0
-frame.bottom=1
-frame.expansion=2.7font
+frame.bottom=0
+frame.expansion=0
 
 [Slider]
 inherits=PanelButtonCommand
@@ -387,13 +391,15 @@ frame.expansion=2.7font
 
 [MenuBar]
 inherits=PanelButtonCommand
+frame=false
+interior=false
 frame.element=menubar
 interior.element=menubar
-frame.top=5
-frame.bottom=5
-frame.left=5
-frame.right=5
-frame.expansion=2.7font
+frame.top=0
+frame.bottom=0
+frame.left=0
+frame.right=0
+frame.expansion=0
 
 [MenuBarItem]
 inherits=PanelButtonCommand
@@ -413,6 +419,7 @@ frame.expansion=2.7font
 [TitleBar]
 inherits=PanelButtonCommand
 frame=false
+interior=false
 text.margin.top=2
 text.margin.bottom=2
 text.margin.left=2
@@ -440,10 +447,10 @@ text.margin.top=1
 text.margin.bottom=1
 text.margin.left=4
 text.margin.right=4
-frame.top=14
-frame.bottom=14
-frame.left=14
-frame.right=14
+frame.top=12
+frame.bottom=12
+frame.left=12
+frame.right=12
 min_width=+0.3font
 min_height=+0.3font
 frame.expansion=2.7font
@@ -478,10 +485,10 @@ text.margin.top=1
 text.margin.bottom=1
 text.margin.left=1
 text.margin.right=1
-frame.top=14
-frame.bottom=14
-frame.left=14
-frame.right=14
+frame.top=12
+frame.bottom=12
+frame.left=12
+frame.right=12
 min_width=+0.3font
 min_height=+0.3font
 frame.expansion=2.7font
