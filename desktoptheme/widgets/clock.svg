@@ -2,145 +2,43 @@
   <defs>
     <radialGradient id="cf_bg" gradientUnits="userSpaceOnUse" cx="130" cy="130" r="130" fx="95" fy="85">
       <stop offset="0%" stop-color="#122418" stop-opacity="0.240"/>
-      <stop offset="65%" stop-color="#050b07" stop-opacity="0.200"/>
-      <stop offset="92%" stop-color="#001a08" stop-opacity="0.280"/>
-      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.340"/>
+      <stop offset="55%" stop-color="#07100a" stop-opacity="0.200"/>
+      <stop offset="85%" stop-color="#020b05" stop-opacity="0.260"/>
+      <stop offset="95%" stop-color="#008828" stop-opacity="0.300"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.180"/>
     </radialGradient>
-    <linearGradient id="cf_gloss" gradientUnits="userSpaceOnUse" x1="130" y1="16" x2="130" y2="140">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.220"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.060"/>
+    <radialGradient id="cf_gloss" gradientUnits="userSpaceOnUse" cx="118" cy="72" r="90">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.240"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.100"/>
+      <stop offset="75%" stop-color="#ffffff" stop-opacity="0.020"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <linearGradient id="cf_rim" gradientUnits="userSpaceOnUse" x1="130" y1="8" x2="130" y2="252">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.340"/>
-      <stop offset="45%" stop-color="#b8ffd0" stop-opacity="0.100"/>
-      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.260"/>
-    </linearGradient>
-    <linearGradient id="clk_hh_sbg_1" gradientUnits="userSpaceOnUse" x1="120" y1="65" x2="120" y2="140">
-      <stop offset="0%" stop-color="#d8ffe8" stop-opacity="0.918"/>
-      <stop offset="50%" stop-color="#d8ffe8" stop-opacity="0.820"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.968"/>
-    </linearGradient>
-    <linearGradient id="clk_hh_sg_2" gradientUnits="userSpaceOnUse" x1="120" y1="65.8" x2="120" y2="98">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.324"/>
-      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.084"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <linearGradient id="clk_hh_sc_3" gradientUnits="userSpaceOnUse" x1="120" y1="139.2" x2="120" y2="111.5">
-      <stop offset="0%" stop-color="#d8ffe8" stop-opacity="0.168"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-    </linearGradient>
-    <linearGradient id="clk_hh_srim_4" gradientUnits="userSpaceOnUse" x1="120" y1="65" x2="120" y2="140">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.580"/>
-      <stop offset="45%" stop-color="#d8ffe8" stop-opacity="0.220"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.360"/>
-    </linearGradient>
-    <linearGradient id="clk_mh_sbg_5" gradientUnits="userSpaceOnUse" x1="120" y1="120" x2="120" y2="220">
-      <stop offset="0%" stop-color="#00e836" stop-opacity="0.986"/>
-      <stop offset="50%" stop-color="#00e836" stop-opacity="0.880"/>
-      <stop offset="100%" stop-color="#00e836" stop-opacity="1.000"/>
-    </linearGradient>
-    <linearGradient id="clk_mh_sg_6" gradientUnits="userSpaceOnUse" x1="120" y1="120.8" x2="120" y2="164">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.513"/>
-      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.133"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <linearGradient id="clk_mh_sc_7" gradientUnits="userSpaceOnUse" x1="120" y1="219.2" x2="120" y2="182">
-      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.308"/>
-      <stop offset="100%" stop-color="#b8ffcc" stop-opacity="0.000"/>
-    </linearGradient>
-    <linearGradient id="clk_mh_srim_8" gradientUnits="userSpaceOnUse" x1="120" y1="120" x2="120" y2="220">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.780"/>
-      <stop offset="45%" stop-color="#a8ffc4" stop-opacity="0.360"/>
-      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.600"/>
-    </linearGradient>
-    <radialGradient id="clk_sh_body_9" gradientUnits="userSpaceOnUse" cx="130" cy="235" r="10" fx="126.6" fy="231.4">
-      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.922"/>
-      <stop offset="38%" stop-color="#00e832" stop-opacity="0.864"/>
-      <stop offset="76%" stop-color="#00380e" stop-opacity="0.902"/>
-      <stop offset="100%" stop-color="#00380e" stop-opacity="0.979"/>
     </radialGradient>
-    <linearGradient id="clk_sh_depth_10" gradientUnits="userSpaceOnUse" x1="130" y1="232.5" x2="130" y2="245">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
-    </linearGradient>
-    <radialGradient id="clk_sh_caustic_11" gradientUnits="userSpaceOnUse" cx="132" cy="238.4" r="6.4">
-      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
-      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    <radialGradient id="cf_rim" gradientUnits="userSpaceOnUse" cx="130" cy="130" r="122">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="78%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="91%" stop-color="#c8ffe0" stop-opacity="0.200"/>
+      <stop offset="97%" stop-color="#00ff44" stop-opacity="0.180"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
     </radialGradient>
-    <linearGradient id="clk_sh_rim_12" gradientUnits="userSpaceOnUse" x1="130" y1="225" x2="130" y2="245">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
-      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.162"/>
-      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.360"/>
-    </linearGradient>
-    <linearGradient id="clk_sh_gloss_13" gradientUnits="userSpaceOnUse" x1="128.5" y1="225.8" x2="131" y2="234.2">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <radialGradient id="clk_cs_body_14" gradientUnits="userSpaceOnUse" cx="130" cy="130" r="9.5" fx="126.77" fy="126.58">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.883"/>
-      <stop offset="38%" stop-color="#b8d4c4" stop-opacity="0.828"/>
-      <stop offset="76%" stop-color="#1b3326" stop-opacity="0.865"/>
-      <stop offset="100%" stop-color="#1b3326" stop-opacity="0.938"/>
-    </radialGradient>
-    <linearGradient id="clk_cs_depth_15" gradientUnits="userSpaceOnUse" x1="130" y1="127.625" x2="130" y2="139.5">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
-    </linearGradient>
-    <radialGradient id="clk_cs_caustic_16" gradientUnits="userSpaceOnUse" cx="131.9" cy="133.23" r="6.08">
-      <stop offset="0%" stop-color="#c8ffe0" stop-opacity="0.620"/>
-      <stop offset="55%" stop-color="#b8d4c4" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#b8d4c4" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="clk_cs_rim_17" gradientUnits="userSpaceOnUse" x1="130" y1="120.5" x2="130" y2="139.5">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
-      <stop offset="75%" stop-color="#88ffbb" stop-opacity="0.162"/>
-      <stop offset="100%" stop-color="#88ffbb" stop-opacity="0.360"/>
-    </linearGradient>
-    <linearGradient id="clk_cs_gloss_18" gradientUnits="userSpaceOnUse" x1="128.575" y1="121.26" x2="130.95" y2="129.24">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
   </defs>
   <g id="ClockFace">
     <path d="M 225,225 C 216,234 204,232 193,239 C 181,245 177,257 165,260 C 152,263 143,255 130,255 C 117,255 108,263 95,260 C 83,257 79,245 67,239 C 56,232 44,234 35,225 C 26,216 28,204 21,193 C 15,181 3,177 0,165 C -3,152 5,143 5,130 C 5,117 -3,108 0,95 C 3,83 15,79 21,67 C 28,56 26,44 35,35 C 44,26 56,28 67,21 C 79,15 83,3 95,0 C 108,-3 117,5 130,5 C 143,5 152,-3 165,0 C 177,3 181,15 193,21 C 204,28 216,26 225,35 C 234,44 232,56 239,67 C 245,79 257,83 260,95 C 263,108 255,117 255,130 C 255,143 263,152 260,165 C 257,177 245,181 239,193 C 232,204 234,216 225,225 Z" fill="url(#cf_bg)"/>
-    <ellipse cx="130" cy="76" rx="92" ry="52" fill="url(#cf_gloss)"/>
-    <path d="M 130,8 A 122,122 0 1,0 130,252 A 122,122 0 1,0 130,8 Z M 130,10 A 120,120 0 1,1 130,250 A 120,120 0 1,1 130,10 Z" fill="url(#cf_rim)" fill-rule="evenodd"/>
+    <circle cx="118" cy="72" r="90" fill="url(#cf_gloss)"/>
+    <circle cx="130" cy="130" r="122" fill="url(#cf_rim)"/>
   </g>
   <g id="HourHand">
-    <rect x="120" y="65" width="20" height="75" rx="10" fill="url(#clk_hh_sbg_1)"/>
-    <rect x="120.8" y="65.8" width="18.4" height="31.5" rx="9.2" fill="url(#clk_hh_sg_2)"/>
-    <rect x="120.8" y="111.5" width="18.4" height="27.7" rx="9.2" fill="url(#clk_hh_sc_3)"/>
-    <path d="M 130,65 H 130 A 10,10 0 0,1 140,75 V 130 A 10,10 0 0,1 130,140 H 130 A 10,10 0 0,1 120,130 V 75 A 10,10 0 0,1 130,65 Z M 130,65.8 H 130 A 9.2,9.2 0 0,1 139.2,75 V 130 A 9.2,9.2 0 0,1 130,139.2 H 130 A 9.2,9.2 0 0,1 120.8,130 V 75 A 9.2,9.2 0 0,1 130,65.8 Z" fill="url(#clk_hh_srim_4)" fill-rule="evenodd"/>
+    <rect x="120" y="65" width="20" height="75" rx="10" fill="#ffffff" />
+    <rect x="120" y="65" width="20" height="75" rx="10" fill="#000000" fill-opacity="0.1" />
+    <rect x="120" y="65" width="20" height="75" rx="10" fill="#00ff00" fill-opacity="0.2" />
   </g>
   <g id="MinuteHand">
-    <rect x="120" y="120" width="20" height="100" rx="10" fill="url(#clk_mh_sbg_5)"/>
-    <rect x="120.8" y="120.8" width="18.4" height="42" rx="9.2" fill="url(#clk_mh_sg_6)"/>
-    <rect x="120.8" y="182" width="18.4" height="37.2" rx="9.2" fill="url(#clk_mh_sc_7)"/>
-    <path d="M 130,120 H 130 A 10,10 0 0,1 140,130 V 210 A 10,10 0 0,1 130,220 H 130 A 10,10 0 0,1 120,210 V 130 A 10,10 0 0,1 130,120 Z M 130,120.8 H 130 A 9.2,9.2 0 0,1 139.2,130 V 210 A 9.2,9.2 0 0,1 130,219.2 H 130 A 9.2,9.2 0 0,1 120.8,210 V 130 A 9.2,9.2 0 0,1 130,120.8 Z" fill="url(#clk_mh_srim_8)" fill-rule="evenodd"/>
+    <rect x="120" y="120" width="20" height="100" rx="10" fill="#ffffff" />
+    <rect x="120" y="120" width="20" height="100" rx="10" fill="#00ff00" fill-opacity="0.8" />
   </g>
   <g id="SecondHand">
-    <rect x="120" y="120" width="20" height="125" fill="none"/>
-    <circle cx="130" cy="235" r="10" fill="url(#clk_sh_body_9)"/>
-    <circle cx="130" cy="235" r="10" fill="url(#clk_sh_depth_10)"/>
-    <circle cx="131.8" cy="237.8" r="5.8" fill="url(#clk_sh_caustic_11)"/>
-    <path d="M 130,225 A 10,10 0 1,0 130,245 A 10,10 0 1,0 130,225 Z M 130,225.9 A 9.1,9.1 0 1,1 130,244.1 A 9.1,9.1 0 1,1 130,225.9 Z" fill="url(#clk_sh_rim_12)" fill-rule="evenodd"/>
-    <ellipse cx="128.6" cy="230.6" rx="5.4" ry="3.4" transform="rotate(-18 128.6 230.6)" fill="url(#clk_sh_gloss_13)"/>
-    <ellipse cx="126.6" cy="230.4" rx="1.7" ry="1.1" transform="rotate(-28 126.6 230.4)" fill="#ffffff" fill-opacity="0.880"/>
+    <rect x="120" y="120" width="20" height="125" fill="none" />
+    <circle cx="130" cy="235" r="10" fill="#ff0000" />
+    <circle cx="130" cy="235" r="10" fill="#00ff00" fill-opacity="0.8" />
   </g>
-  <g id="HandCenterScrew">
-    <circle cx="130" cy="130" r="9.5" fill="url(#clk_cs_body_14)"/>
-    <circle cx="130" cy="130" r="9.5" fill="url(#clk_cs_depth_15)"/>
-    <circle cx="131.71" cy="132.66" r="5.51" fill="url(#clk_cs_caustic_16)"/>
-    <path d="M 130,120.5 A 9.5,9.5 0 1,0 130,139.5 A 9.5,9.5 0 1,0 130,120.5 Z M 130,121.355 A 8.645,8.645 0 1,1 130,138.645 A 8.645,8.645 0 1,1 130,121.355 Z" fill="url(#clk_cs_rim_17)" fill-rule="evenodd"/>
-    <ellipse cx="128.67" cy="125.82" rx="5.13" ry="3.23" transform="rotate(-18 128.67 125.82)" fill="url(#clk_cs_gloss_18)"/>
-    <ellipse cx="126.77" cy="125.63" rx="1.615" ry="1.045" transform="rotate(-28 126.77 125.63)" fill="#ffffff" fill-opacity="0.880"/>
-  </g>
+  <circle id="HandCenterScrew" cx="130" cy="130" r="10" fill="none" />
 </svg>

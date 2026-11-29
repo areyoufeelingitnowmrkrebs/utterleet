@@ -1,4 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="cc_north-top_1" gradientUnits="userSpaceOnUse" x1="112" y1="100" x2="112" y2="104">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.240"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.080"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="cc_north-bottom_2" gradientUnits="userSpaceOnUse" x1="112" y1="118" x2="112" y2="112">
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.180"/>
+      <stop offset="45%" stop-color="#00ff44" stop-opacity="0.060"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="cc_south-top_3" gradientUnits="userSpaceOnUse" x1="99" y1="100" x2="99" y2="106">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.240"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.080"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="cc_south-bottom_4" gradientUnits="userSpaceOnUse" x1="99" y1="118" x2="99" y2="114">
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.180"/>
+      <stop offset="45%" stop-color="#00ff44" stop-opacity="0.060"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="cc_east-left_5" gradientUnits="userSpaceOnUse" x1="87" y1="65" x2="93" y2="65">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.200"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.060"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="cc_east-right_6" gradientUnits="userSpaceOnUse" x1="106" y1="65" x2="102" y2="65">
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.160"/>
+      <stop offset="50%" stop-color="#00ff44" stop-opacity="0.050"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="cc_west-left_7" gradientUnits="userSpaceOnUse" x1="91" y1="78" x2="95" y2="78">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.200"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.060"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="cc_west-right_8" gradientUnits="userSpaceOnUse" x1="109" y1="78" x2="103" y2="78">
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.160"/>
+      <stop offset="50%" stop-color="#00ff44" stop-opacity="0.050"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
   <rect id="hint-stretch-borders" x="-10" y="0" width="5" height="5" fill="#00ff00" />
   <g id="vertical-centerindicator">
     <rect x="12" y="47" width="42" height="1" fill="#ffffff" fill-opacity="0.35" />
@@ -23,47 +65,47 @@
   <path id="west-offsetslider" d="M 29,110 L 30,111 L 27,115 H 35 V 117 H 27 L 30,121 L 29,122 L 23,116 Z" fill="#ffffff" />
   <path id="south-offsetslider" d="M 54,116 L 55,115 L 59,118 V 110 H 61 V 118 L 65,115 L 66,116 L 60,122 Z" fill="#ffffff" />
   <g id="north-center">
-    <rect x="112" y="105" width="5" height="6" fill="#050b07" fill-opacity="0.48"/>
+    <rect x="112" y="105" width="5" height="6" fill="#050b07" fill-opacity="0.45"/>
   </g>
   <g id="north-top">
-    <rect x="112" y="100" width="5" height="4" fill="#050b07" fill-opacity="0.48"/>
-    <rect x="112" y="100" width="5" height="1" fill="#ffffff" fill-opacity="0.35"/>
+    <rect x="112" y="100" width="5" height="4" fill="#050b07" fill-opacity="0.45"/>
+    <rect x="112" y="100" width="5" height="4" fill="url(#cc_north-top_1)"/>
   </g>
   <g id="north-bottom">
-    <rect x="112" y="112" width="5" height="6" fill="#050b07" fill-opacity="0.48"/>
-    <rect x="112" y="117" width="5" height="1" fill="#00ff44" fill-opacity="0.28"/>
+    <rect x="112" y="112" width="5" height="6" fill="#050b07" fill-opacity="0.45"/>
+    <rect x="112" y="112" width="5" height="6" fill="url(#cc_north-bottom_2)"/>
   </g>
   <g id="south-center">
-    <rect x="99" y="107" width="5" height="6" fill="#050b07" fill-opacity="0.48"/>
+    <rect x="99" y="107" width="5" height="6" fill="#050b07" fill-opacity="0.45"/>
   </g>
   <g id="south-top">
-    <rect x="99" y="100" width="5" height="6" fill="#050b07" fill-opacity="0.48"/>
-    <rect x="99" y="100" width="5" height="1" fill="#ffffff" fill-opacity="0.35"/>
+    <rect x="99" y="100" width="5" height="6" fill="#050b07" fill-opacity="0.45"/>
+    <rect x="99" y="100" width="5" height="6" fill="url(#cc_south-top_3)"/>
   </g>
   <g id="south-bottom">
-    <rect x="99" y="114" width="5" height="4" fill="#050b07" fill-opacity="0.48"/>
-    <rect x="99" y="117" width="5" height="1" fill="#00ff44" fill-opacity="0.28"/>
+    <rect x="99" y="114" width="5" height="4" fill="#050b07" fill-opacity="0.45"/>
+    <rect x="99" y="114" width="5" height="4" fill="url(#cc_south-bottom_4)"/>
   </g>
   <g id="east-center">
-    <rect x="94" y="65" width="7" height="5" fill="#050b07" fill-opacity="0.48"/>
+    <rect x="94" y="65" width="7" height="5" fill="#050b07" fill-opacity="0.45"/>
   </g>
   <g id="east-left">
-    <rect x="87" y="65" width="6" height="5" fill="#050b07" fill-opacity="0.48"/>
-    <rect x="87" y="65" width="1" height="5" fill="#ffffff" fill-opacity="0.28"/>
+    <rect x="87" y="65" width="6" height="5" fill="#050b07" fill-opacity="0.45"/>
+    <rect x="87" y="65" width="6" height="5" fill="url(#cc_east-left_5)"/>
   </g>
   <g id="east-right">
-    <rect x="102" y="65" width="4" height="5" fill="#050b07" fill-opacity="0.48"/>
-    <rect x="105" y="65" width="1" height="5" fill="#00ff44" fill-opacity="0.24"/>
+    <rect x="102" y="65" width="4" height="5" fill="#050b07" fill-opacity="0.45"/>
+    <rect x="102" y="65" width="4" height="5" fill="url(#cc_east-right_6)"/>
   </g>
   <g id="west-center">
-    <rect x="96" y="78" width="6" height="5" fill="#050b07" fill-opacity="0.48"/>
+    <rect x="96" y="78" width="6" height="5" fill="#050b07" fill-opacity="0.45"/>
   </g>
   <g id="west-left">
-    <rect x="91" y="78" width="4" height="5" fill="#050b07" fill-opacity="0.48"/>
-    <rect x="91" y="78" width="1" height="5" fill="#ffffff" fill-opacity="0.28"/>
+    <rect x="91" y="78" width="4" height="5" fill="#050b07" fill-opacity="0.45"/>
+    <rect x="91" y="78" width="4" height="5" fill="url(#cc_west-left_7)"/>
   </g>
   <g id="west-right">
-    <rect x="103" y="78" width="6" height="5" fill="#050b07" fill-opacity="0.48"/>
-    <rect x="108" y="78" width="1" height="5" fill="#00ff44" fill-opacity="0.24"/>
+    <rect x="103" y="78" width="6" height="5" fill="#050b07" fill-opacity="0.45"/>
+    <rect x="103" y="78" width="6" height="5" fill="url(#cc_west-right_8)"/>
   </g>
 </svg>

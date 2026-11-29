@@ -1,340 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
-  <defs>
-    <radialGradient id="ao_remove-normal_body_1" gradientUnits="userSpaceOnUse" cx="8" cy="24" r="7" fx="5.62" fy="21.48">
-      <stop offset="0%" stop-color="#2a3b30" stop-opacity="0.269"/>
-      <stop offset="38%" stop-color="#0c140f" stop-opacity="0.252"/>
-      <stop offset="76%" stop-color="#000000" stop-opacity="0.263"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.286"/>
-    </radialGradient>
-    <linearGradient id="ao_remove-normal_depth_2" gradientUnits="userSpaceOnUse" x1="8" y1="22.25" x2="8" y2="31">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.220"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.400"/>
-    </linearGradient>
-    <radialGradient id="ao_remove-normal_caustic_3" gradientUnits="userSpaceOnUse" cx="9.4" cy="26.38" r="4.48">
-      <stop offset="0%" stop-color="#00ff55" stop-opacity="0.260"/>
-      <stop offset="55%" stop-color="#0c140f" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#0c140f" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="ao_remove-normal_rim_4" gradientUnits="userSpaceOnUse" x1="8" y1="17" x2="8" y2="31">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.058"/>
-      <stop offset="75%" stop-color="#00ff44" stop-opacity="0.099"/>
-      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.220"/>
-    </linearGradient>
-    <linearGradient id="ao_remove-normal_gloss_5" gradientUnits="userSpaceOnUse" x1="6.95" y1="17.56" x2="8.7" y2="23.44">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.134"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <radialGradient id="ao_add-normal_body_6" gradientUnits="userSpaceOnUse" cx="8" cy="8" r="7" fx="5.62" fy="5.48">
-      <stop offset="0%" stop-color="#2a3b30" stop-opacity="0.269"/>
-      <stop offset="38%" stop-color="#0c140f" stop-opacity="0.252"/>
-      <stop offset="76%" stop-color="#000000" stop-opacity="0.263"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.286"/>
-    </radialGradient>
-    <linearGradient id="ao_add-normal_depth_7" gradientUnits="userSpaceOnUse" x1="8" y1="6.25" x2="8" y2="15">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.220"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.400"/>
-    </linearGradient>
-    <radialGradient id="ao_add-normal_caustic_8" gradientUnits="userSpaceOnUse" cx="9.4" cy="10.38" r="4.48">
-      <stop offset="0%" stop-color="#00ff55" stop-opacity="0.260"/>
-      <stop offset="55%" stop-color="#0c140f" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#0c140f" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="ao_add-normal_rim_9" gradientUnits="userSpaceOnUse" x1="8" y1="1" x2="8" y2="15">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.058"/>
-      <stop offset="75%" stop-color="#00ff44" stop-opacity="0.099"/>
-      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.220"/>
-    </linearGradient>
-    <linearGradient id="ao_add-normal_gloss_10" gradientUnits="userSpaceOnUse" x1="6.95" y1="1.56" x2="8.7" y2="7.44">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.134"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <radialGradient id="ao_open-normal_body_11" gradientUnits="userSpaceOnUse" cx="8" cy="40" r="7" fx="5.62" fy="37.48">
-      <stop offset="0%" stop-color="#2a3b30" stop-opacity="0.269"/>
-      <stop offset="38%" stop-color="#0c140f" stop-opacity="0.252"/>
-      <stop offset="76%" stop-color="#000000" stop-opacity="0.263"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.286"/>
-    </radialGradient>
-    <linearGradient id="ao_open-normal_depth_12" gradientUnits="userSpaceOnUse" x1="8" y1="38.25" x2="8" y2="47">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.220"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.400"/>
-    </linearGradient>
-    <radialGradient id="ao_open-normal_caustic_13" gradientUnits="userSpaceOnUse" cx="9.4" cy="42.38" r="4.48">
-      <stop offset="0%" stop-color="#00ff55" stop-opacity="0.260"/>
-      <stop offset="55%" stop-color="#0c140f" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#0c140f" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="ao_open-normal_rim_14" gradientUnits="userSpaceOnUse" x1="8" y1="33" x2="8" y2="47">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.058"/>
-      <stop offset="75%" stop-color="#00ff44" stop-opacity="0.099"/>
-      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.220"/>
-    </linearGradient>
-    <linearGradient id="ao_open-normal_gloss_15" gradientUnits="userSpaceOnUse" x1="6.95" y1="33.56" x2="8.7" y2="39.44">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.134"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <radialGradient id="ao_remove-hover_body_16" gradientUnits="userSpaceOnUse" cx="24" cy="24" r="7" fx="21.62" fy="21.48">
-      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.866"/>
-      <stop offset="38%" stop-color="#00e832" stop-opacity="0.811"/>
-      <stop offset="76%" stop-color="#00380e" stop-opacity="0.848"/>
-      <stop offset="100%" stop-color="#00380e" stop-opacity="0.920"/>
-    </radialGradient>
-    <linearGradient id="ao_remove-hover_depth_17" gradientUnits="userSpaceOnUse" x1="24" y1="22.25" x2="24" y2="31">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
-    </linearGradient>
-    <radialGradient id="ao_remove-hover_caustic_18" gradientUnits="userSpaceOnUse" cx="25.4" cy="26.38" r="4.48">
-      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
-      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="ao_remove-hover_rim_19" gradientUnits="userSpaceOnUse" x1="24" y1="17" x2="24" y2="31">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.850"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.102"/>
-      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.225"/>
-      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.500"/>
-    </linearGradient>
-    <linearGradient id="ao_remove-hover_gloss_20" gradientUnits="userSpaceOnUse" x1="22.95" y1="17.56" x2="24.7" y2="23.44">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.880"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.246"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <radialGradient id="ao_add-hover_body_21" gradientUnits="userSpaceOnUse" cx="24" cy="8" r="7" fx="21.62" fy="5.48">
-      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.866"/>
-      <stop offset="38%" stop-color="#00e832" stop-opacity="0.811"/>
-      <stop offset="76%" stop-color="#00380e" stop-opacity="0.848"/>
-      <stop offset="100%" stop-color="#00380e" stop-opacity="0.920"/>
-    </radialGradient>
-    <linearGradient id="ao_add-hover_depth_22" gradientUnits="userSpaceOnUse" x1="24" y1="6.25" x2="24" y2="15">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
-    </linearGradient>
-    <radialGradient id="ao_add-hover_caustic_23" gradientUnits="userSpaceOnUse" cx="25.4" cy="10.38" r="4.48">
-      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
-      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="ao_add-hover_rim_24" gradientUnits="userSpaceOnUse" x1="24" y1="1" x2="24" y2="15">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.850"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.102"/>
-      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.225"/>
-      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.500"/>
-    </linearGradient>
-    <linearGradient id="ao_add-hover_gloss_25" gradientUnits="userSpaceOnUse" x1="22.95" y1="1.56" x2="24.7" y2="7.44">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.880"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.246"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <radialGradient id="ao_open-hover_body_26" gradientUnits="userSpaceOnUse" cx="24" cy="40" r="7" fx="21.62" fy="37.48">
-      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.866"/>
-      <stop offset="38%" stop-color="#00e832" stop-opacity="0.811"/>
-      <stop offset="76%" stop-color="#00380e" stop-opacity="0.848"/>
-      <stop offset="100%" stop-color="#00380e" stop-opacity="0.920"/>
-    </radialGradient>
-    <linearGradient id="ao_open-hover_depth_27" gradientUnits="userSpaceOnUse" x1="24" y1="38.25" x2="24" y2="47">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
-    </linearGradient>
-    <radialGradient id="ao_open-hover_caustic_28" gradientUnits="userSpaceOnUse" cx="25.4" cy="42.38" r="4.48">
-      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
-      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="ao_open-hover_rim_29" gradientUnits="userSpaceOnUse" x1="24" y1="33" x2="24" y2="47">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.850"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.102"/>
-      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.225"/>
-      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.500"/>
-    </linearGradient>
-    <linearGradient id="ao_open-hover_gloss_30" gradientUnits="userSpaceOnUse" x1="22.95" y1="33.56" x2="24.7" y2="39.44">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.880"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.246"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <radialGradient id="ao_remove-pressed_body_31" gradientUnits="userSpaceOnUse" cx="40" cy="24" r="7" fx="37.62" fy="21.48">
-      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.866"/>
-      <stop offset="38%" stop-color="#00e832" stop-opacity="0.811"/>
-      <stop offset="76%" stop-color="#00380e" stop-opacity="0.848"/>
-      <stop offset="100%" stop-color="#00380e" stop-opacity="0.920"/>
-    </radialGradient>
-    <linearGradient id="ao_remove-pressed_depth_32" gradientUnits="userSpaceOnUse" x1="40" y1="22.25" x2="40" y2="31">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
-    </linearGradient>
-    <radialGradient id="ao_remove-pressed_caustic_33" gradientUnits="userSpaceOnUse" cx="41.4" cy="26.38" r="4.48">
-      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
-      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="ao_remove-pressed_rim_34" gradientUnits="userSpaceOnUse" x1="40" y1="17" x2="40" y2="31">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.780"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.094"/>
-      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.203"/>
-      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.450"/>
-    </linearGradient>
-    <linearGradient id="ao_remove-pressed_gloss_35" gradientUnits="userSpaceOnUse" x1="38.95" y1="17.56" x2="40.7" y2="23.44">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.202"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <radialGradient id="ao_add-pressed_body_36" gradientUnits="userSpaceOnUse" cx="40" cy="8" r="7" fx="37.62" fy="5.48">
-      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.866"/>
-      <stop offset="38%" stop-color="#00e832" stop-opacity="0.811"/>
-      <stop offset="76%" stop-color="#00380e" stop-opacity="0.848"/>
-      <stop offset="100%" stop-color="#00380e" stop-opacity="0.920"/>
-    </radialGradient>
-    <linearGradient id="ao_add-pressed_depth_37" gradientUnits="userSpaceOnUse" x1="40" y1="6.25" x2="40" y2="15">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
-    </linearGradient>
-    <radialGradient id="ao_add-pressed_caustic_38" gradientUnits="userSpaceOnUse" cx="41.4" cy="10.38" r="4.48">
-      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
-      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="ao_add-pressed_rim_39" gradientUnits="userSpaceOnUse" x1="40" y1="1" x2="40" y2="15">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.780"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.094"/>
-      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.203"/>
-      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.450"/>
-    </linearGradient>
-    <linearGradient id="ao_add-pressed_gloss_40" gradientUnits="userSpaceOnUse" x1="38.95" y1="1.56" x2="40.7" y2="7.44">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.202"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <radialGradient id="ao_open-pressed_body_41" gradientUnits="userSpaceOnUse" cx="40" cy="40" r="7" fx="37.62" fy="37.48">
-      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.866"/>
-      <stop offset="38%" stop-color="#00e832" stop-opacity="0.811"/>
-      <stop offset="76%" stop-color="#00380e" stop-opacity="0.848"/>
-      <stop offset="100%" stop-color="#00380e" stop-opacity="0.920"/>
-    </radialGradient>
-    <linearGradient id="ao_open-pressed_depth_42" gradientUnits="userSpaceOnUse" x1="40" y1="38.25" x2="40" y2="47">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
-    </linearGradient>
-    <radialGradient id="ao_open-pressed_caustic_43" gradientUnits="userSpaceOnUse" cx="41.4" cy="42.38" r="4.48">
-      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
-      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="ao_open-pressed_rim_44" gradientUnits="userSpaceOnUse" x1="40" y1="33" x2="40" y2="47">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.780"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.094"/>
-      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.203"/>
-      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.450"/>
-    </linearGradient>
-    <linearGradient id="ao_open-pressed_gloss_45" gradientUnits="userSpaceOnUse" x1="38.95" y1="33.56" x2="40.7" y2="39.44">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.202"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-  </defs>
   <g id="remove-normal">
-    <rect x="0" y="16" width="16" height="16" fill="none" />
-    <circle cx="8" cy="24" r="7" fill="url(#ao_remove-normal_body_1)"/>
-    <circle cx="8" cy="24" r="7" fill="url(#ao_remove-normal_depth_2)"/>
-    <circle cx="9.26" cy="25.96" r="4.06" fill="url(#ao_remove-normal_caustic_3)"/>
-    <path d="M 8,17 A 7,7 0 1,0 8,31 A 7,7 0 1,0 8,17 Z M 8,17.63 A 6.37,6.37 0 1,1 8,30.37 A 6.37,6.37 0 1,1 8,17.63 Z" fill="url(#ao_remove-normal_rim_4)" fill-rule="evenodd"/>
-    <ellipse cx="7.02" cy="20.92" rx="3.78" ry="2.38" transform="rotate(-18 7.02 20.92)" fill="url(#ao_remove-normal_gloss_5)"/>
-    <ellipse cx="5.62" cy="20.78" rx="1.19" ry="0.77" transform="rotate(-28 5.62 20.78)" fill="#ffffff" fill-opacity="0.560"/>
-    <rect x="4" y="23" width="8" height="2" fill="#ffffff" />
+    <rect x="0" y="16" width="16" height="16" fill="none"/>
+    <circle cx="8" cy="24" r="7" fill="#000000" fill-opacity="0.1"/>
+    <rect x="4" y="23" width="8" height="2" fill="#ffffff"/>
   </g>
   <g id="add-normal">
-    <rect x="0" y="0" width="16" height="16" fill="none" />
-    <circle cx="8" cy="8" r="7" fill="url(#ao_add-normal_body_6)"/>
-    <circle cx="8" cy="8" r="7" fill="url(#ao_add-normal_depth_7)"/>
-    <circle cx="9.26" cy="9.96" r="4.06" fill="url(#ao_add-normal_caustic_8)"/>
-    <path d="M 8,1 A 7,7 0 1,0 8,15 A 7,7 0 1,0 8,1 Z M 8,1.63 A 6.37,6.37 0 1,1 8,14.37 A 6.37,6.37 0 1,1 8,1.63 Z" fill="url(#ao_add-normal_rim_9)" fill-rule="evenodd"/>
-    <ellipse cx="7.02" cy="4.92" rx="3.78" ry="2.38" transform="rotate(-18 7.02 4.92)" fill="url(#ao_add-normal_gloss_10)"/>
-    <ellipse cx="5.62" cy="4.78" rx="1.19" ry="0.77" transform="rotate(-28 5.62 4.78)" fill="#ffffff" fill-opacity="0.560"/>
-    <rect x="7" y="4" width="2" height="8" fill="#ffffff" />
-    <rect x="4" y="7" width="8" height="2" fill="#ffffff" />
+    <rect x="0" y="0" width="16" height="16" fill="none"/>
+    <circle cx="8" cy="8" r="7" fill="#000000" fill-opacity="0.1"/>
+    <rect x="7" y="4" width="2" height="8" fill="#ffffff"/>
+    <rect x="4" y="7" width="8" height="2" fill="#ffffff"/>
   </g>
   <g id="open-normal">
-    <rect x="0" y="32" width="16" height="16" fill="none" />
-    <circle cx="8" cy="40" r="7" fill="url(#ao_open-normal_body_11)"/>
-    <circle cx="8" cy="40" r="7" fill="url(#ao_open-normal_depth_12)"/>
-    <circle cx="9.26" cy="41.96" r="4.06" fill="url(#ao_open-normal_caustic_13)"/>
-    <path d="M 8,33 A 7,7 0 1,0 8,47 A 7,7 0 1,0 8,33 Z M 8,33.63 A 6.37,6.37 0 1,1 8,46.37 A 6.37,6.37 0 1,1 8,33.63 Z" fill="url(#ao_open-normal_rim_14)" fill-rule="evenodd"/>
-    <ellipse cx="7.02" cy="36.92" rx="3.78" ry="2.38" transform="rotate(-18 7.02 36.92)" fill="url(#ao_open-normal_gloss_15)"/>
-    <ellipse cx="5.62" cy="36.78" rx="1.19" ry="0.77" transform="rotate(-28 5.62 36.78)" fill="#ffffff" fill-opacity="0.560"/>
-    <path d="M 8,37 L 10,40 L 12,42 H 4 L 6,40 Z" fill="#ffffff" />
+    <rect x="0" y="32" width="16" height="16" fill="none"/>
+    <circle cx="8" cy="40" r="7" fill="#000000" fill-opacity="0.1"/>
+    <path d="M 8,37 L 10,40 L 12,42 H 4 L 6,40 Z" fill="#ffffff"/>
   </g>
   <g id="remove-hover">
-    <rect x="16" y="16" width="16" height="16" fill="none" />
-    <circle cx="24" cy="24" r="7" fill="url(#ao_remove-hover_body_16)"/>
-    <circle cx="24" cy="24" r="7" fill="url(#ao_remove-hover_depth_17)"/>
-    <circle cx="25.26" cy="25.96" r="4.06" fill="url(#ao_remove-hover_caustic_18)"/>
-    <path d="M 24,17 A 7,7 0 1,0 24,31 A 7,7 0 1,0 24,17 Z M 24,17.63 A 6.37,6.37 0 1,1 24,30.37 A 6.37,6.37 0 1,1 24,17.63 Z" fill="url(#ao_remove-hover_rim_19)" fill-rule="evenodd"/>
-    <ellipse cx="23.02" cy="20.92" rx="3.78" ry="2.38" transform="rotate(-18 23.02 20.92)" fill="url(#ao_remove-hover_gloss_20)"/>
-    <ellipse cx="21.62" cy="20.78" rx="1.19" ry="0.77" transform="rotate(-28 21.62 20.78)" fill="#ffffff" fill-opacity="0.950"/>
-    <rect x="20" y="23" width="8" height="2" fill="#ffffff" />
+    <rect x="16" y="16" width="16" height="16" fill="none"/>
+    <circle cx="24" cy="24" r="7" fill="#00ff00"/>
+    <rect x="20" y="23" width="8" height="2" fill="#ffffff"/>
   </g>
   <g id="add-hover">
-    <rect x="16" y="0" width="16" height="16" fill="none" />
-    <circle cx="24" cy="8" r="7" fill="url(#ao_add-hover_body_21)"/>
-    <circle cx="24" cy="8" r="7" fill="url(#ao_add-hover_depth_22)"/>
-    <circle cx="25.26" cy="9.96" r="4.06" fill="url(#ao_add-hover_caustic_23)"/>
-    <path d="M 24,1 A 7,7 0 1,0 24,15 A 7,7 0 1,0 24,1 Z M 24,1.63 A 6.37,6.37 0 1,1 24,14.37 A 6.37,6.37 0 1,1 24,1.63 Z" fill="url(#ao_add-hover_rim_24)" fill-rule="evenodd"/>
-    <ellipse cx="23.02" cy="4.92" rx="3.78" ry="2.38" transform="rotate(-18 23.02 4.92)" fill="url(#ao_add-hover_gloss_25)"/>
-    <ellipse cx="21.62" cy="4.78" rx="1.19" ry="0.77" transform="rotate(-28 21.62 4.78)" fill="#ffffff" fill-opacity="0.950"/>
-    <rect x="23" y="4" width="2" height="8" fill="#ffffff" />
-    <rect x="20" y="7" width="8" height="2" fill="#ffffff" />
+    <rect x="16" y="0" width="16" height="16" fill="none"/>
+    <circle cx="24" cy="8" r="7" fill="#00ff00"/>
+    <rect x="23" y="4" width="2" height="8" fill="#ffffff"/>
+    <rect x="20" y="7" width="8" height="2" fill="#ffffff"/>
   </g>
   <g id="open-hover">
-    <rect x="16" y="32" width="16" height="16" fill="none" />
-    <circle cx="24" cy="40" r="7" fill="url(#ao_open-hover_body_26)"/>
-    <circle cx="24" cy="40" r="7" fill="url(#ao_open-hover_depth_27)"/>
-    <circle cx="25.26" cy="41.96" r="4.06" fill="url(#ao_open-hover_caustic_28)"/>
-    <path d="M 24,33 A 7,7 0 1,0 24,47 A 7,7 0 1,0 24,33 Z M 24,33.63 A 6.37,6.37 0 1,1 24,46.37 A 6.37,6.37 0 1,1 24,33.63 Z" fill="url(#ao_open-hover_rim_29)" fill-rule="evenodd"/>
-    <ellipse cx="23.02" cy="36.92" rx="3.78" ry="2.38" transform="rotate(-18 23.02 36.92)" fill="url(#ao_open-hover_gloss_30)"/>
-    <ellipse cx="21.62" cy="36.78" rx="1.19" ry="0.77" transform="rotate(-28 21.62 36.78)" fill="#ffffff" fill-opacity="0.950"/>
-    <path d="M 24,37 L 26,40 L 28,42 H 20 L 22,40 Z" fill="#ffffff" />
+    <rect x="16" y="32" width="16" height="16" fill="none"/>
+    <circle cx="24" cy="40" r="7" fill="#00ff00"/>
+    <path d="M 24,37 L 26,40 L 28,42 H 20 L 22,40 Z" fill="#ffffff"/>
   </g>
   <g id="remove-pressed">
-    <rect x="32" y="16" width="16" height="16" fill="none" />
-    <circle cx="40" cy="24" r="7" fill="url(#ao_remove-pressed_body_31)"/>
-    <circle cx="40" cy="24" r="7" fill="url(#ao_remove-pressed_depth_32)"/>
-    <circle cx="41.26" cy="25.96" r="4.06" fill="url(#ao_remove-pressed_caustic_33)"/>
-    <path d="M 40,17 A 7,7 0 1,0 40,31 A 7,7 0 1,0 40,17 Z M 40,17.63 A 6.37,6.37 0 1,1 40,30.37 A 6.37,6.37 0 1,1 40,17.63 Z" fill="url(#ao_remove-pressed_rim_34)" fill-rule="evenodd"/>
-    <ellipse cx="39.02" cy="20.92" rx="3.78" ry="2.38" transform="rotate(-18 39.02 20.92)" fill="url(#ao_remove-pressed_gloss_35)"/>
-    <ellipse cx="37.62" cy="20.78" rx="1.19" ry="0.77" transform="rotate(-28 37.62 20.78)" fill="#ffffff" fill-opacity="0.800"/>
-    <rect x="36" y="23" width="8" height="2" fill="#ffffff" />
+    <rect x="32" y="16" width="16" height="16" fill="none"/>
+    <circle cx="40" cy="24" r="7" fill="#00ff00"/>
+    <rect x="36" y="23" width="8" height="2" fill="#ffffff"/>
   </g>
   <g id="add-pressed">
-    <rect x="32" y="0" width="16" height="16" fill="none" />
-    <circle cx="40" cy="8" r="7" fill="url(#ao_add-pressed_body_36)"/>
-    <circle cx="40" cy="8" r="7" fill="url(#ao_add-pressed_depth_37)"/>
-    <circle cx="41.26" cy="9.96" r="4.06" fill="url(#ao_add-pressed_caustic_38)"/>
-    <path d="M 40,1 A 7,7 0 1,0 40,15 A 7,7 0 1,0 40,1 Z M 40,1.63 A 6.37,6.37 0 1,1 40,14.37 A 6.37,6.37 0 1,1 40,1.63 Z" fill="url(#ao_add-pressed_rim_39)" fill-rule="evenodd"/>
-    <ellipse cx="39.02" cy="4.92" rx="3.78" ry="2.38" transform="rotate(-18 39.02 4.92)" fill="url(#ao_add-pressed_gloss_40)"/>
-    <ellipse cx="37.62" cy="4.78" rx="1.19" ry="0.77" transform="rotate(-28 37.62 4.78)" fill="#ffffff" fill-opacity="0.800"/>
-    <rect x="39" y="4" width="2" height="8" fill="#ffffff" />
-    <rect x="36" y="7" width="8" height="2" fill="#ffffff" />
+    <rect x="32" y="0" width="16" height="16" fill="none"/>
+    <circle cx="40" cy="8" r="7" fill="#00ff00"/>
+    <rect x="39" y="4" width="2" height="8" fill="#ffffff"/>
+    <rect x="36" y="7" width="8" height="2" fill="#ffffff"/>
   </g>
   <g id="open-pressed">
-    <rect x="32" y="32" width="16" height="16" fill="none" />
-    <circle cx="40" cy="40" r="7" fill="url(#ao_open-pressed_body_41)"/>
-    <circle cx="40" cy="40" r="7" fill="url(#ao_open-pressed_depth_42)"/>
-    <circle cx="41.26" cy="41.96" r="4.06" fill="url(#ao_open-pressed_caustic_43)"/>
-    <path d="M 40,33 A 7,7 0 1,0 40,47 A 7,7 0 1,0 40,33 Z M 40,33.63 A 6.37,6.37 0 1,1 40,46.37 A 6.37,6.37 0 1,1 40,33.63 Z" fill="url(#ao_open-pressed_rim_44)" fill-rule="evenodd"/>
-    <ellipse cx="39.02" cy="36.92" rx="3.78" ry="2.38" transform="rotate(-18 39.02 36.92)" fill="url(#ao_open-pressed_gloss_45)"/>
-    <ellipse cx="37.62" cy="36.78" rx="1.19" ry="0.77" transform="rotate(-28 37.62 36.78)" fill="#ffffff" fill-opacity="0.800"/>
-    <path d="M 40,37 L 42,40 L 44,42 H 36 L 38,40 Z" fill="#ffffff" />
+    <rect x="32" y="32" width="16" height="16" fill="none"/>
+    <circle cx="40" cy="40" r="7" fill="#00ff00"/>
+    <path d="M 40,37 L 42,40 L 44,42 H 36 L 38,40 Z" fill="#ffffff"/>
   </g>
 </svg>

@@ -1,137 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="136" height="136" viewBox="0 0 136 136">
-  <defs>
-    <radialGradient id="bw_s1_body_1" gradientUnits="userSpaceOnUse" cx="-143" cy="68" r="5.5" fx="-144.87" fy="66.02">
-      <stop offset="0%" stop-color="#ff9e9e" stop-opacity="0.902"/>
-      <stop offset="38%" stop-color="#ff1e1e" stop-opacity="0.846"/>
-      <stop offset="76%" stop-color="#4a0006" stop-opacity="0.884"/>
-      <stop offset="100%" stop-color="#4a0006" stop-opacity="0.959"/>
-    </radialGradient>
-    <linearGradient id="bw_s1_depth_2" gradientUnits="userSpaceOnUse" x1="-143" y1="66.625" x2="-143" y2="73.5">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
-    </linearGradient>
-    <radialGradient id="bw_s1_caustic_3" gradientUnits="userSpaceOnUse" cx="-141.9" cy="69.87" r="3.52">
-      <stop offset="0%" stop-color="#ff7a66" stop-opacity="0.620"/>
-      <stop offset="55%" stop-color="#ff1e1e" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#ff1e1e" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="bw_s1_rim_4" gradientUnits="userSpaceOnUse" x1="-143" y1="62.5" x2="-143" y2="73.5">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
-      <stop offset="75%" stop-color="#ff6666" stop-opacity="0.162"/>
-      <stop offset="100%" stop-color="#ff6666" stop-opacity="0.360"/>
-    </linearGradient>
-    <linearGradient id="bw_s1_gloss_5" gradientUnits="userSpaceOnUse" x1="-143.825" y1="62.94" x2="-142.45" y2="67.56">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <radialGradient id="bw_s2_body_6" gradientUnits="userSpaceOnUse" cx="-92" cy="68" r="8.5" fx="-94.89" fy="64.94">
-      <stop offset="0%" stop-color="#ff9e9e" stop-opacity="0.902"/>
-      <stop offset="38%" stop-color="#ff1e1e" stop-opacity="0.846"/>
-      <stop offset="76%" stop-color="#4a0006" stop-opacity="0.884"/>
-      <stop offset="100%" stop-color="#4a0006" stop-opacity="0.959"/>
-    </radialGradient>
-    <linearGradient id="bw_s2_depth_7" gradientUnits="userSpaceOnUse" x1="-92" y1="65.875" x2="-92" y2="76.5">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
-    </linearGradient>
-    <radialGradient id="bw_s2_caustic_8" gradientUnits="userSpaceOnUse" cx="-90.3" cy="70.89" r="5.44">
-      <stop offset="0%" stop-color="#ff7a66" stop-opacity="0.620"/>
-      <stop offset="55%" stop-color="#ff1e1e" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#ff1e1e" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="bw_s2_rim_9" gradientUnits="userSpaceOnUse" x1="-92" y1="59.5" x2="-92" y2="76.5">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
-      <stop offset="75%" stop-color="#ff6666" stop-opacity="0.162"/>
-      <stop offset="100%" stop-color="#ff6666" stop-opacity="0.360"/>
-    </linearGradient>
-    <linearGradient id="bw_s2_gloss_10" gradientUnits="userSpaceOnUse" x1="-93.275" y1="60.18" x2="-91.15" y2="67.32">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <radialGradient id="bw_s3_body_11" gradientUnits="userSpaceOnUse" cx="-41" cy="68" r="4.5" fx="-42.53" fy="66.38">
-      <stop offset="0%" stop-color="#ff9e9e" stop-opacity="0.902"/>
-      <stop offset="38%" stop-color="#ff1e1e" stop-opacity="0.846"/>
-      <stop offset="76%" stop-color="#4a0006" stop-opacity="0.884"/>
-      <stop offset="100%" stop-color="#4a0006" stop-opacity="0.959"/>
-    </radialGradient>
-    <linearGradient id="bw_s3_depth_12" gradientUnits="userSpaceOnUse" x1="-41" y1="66.875" x2="-41" y2="72.5">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
-      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
-    </linearGradient>
-    <radialGradient id="bw_s3_caustic_13" gradientUnits="userSpaceOnUse" cx="-40.1" cy="69.53" r="2.88">
-      <stop offset="0%" stop-color="#ff7a66" stop-opacity="0.620"/>
-      <stop offset="55%" stop-color="#ff1e1e" stop-opacity="0.240"/>
-      <stop offset="100%" stop-color="#ff1e1e" stop-opacity="0.000"/>
-    </radialGradient>
-    <linearGradient id="bw_s3_rim_14" gradientUnits="userSpaceOnUse" x1="-41" y1="63.5" x2="-41" y2="72.5">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
-      <stop offset="75%" stop-color="#ff6666" stop-opacity="0.162"/>
-      <stop offset="100%" stop-color="#ff6666" stop-opacity="0.360"/>
-    </linearGradient>
-    <linearGradient id="bw_s3_gloss_15" gradientUnits="userSpaceOnUse" x1="-41.675" y1="63.86" x2="-40.55" y2="67.64">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
-    </linearGradient>
-    <linearGradient id="bw_busywidget_16" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="136" y2="136">
-      <stop offset="0%" stop-color="#e0ffec" stop-opacity="0.960"/>
-      <stop offset="35%" stop-color="#00ff44" stop-opacity="0.900"/>
-      <stop offset="75%" stop-color="#009924" stop-opacity="0.850"/>
-      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.450"/>
-    </linearGradient>
-    <linearGradient id="bw_22-22-busywidget_17" gradientUnits="userSpaceOnUse" x1="196" y1="114" x2="218" y2="136">
-      <stop offset="0%" stop-color="#e0ffec" stop-opacity="0.960"/>
-      <stop offset="35%" stop-color="#00ff44" stop-opacity="0.900"/>
-      <stop offset="75%" stop-color="#009924" stop-opacity="0.850"/>
-      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.450"/>
-    </linearGradient>
-    <linearGradient id="bw_16-16-busywidget_18" gradientUnits="userSpaceOnUse" x1="223" y1="120" x2="239" y2="136">
-      <stop offset="0%" stop-color="#e0ffec" stop-opacity="0.960"/>
-      <stop offset="35%" stop-color="#00ff44" stop-opacity="0.900"/>
-      <stop offset="75%" stop-color="#009924" stop-opacity="0.850"/>
-      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.450"/>
-    </linearGradient>
-  </defs>
-  <rect id="hint-rotation-angle" x="0" y="136" width="14" height="14" fill="#ff0000" />
   <g id="stopped">
     <rect x="-160" y="0" width="136" height="136" fill="none"/>
-    <circle cx="-143" cy="68" r="5.5" fill="url(#bw_s1_body_1)"/>
-    <circle cx="-143" cy="68" r="5.5" fill="url(#bw_s1_depth_2)"/>
-    <circle cx="-142.01" cy="69.54" r="3.19" fill="url(#bw_s1_caustic_3)"/>
-    <path d="M -143,62.5 A 5.5,5.5 0 1,0 -143,73.5 A 5.5,5.5 0 1,0 -143,62.5 Z M -143,63.05 A 4.95,4.95 0 1,1 -143,72.95 A 4.95,4.95 0 1,1 -143,63.05 Z" fill="url(#bw_s1_rim_4)" fill-rule="evenodd"/>
-    <ellipse cx="-143.77" cy="65.58" rx="2.97" ry="1.87" transform="rotate(-18 -143.77 65.58)" fill="url(#bw_s1_gloss_5)"/>
-    <ellipse cx="-144.87" cy="65.47" rx="0.935" ry="0.605" transform="rotate(-28 -144.87 65.47)" fill="#ffffff" fill-opacity="0.880"/>
-    <circle cx="-92" cy="68" r="8.5" fill="url(#bw_s2_body_6)"/>
-    <circle cx="-92" cy="68" r="8.5" fill="url(#bw_s2_depth_7)"/>
-    <circle cx="-90.47" cy="70.38" r="4.93" fill="url(#bw_s2_caustic_8)"/>
-    <path d="M -92,59.5 A 8.5,8.5 0 1,0 -92,76.5 A 8.5,8.5 0 1,0 -92,59.5 Z M -92,60.265 A 7.735,7.735 0 1,1 -92,75.735 A 7.735,7.735 0 1,1 -92,60.265 Z" fill="url(#bw_s2_rim_9)" fill-rule="evenodd"/>
-    <ellipse cx="-93.19" cy="64.26" rx="4.59" ry="2.89" transform="rotate(-18 -93.19 64.26)" fill="url(#bw_s2_gloss_10)"/>
-    <ellipse cx="-94.89" cy="64.09" rx="1.445" ry="0.935" transform="rotate(-28 -94.89 64.09)" fill="#ffffff" fill-opacity="0.880"/>
-    <circle cx="-41" cy="68" r="4.5" fill="url(#bw_s3_body_11)"/>
-    <circle cx="-41" cy="68" r="4.5" fill="url(#bw_s3_depth_12)"/>
-    <circle cx="-40.19" cy="69.26" r="2.61" fill="url(#bw_s3_caustic_13)"/>
-    <path d="M -41,63.5 A 4.5,4.5 0 1,0 -41,72.5 A 4.5,4.5 0 1,0 -41,63.5 Z M -41,64.05 A 3.95,3.95 0 1,1 -41,71.95 A 3.95,3.95 0 1,1 -41,64.05 Z" fill="url(#bw_s3_rim_14)" fill-rule="evenodd"/>
-    <ellipse cx="-41.63" cy="66.02" rx="2.43" ry="1.53" transform="rotate(-18 -41.63 66.02)" fill="url(#bw_s3_gloss_15)"/>
-    <ellipse cx="-42.53" cy="65.93" rx="0.765" ry="0.495" transform="rotate(-28 -42.53 65.93)" fill="#ffffff" fill-opacity="0.880"/>
+    <circle cx="-143" cy="68" r="5" fill="#ff0000" fill-opacity="0.9"/>
+    <circle cx="-41" cy="68" r="4" fill="#ff0000" fill-opacity="0.9"/>
+    <circle cx="-92" cy="68" r="8" fill="#ff0000" fill-opacity="0.9"/>
   </g>
+  <rect id="hint-rotation-angle" x="0" y="136" width="14" height="14" fill="#ff0000"/>
   <g id="busywidget">
-    <rect x="0" y="0" width="136" height="136" fill="none" />
-    <path d="M 68,7 A 61,61 0 0,0 7,68 A 61,61 0 0,0 60,128 A 61,61 0 0,0 63,129 A 61,61 0 0,0 65,129 A 61,61 0 0,0 68,129 A 61,61 0 0,0 73,129 C 86,127 99,122 108,112 C 118,102 124,87 124,73 C 124,67 123,62 122,56 A 55,55 0 0,1 123,68 A 55,55 0 0,1 68,123 A 55,55 0 0,1 13,68 A 55,55 0 0,1 15,52 A 55,55 0 0,1 68,13 H 69 A 2,2 0 0,0 71,11 V 9 A 2,2 0 0,0 69,7 Z" fill="url(#bw_busywidget_16)"/>
+    <rect x="0" y="0" width="136" height="136" fill="none"/>
+    <path d="M 68,7 A 61,61 0 0,0 7,68 A 61,61 0 0,0 60,128 A 61,61 0 0,0 63,129 A 61,61 0 0,0 65,129 A 61,61 0 0,0 68,129 A 61,61 0 0,0 73,129 C 86,127 99,122 108,112 C 118,102 124,87 124,73 C 124,67 123,62 122,56 A 55,55 0 0,1 123,68 A 55,55 0 0,1 68,123 A 55,55 0 0,1 13,68 A 55,55 0 0,1 15,52 A 55,55 0 0,1 68,13 H 69 A 2,2 0 0,0 71,11 V 9 A 2,2 0 0,0 69,7 Z" fill="#00ff00"/>
   </g>
   <g id="22-22-busywidget">
-    <rect x="196" y="114" width="22" height="22" fill="none" />
-    <path d="M 207,115 A 10,10 0 0,0 197,125 A 9,10 0 0,0 206,135 H 208 C 210,135 212,134 213,132 C 216,129 216,127 215,123 C 216,128 212,133 207,133 A 8,8 0 0,1 199,125 A 8,8 0 0,1 207,117 Z" fill="url(#bw_22-22-busywidget_17)"/>
+    <rect x="196" y="114" width="22" height="22" fill="none"/>
+    <path d="M 207,115 A 10,10 0 0,0 197,125 A 9,10 0 0,0 206,135 H 208 C 210,135 212,134 213,132 C 216,129 216,127 215,123 C 216,128 212,133 207,133 A 8,8 0 0,1 199,125 A 8,8 0 0,1 207,117 Z" fill="#00ff00"/>
   </g>
   <g id="16-16-busywidget">
-    <rect x="223" y="120" width="16" height="16" fill="none" />
-    <path d="M 231,121 A 7,7 0 0,0 224,128 A 6,7 0 0,0 230,135 H 232 C 233,135 234,134 235,133 C 237,131 237,129 236,127 C 237,130 235,134 231,134 A 6,6 0 0,1 225,128 A 6,6 0 0,1 231,122 Z" fill="url(#bw_16-16-busywidget_18)"/>
+    <rect x="223" y="120" width="16" height="16" fill="none"/>
+    <path d="M 231,121 A 7,7 0 0,0 224,128 A 6,7 0 0,0 230,135 H 232 C 233,135 234,134 235,133 C 237,131 237,129 236,127 C 237,130 235,134 231,134 A 6,6 0 0,1 225,128 A 6,6 0 0,1 231,122 Z" fill="#00ff00"/>
   </g>
 </svg>

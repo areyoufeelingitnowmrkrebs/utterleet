@@ -1,27 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
   <defs>
     <linearGradient id="plot_sbg_1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600">
-      <stop offset="0%" stop-color="#050b07" stop-opacity="0.202"/>
-      <stop offset="50%" stop-color="#050b07" stop-opacity="0.180"/>
+      <stop offset="0%" stop-color="#050b07" stop-opacity="0.198"/>
+      <stop offset="35%" stop-color="#050b07" stop-opacity="0.173"/>
+      <stop offset="70%" stop-color="#050b07" stop-opacity="0.180"/>
       <stop offset="100%" stop-color="#050b07" stop-opacity="0.212"/>
     </linearGradient>
-    <linearGradient id="plot_sg_2" gradientUnits="userSpaceOnUse" x1="0" y1="2.2" x2="0" y2="264">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.270"/>
-      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.070"/>
+    <linearGradient id="plot_sg_2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.160"/>
+      <stop offset="18%" stop-color="#ffffff" stop-opacity="0.093"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.028"/>
+      <stop offset="75%" stop-color="#ffffff" stop-opacity="0.000"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
     </linearGradient>
-    <linearGradient id="plot_sc_3" gradientUnits="userSpaceOnUse" x1="0" y1="597.8" x2="0" y2="372">
-      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.154"/>
+    <radialGradient id="plot_sd_3" gradientUnits="userSpaceOnUse" cx="360" cy="156" r="416">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.093"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.031"/>
+      <stop offset="82%" stop-color="#ffffff" stop-opacity="0.006"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="plot_sc_4" gradientUnits="userSpaceOnUse" x1="0" y1="600" x2="0" y2="0">
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.072"/>
+      <stop offset="22%" stop-color="#00ff44" stop-opacity="0.028"/>
+      <stop offset="52%" stop-color="#00ff44" stop-opacity="0.000"/>
       <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
     </linearGradient>
-    <linearGradient id="plot_srim_4" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.400"/>
-      <stop offset="45%" stop-color="#b8ffd0" stop-opacity="0.140"/>
-      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.280"/>
-    </linearGradient>
+    <radialGradient id="plot_sfr_5" gradientUnits="userSpaceOnUse" cx="400" cy="300" r="576">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="64%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="84%" stop-color="#b8ffd0" stop-opacity="0.055"/>
+      <stop offset="96%" stop-color="#ffffff" stop-opacity="0.144"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.063"/>
+    </radialGradient>
   </defs>
   <rect x="0" y="0" width="800" height="600" rx="0" fill="url(#plot_sbg_1)"/>
-  <rect x="2.2" y="2.2" width="795.6" height="252" rx="0" fill="url(#plot_sg_2)"/>
-  <rect x="2.2" y="372" width="795.6" height="225.8" rx="0" fill="url(#plot_sc_3)"/>
-  <path d="M 0,0 H 800 V 600 H 0 Z M 2.2,2.2 H 797.8 V 597.8 H 2.2 Z" fill="url(#plot_srim_4)" fill-rule="evenodd"/>
+  <rect x="0" y="0" width="800" height="600" rx="0" fill="url(#plot_sg_2)"/>
+  <rect x="0" y="0" width="800" height="600" rx="0" fill="url(#plot_sd_3)"/>
+  <rect x="0" y="0" width="800" height="600" rx="0" fill="url(#plot_sc_4)"/>
+  <rect x="0" y="0" width="800" height="600" rx="0" fill="url(#plot_sfr_5)"/>
 </svg>
