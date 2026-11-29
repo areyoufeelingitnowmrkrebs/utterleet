@@ -1,34 +1,212 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="514" height="514" viewBox="0 0 514 514">
+  <defs>
+    <linearGradient id="nt_black-notes_sbg_1" gradientUnits="userSpaceOnUse" x1="7" y1="1" x2="7" y2="501">
+      <stop offset="0%" stop-color="#050b07" stop-opacity="0.269"/>
+      <stop offset="50%" stop-color="#050b07" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#050b07" stop-opacity="0.283"/>
+    </linearGradient>
+    <linearGradient id="nt_black-notes_sg_2" gradientUnits="userSpaceOnUse" x1="7" y1="3.2" x2="7" y2="221">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.270"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.070"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_black-notes_sc_3" gradientUnits="userSpaceOnUse" x1="7" y1="498.8" x2="7" y2="311">
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.154"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_black-notes_srim_4" gradientUnits="userSpaceOnUse" x1="7" y1="1" x2="7" y2="501">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.400"/>
+      <stop offset="45%" stop-color="#b8ffd0" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.280"/>
+    </linearGradient>
+    <linearGradient id="nt_white-notes_sbg_5" gradientUnits="userSpaceOnUse" x1="521" y1="1" x2="521" y2="501">
+      <stop offset="0%" stop-color="#e8f0ec" stop-opacity="0.963"/>
+      <stop offset="50%" stop-color="#e8f0ec" stop-opacity="0.860"/>
+      <stop offset="100%" stop-color="#e8f0ec" stop-opacity="1.000"/>
+    </linearGradient>
+    <linearGradient id="nt_white-notes_sg_6" gradientUnits="userSpaceOnUse" x1="521" y1="3.2" x2="521" y2="221">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.324"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.084"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_white-notes_sc_7" gradientUnits="userSpaceOnUse" x1="521" y1="498.8" x2="521" y2="311">
+      <stop offset="0%" stop-color="#d8ffe8" stop-opacity="0.168"/>
+      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_white-notes_srim_8" gradientUnits="userSpaceOnUse" x1="521" y1="1" x2="521" y2="501">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.580"/>
+      <stop offset="45%" stop-color="#d8ffe8" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="nt_yellow-notes_sbg_9" gradientUnits="userSpaceOnUse" x1="1035" y1="1" x2="1035" y2="501">
+      <stop offset="0%" stop-color="#ffe633" stop-opacity="0.918"/>
+      <stop offset="50%" stop-color="#ffe633" stop-opacity="0.820"/>
+      <stop offset="100%" stop-color="#ffe633" stop-opacity="0.968"/>
+    </linearGradient>
+    <linearGradient id="nt_yellow-notes_sg_10" gradientUnits="userSpaceOnUse" x1="1035" y1="3.2" x2="1035" y2="221">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.378"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.098"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_yellow-notes_sc_11" gradientUnits="userSpaceOnUse" x1="1035" y1="498.8" x2="1035" y2="311">
+      <stop offset="0%" stop-color="#ffd080" stop-opacity="0.252"/>
+      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_yellow-notes_srim_12" gradientUnits="userSpaceOnUse" x1="1035" y1="1" x2="1035" y2="501">
+      <stop offset="0%" stop-color="#fff0cc" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffb84d" stop-opacity="0.340"/>
+      <stop offset="100%" stop-color="#ff8000" stop-opacity="0.560"/>
+    </linearGradient>
+    <linearGradient id="nt_red-notes_sbg_13" gradientUnits="userSpaceOnUse" x1="1549" y1="1" x2="1549" y2="501">
+      <stop offset="0%" stop-color="#ff2638" stop-opacity="0.896"/>
+      <stop offset="50%" stop-color="#ff2638" stop-opacity="0.800"/>
+      <stop offset="100%" stop-color="#ff2638" stop-opacity="0.944"/>
+    </linearGradient>
+    <linearGradient id="nt_red-notes_sg_14" gradientUnits="userSpaceOnUse" x1="1549" y1="3.2" x2="1549" y2="221">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.378"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.098"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_red-notes_sc_15" gradientUnits="userSpaceOnUse" x1="1549" y1="498.8" x2="1549" y2="311">
+      <stop offset="0%" stop-color="#ffd080" stop-opacity="0.252"/>
+      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_red-notes_srim_16" gradientUnits="userSpaceOnUse" x1="1549" y1="1" x2="1549" y2="501">
+      <stop offset="0%" stop-color="#fff0cc" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffb84d" stop-opacity="0.340"/>
+      <stop offset="100%" stop-color="#ff8000" stop-opacity="0.560"/>
+    </linearGradient>
+    <linearGradient id="nt_orange-notes_sbg_17" gradientUnits="userSpaceOnUse" x1="2063" y1="1" x2="2063" y2="501">
+      <stop offset="0%" stop-color="#ff8000" stop-opacity="0.918"/>
+      <stop offset="50%" stop-color="#ff8000" stop-opacity="0.820"/>
+      <stop offset="100%" stop-color="#ff8000" stop-opacity="0.968"/>
+    </linearGradient>
+    <linearGradient id="nt_orange-notes_sg_18" gradientUnits="userSpaceOnUse" x1="2063" y1="3.2" x2="2063" y2="221">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.378"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.098"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_orange-notes_sc_19" gradientUnits="userSpaceOnUse" x1="2063" y1="498.8" x2="2063" y2="311">
+      <stop offset="0%" stop-color="#ffd080" stop-opacity="0.252"/>
+      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_orange-notes_srim_20" gradientUnits="userSpaceOnUse" x1="2063" y1="1" x2="2063" y2="501">
+      <stop offset="0%" stop-color="#fff0cc" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffb84d" stop-opacity="0.340"/>
+      <stop offset="100%" stop-color="#ff8000" stop-opacity="0.560"/>
+    </linearGradient>
+    <linearGradient id="nt_green-notes_sbg_21" gradientUnits="userSpaceOnUse" x1="2577" y1="1" x2="2577" y2="501">
+      <stop offset="0%" stop-color="#00e639" stop-opacity="0.896"/>
+      <stop offset="50%" stop-color="#00e639" stop-opacity="0.800"/>
+      <stop offset="100%" stop-color="#00e639" stop-opacity="0.944"/>
+    </linearGradient>
+    <linearGradient id="nt_green-notes_sg_22" gradientUnits="userSpaceOnUse" x1="2577" y1="3.2" x2="2577" y2="221">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.513"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.133"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_green-notes_sc_23" gradientUnits="userSpaceOnUse" x1="2577" y1="498.8" x2="2577" y2="311">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.308"/>
+      <stop offset="100%" stop-color="#b8ffcc" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_green-notes_srim_24" gradientUnits="userSpaceOnUse" x1="2577" y1="1" x2="2577" y2="501">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.780"/>
+      <stop offset="45%" stop-color="#a8ffc4" stop-opacity="0.360"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.600"/>
+    </linearGradient>
+    <linearGradient id="nt_blue-notes_sbg_25" gradientUnits="userSpaceOnUse" x1="3091" y1="1" x2="3091" y2="501">
+      <stop offset="0%" stop-color="#0080ff" stop-opacity="0.896"/>
+      <stop offset="50%" stop-color="#0080ff" stop-opacity="0.800"/>
+      <stop offset="100%" stop-color="#0080ff" stop-opacity="0.944"/>
+    </linearGradient>
+    <linearGradient id="nt_blue-notes_sg_26" gradientUnits="userSpaceOnUse" x1="3091" y1="3.2" x2="3091" y2="221">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.405"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.105"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_blue-notes_sc_27" gradientUnits="userSpaceOnUse" x1="3091" y1="498.8" x2="3091" y2="311">
+      <stop offset="0%" stop-color="#80ffaa" stop-opacity="0.252"/>
+      <stop offset="100%" stop-color="#80ffaa" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_blue-notes_srim_28" gradientUnits="userSpaceOnUse" x1="3091" y1="1" x2="3091" y2="501">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.660"/>
+      <stop offset="45%" stop-color="#88ffb0" stop-opacity="0.280"/>
+      <stop offset="100%" stop-color="#00ff55" stop-opacity="0.520"/>
+    </linearGradient>
+    <linearGradient id="nt_pink-notes_sbg_29" gradientUnits="userSpaceOnUse" x1="3605" y1="1" x2="3605" y2="501">
+      <stop offset="0%" stop-color="#ff1aff" stop-opacity="0.896"/>
+      <stop offset="50%" stop-color="#ff1aff" stop-opacity="0.800"/>
+      <stop offset="100%" stop-color="#ff1aff" stop-opacity="0.944"/>
+    </linearGradient>
+    <linearGradient id="nt_pink-notes_sg_30" gradientUnits="userSpaceOnUse" x1="3605" y1="3.2" x2="3605" y2="221">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.378"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.098"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_pink-notes_sc_31" gradientUnits="userSpaceOnUse" x1="3605" y1="498.8" x2="3605" y2="311">
+      <stop offset="0%" stop-color="#ffd080" stop-opacity="0.252"/>
+      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="nt_pink-notes_srim_32" gradientUnits="userSpaceOnUse" x1="3605" y1="1" x2="3605" y2="501">
+      <stop offset="0%" stop-color="#fff0cc" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffb84d" stop-opacity="0.340"/>
+      <stop offset="100%" stop-color="#ff8000" stop-opacity="0.560"/>
+    </linearGradient>
+  </defs>
   <g id="black-notes">
     <rect x="0" y="0" width="514" height="514" fill="none"/>
-    <rect x="7" y="1" width="500" height="500" rx="39" fill="#000000" fill-opacity="0.1"/>
+    <rect x="7" y="1" width="500" height="500" rx="39" fill="url(#nt_black-notes_sbg_1)"/>
+    <rect x="9.2" y="3.2" width="495.6" height="210" rx="36.8" fill="url(#nt_black-notes_sg_2)"/>
+    <rect x="9.2" y="311" width="495.6" height="187.8" rx="36.8" fill="url(#nt_black-notes_sc_3)"/>
+    <path d="M 46,1 H 468 A 39,39 0 0,1 507,40 V 462 A 39,39 0 0,1 468,501 H 46 A 39,39 0 0,1 7,462 V 40 A 39,39 0 0,1 46,1 Z M 46,3.2 H 468 A 36.8,36.8 0 0,1 504.8,40 V 462 A 36.8,36.8 0 0,1 468,498.8 H 46 A 36.8,36.8 0 0,1 9.2,462 V 40 A 36.8,36.8 0 0,1 46,3.2 Z" fill="url(#nt_black-notes_srim_4)" fill-rule="evenodd"/>
   </g>
   <g id="white-notes">
     <rect x="514" y="0" width="514" height="514" fill="none"/>
-    <rect x="521" y="1" width="500" height="500" rx="39" fill="#ffffff"/>
+    <rect x="521" y="1" width="500" height="500" rx="39" fill="url(#nt_white-notes_sbg_5)"/>
+    <rect x="523.2" y="3.2" width="495.6" height="210" rx="36.8" fill="url(#nt_white-notes_sg_6)"/>
+    <rect x="523.2" y="311" width="495.6" height="187.8" rx="36.8" fill="url(#nt_white-notes_sc_7)"/>
+    <path d="M 560,1 H 982 A 39,39 0 0,1 1021,40 V 462 A 39,39 0 0,1 982,501 H 560 A 39,39 0 0,1 521,462 V 40 A 39,39 0 0,1 560,1 Z M 560,3.2 H 982 A 36.8,36.8 0 0,1 1018.8,40 V 462 A 36.8,36.8 0 0,1 982,498.8 H 560 A 36.8,36.8 0 0,1 523.2,462 V 40 A 36.8,36.8 0 0,1 560,3.2 Z" fill="url(#nt_white-notes_srim_8)" fill-rule="evenodd"/>
   </g>
   <g id="yellow-notes">
     <rect x="1028" y="0" width="514" height="514" fill="none"/>
-    <rect x="1035" y="1" width="500" height="500" rx="39" fill="#ffff00"/>
+    <rect x="1035" y="1" width="500" height="500" rx="39" fill="url(#nt_yellow-notes_sbg_9)"/>
+    <rect x="1037.2" y="3.2" width="495.6" height="210" rx="36.8" fill="url(#nt_yellow-notes_sg_10)"/>
+    <rect x="1037.2" y="311" width="495.6" height="187.8" rx="36.8" fill="url(#nt_yellow-notes_sc_11)"/>
+    <path d="M 1074,1 H 1496 A 39,39 0 0,1 1535,40 V 462 A 39,39 0 0,1 1496,501 H 1074 A 39,39 0 0,1 1035,462 V 40 A 39,39 0 0,1 1074,1 Z M 1074,3.2 H 1496 A 36.8,36.8 0 0,1 1532.8,40 V 462 A 36.8,36.8 0 0,1 1496,498.8 H 1074 A 36.8,36.8 0 0,1 1037.2,462 V 40 A 36.8,36.8 0 0,1 1074,3.2 Z" fill="url(#nt_yellow-notes_srim_12)" fill-rule="evenodd"/>
   </g>
   <g id="red-notes">
     <rect x="1542" y="0" width="514" height="514" fill="none"/>
-    <rect x="1549" y="1" width="500" height="500" rx="39" fill="#ff0000"/>
+    <rect x="1549" y="1" width="500" height="500" rx="39" fill="url(#nt_red-notes_sbg_13)"/>
+    <rect x="1551.2" y="3.2" width="495.6" height="210" rx="36.8" fill="url(#nt_red-notes_sg_14)"/>
+    <rect x="1551.2" y="311" width="495.6" height="187.8" rx="36.8" fill="url(#nt_red-notes_sc_15)"/>
+    <path d="M 1588,1 H 2010 A 39,39 0 0,1 2049,40 V 462 A 39,39 0 0,1 2010,501 H 1588 A 39,39 0 0,1 1549,462 V 40 A 39,39 0 0,1 1588,1 Z M 1588,3.2 H 2010 A 36.8,36.8 0 0,1 2046.8,40 V 462 A 36.8,36.8 0 0,1 2010,498.8 H 1588 A 36.8,36.8 0 0,1 1551.2,462 V 40 A 36.8,36.8 0 0,1 1588,3.2 Z" fill="url(#nt_red-notes_srim_16)" fill-rule="evenodd"/>
   </g>
   <g id="orange-notes">
     <rect x="2056" y="0" width="514" height="514" fill="none"/>
-    <rect x="2063" y="1" width="500" height="500" rx="39" fill="#ff8000"/>
+    <rect x="2063" y="1" width="500" height="500" rx="39" fill="url(#nt_orange-notes_sbg_17)"/>
+    <rect x="2065.2" y="3.2" width="495.6" height="210" rx="36.8" fill="url(#nt_orange-notes_sg_18)"/>
+    <rect x="2065.2" y="311" width="495.6" height="187.8" rx="36.8" fill="url(#nt_orange-notes_sc_19)"/>
+    <path d="M 2102,1 H 2524 A 39,39 0 0,1 2563,40 V 462 A 39,39 0 0,1 2524,501 H 2102 A 39,39 0 0,1 2063,462 V 40 A 39,39 0 0,1 2102,1 Z M 2102,3.2 H 2524 A 36.8,36.8 0 0,1 2560.8,40 V 462 A 36.8,36.8 0 0,1 2524,498.8 H 2102 A 36.8,36.8 0 0,1 2065.2,462 V 40 A 36.8,36.8 0 0,1 2102,3.2 Z" fill="url(#nt_orange-notes_srim_20)" fill-rule="evenodd"/>
   </g>
   <g id="green-notes">
     <rect x="2570" y="0" width="514" height="514" fill="none"/>
-    <rect x="2577" y="1" width="500" height="500" rx="39" fill="#00ff00"/>
+    <rect x="2577" y="1" width="500" height="500" rx="39" fill="url(#nt_green-notes_sbg_21)"/>
+    <rect x="2579.2" y="3.2" width="495.6" height="210" rx="36.8" fill="url(#nt_green-notes_sg_22)"/>
+    <rect x="2579.2" y="311" width="495.6" height="187.8" rx="36.8" fill="url(#nt_green-notes_sc_23)"/>
+    <path d="M 2616,1 H 3038 A 39,39 0 0,1 3077,40 V 462 A 39,39 0 0,1 3038,501 H 2616 A 39,39 0 0,1 2577,462 V 40 A 39,39 0 0,1 2616,1 Z M 2616,3.2 H 3038 A 36.8,36.8 0 0,1 3074.8,40 V 462 A 36.8,36.8 0 0,1 3038,498.8 H 2616 A 36.8,36.8 0 0,1 2579.2,462 V 40 A 36.8,36.8 0 0,1 2616,3.2 Z" fill="url(#nt_green-notes_srim_24)" fill-rule="evenodd"/>
   </g>
   <g id="blue-notes">
     <rect x="3084" y="0" width="514" height="514" fill="none"/>
-    <rect x="3091" y="1" width="500" height="500" rx="39" fill="#0080ff"/>
+    <rect x="3091" y="1" width="500" height="500" rx="39" fill="url(#nt_blue-notes_sbg_25)"/>
+    <rect x="3093.2" y="3.2" width="495.6" height="210" rx="36.8" fill="url(#nt_blue-notes_sg_26)"/>
+    <rect x="3093.2" y="311" width="495.6" height="187.8" rx="36.8" fill="url(#nt_blue-notes_sc_27)"/>
+    <path d="M 3130,1 H 3552 A 39,39 0 0,1 3591,40 V 462 A 39,39 0 0,1 3552,501 H 3130 A 39,39 0 0,1 3091,462 V 40 A 39,39 0 0,1 3130,1 Z M 3130,3.2 H 3552 A 36.8,36.8 0 0,1 3588.8,40 V 462 A 36.8,36.8 0 0,1 3552,498.8 H 3130 A 36.8,36.8 0 0,1 3093.2,462 V 40 A 36.8,36.8 0 0,1 3130,3.2 Z" fill="url(#nt_blue-notes_srim_28)" fill-rule="evenodd"/>
   </g>
   <g id="pink-notes">
     <rect x="3598" y="0" width="514" height="514" fill="none"/>
-    <rect x="3605" y="1" width="500" height="500" rx="39" fill="#ff00ff"/>
+    <rect x="3605" y="1" width="500" height="500" rx="39" fill="url(#nt_pink-notes_sbg_29)"/>
+    <rect x="3607.2" y="3.2" width="495.6" height="210" rx="36.8" fill="url(#nt_pink-notes_sg_30)"/>
+    <rect x="3607.2" y="311" width="495.6" height="187.8" rx="36.8" fill="url(#nt_pink-notes_sc_31)"/>
+    <path d="M 3644,1 H 4066 A 39,39 0 0,1 4105,40 V 462 A 39,39 0 0,1 4066,501 H 3644 A 39,39 0 0,1 3605,462 V 40 A 39,39 0 0,1 3644,1 Z M 3644,3.2 H 4066 A 36.8,36.8 0 0,1 4102.8,40 V 462 A 36.8,36.8 0 0,1 4066,498.8 H 3644 A 36.8,36.8 0 0,1 3607.2,462 V 40 A 36.8,36.8 0 0,1 3644,3.2 Z" fill="url(#nt_pink-notes_srim_32)" fill-rule="evenodd"/>
   </g>
 </svg>

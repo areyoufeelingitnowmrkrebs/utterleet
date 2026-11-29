@@ -1,11 +1,186 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="60" height="40" viewBox="0 0 60 40">
-  <circle id="checked" cx="10" cy="30" r="8" fill="#00ff00"/>
-  <g id="focus">
-    <path d="M 50,20 A 10,10 0 0,0 40,30 A 10,10 0 0,0 50,40 A 10,10 0 0,0 60,30 A 10,10 0 0,0 50,20 Z M 50,23 A 7,7 0 0,1 57,30 A 7,7 0 0,1 50,37 A 7,7 0 0,1 43,30 A 7,7 0 0,1 50,23 Z" fill="#00ff00" fill-opacity="0.4"/>
-    <circle cx="50" cy="30" r="8" fill="#00ff00"/>
+  <defs>
+    <radialGradient id="rb_n_body_1" gradientUnits="userSpaceOnUse" cx="10" cy="10" r="8" fx="7.28" fy="7.12">
+      <stop offset="0%" stop-color="#2a3b30" stop-opacity="0.269"/>
+      <stop offset="38%" stop-color="#0c140f" stop-opacity="0.252"/>
+      <stop offset="76%" stop-color="#000000" stop-opacity="0.263"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.286"/>
+    </radialGradient>
+    <linearGradient id="rb_n_depth_2" gradientUnits="userSpaceOnUse" x1="10" y1="8" x2="10" y2="18">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.400"/>
+    </linearGradient>
+    <radialGradient id="rb_n_caustic_3" gradientUnits="userSpaceOnUse" cx="11.6" cy="12.72" r="5.12">
+      <stop offset="0%" stop-color="#00ff55" stop-opacity="0.260"/>
+      <stop offset="55%" stop-color="#0c140f" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#0c140f" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="rb_n_rim_4" gradientUnits="userSpaceOnUse" x1="10" y1="2" x2="10" y2="18">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.058"/>
+      <stop offset="75%" stop-color="#00ff44" stop-opacity="0.099"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.220"/>
+    </linearGradient>
+    <linearGradient id="rb_n_gloss_5" gradientUnits="userSpaceOnUse" x1="8.8" y1="2.64" x2="10.8" y2="9.36">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.134"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="rb_c_body_6" gradientUnits="userSpaceOnUse" cx="10" cy="30" r="8" fx="7.28" fy="27.12">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.902"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.846"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.884"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.959"/>
+    </radialGradient>
+    <linearGradient id="rb_c_depth_7" gradientUnits="userSpaceOnUse" x1="10" y1="28" x2="10" y2="38">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="rb_c_caustic_8" gradientUnits="userSpaceOnUse" cx="11.6" cy="32.72" r="5.12">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="rb_c_rim_9" gradientUnits="userSpaceOnUse" x1="10" y1="22" x2="10" y2="38">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.162"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="rb_c_gloss_10" gradientUnits="userSpaceOnUse" x1="8.8" y1="22.64" x2="10.8" y2="29.36">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="rb_h_body_11" gradientUnits="userSpaceOnUse" cx="29" cy="30" r="8" fx="26.28" fy="27.12">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.884"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.829"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.866"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.940"/>
+    </radialGradient>
+    <linearGradient id="rb_h_depth_12" gradientUnits="userSpaceOnUse" x1="29" y1="28" x2="29" y2="38">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="rb_h_caustic_13" gradientUnits="userSpaceOnUse" cx="30.6" cy="32.72" r="5.12">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="rb_h_rim_14" gradientUnits="userSpaceOnUse" x1="29" y1="22" x2="29" y2="38">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.850"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.102"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.225"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.500"/>
+    </linearGradient>
+    <linearGradient id="rb_h_gloss_15" gradientUnits="userSpaceOnUse" x1="27.8" y1="22.64" x2="29.8" y2="29.36">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.880"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.246"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="rb_f_aura_16" gradientUnits="userSpaceOnUse" cx="50" cy="30" r="10">
+      <stop offset="0%" stop-color="#00e832" stop-opacity="0.450"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <radialGradient id="rb_f_body_17" gradientUnits="userSpaceOnUse" cx="50" cy="30" r="8" fx="47.28" fy="27.12">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.902"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.846"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.884"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.959"/>
+    </radialGradient>
+    <linearGradient id="rb_f_depth_18" gradientUnits="userSpaceOnUse" x1="50" y1="28" x2="50" y2="38">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="rb_f_caustic_19" gradientUnits="userSpaceOnUse" cx="51.6" cy="32.72" r="5.12">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="rb_f_rim_20" gradientUnits="userSpaceOnUse" x1="50" y1="22" x2="50" y2="38">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.162"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="rb_f_gloss_21" gradientUnits="userSpaceOnUse" x1="48.8" y1="22.64" x2="50.8" y2="29.36">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="rb_s_body_22" gradientUnits="userSpaceOnUse" cx="30" cy="10" r="3.2" fx="28.912" fy="8.848">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.941"/>
+      <stop offset="38%" stop-color="#b8d4c4" stop-opacity="0.882"/>
+      <stop offset="76%" stop-color="#1b3326" stop-opacity="0.921"/>
+      <stop offset="100%" stop-color="#1b3326" stop-opacity="1.000"/>
+    </radialGradient>
+    <linearGradient id="rb_s_depth_23" gradientUnits="userSpaceOnUse" x1="30" y1="9.2" x2="30" y2="13.2">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="rb_s_caustic_24" gradientUnits="userSpaceOnUse" cx="30.64" cy="11.088" r="2.048">
+      <stop offset="0%" stop-color="#c8ffe0" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#b8d4c4" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#b8d4c4" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="rb_s_rim_25" gradientUnits="userSpaceOnUse" x1="30" y1="6.8" x2="30" y2="13.2">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
+      <stop offset="75%" stop-color="#88ffbb" stop-opacity="0.162"/>
+      <stop offset="100%" stop-color="#88ffbb" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="rb_s_gloss_26" gradientUnits="userSpaceOnUse" x1="29.52" y1="7.056" x2="30.32" y2="9.744">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
+  <circle id="hint-size" cx="10" cy="-10" r="8" fill="#ff0000" />
+  <g id="normal">
+    <circle cx="10" cy="10" r="8" fill="url(#rb_n_body_1)"/>
+    <circle cx="10" cy="10" r="8" fill="url(#rb_n_depth_2)"/>
+    <circle cx="11.44" cy="12.24" r="4.64" fill="url(#rb_n_caustic_3)"/>
+    <path d="M 10,2 A 8,8 0 1,0 10,18 A 8,8 0 1,0 10,2 Z M 10,2.72 A 7.28,7.28 0 1,1 10,17.28 A 7.28,7.28 0 1,1 10,2.72 Z" fill="url(#rb_n_rim_4)" fill-rule="evenodd"/>
+    <ellipse cx="8.88" cy="6.48" rx="4.32" ry="2.72" transform="rotate(-18 8.88 6.48)" fill="url(#rb_n_gloss_5)"/>
+    <ellipse cx="7.28" cy="6.32" rx="1.36" ry="0.88" transform="rotate(-28 7.28 6.32)" fill="#ffffff" fill-opacity="0.560"/>
   </g>
-  <circle id="hover" cx="29" cy="30" r="8" fill="#00ff00"/>
-  <circle id="normal" cx="10" cy="10" r="8" fill="#000000" fill-opacity="0.1"/>
-  <circle id="hint-size" cx="10" cy="-10" r="8" fill="#ff0000"/>
-  <circle id="symbol" cx="30" cy="10" r="3" fill="#ffffff"/>
+  <g id="checked">
+    <circle cx="10" cy="30" r="8" fill="url(#rb_c_body_6)"/>
+    <circle cx="10" cy="30" r="8" fill="url(#rb_c_depth_7)"/>
+    <circle cx="11.44" cy="32.24" r="4.64" fill="url(#rb_c_caustic_8)"/>
+    <path d="M 10,22 A 8,8 0 1,0 10,38 A 8,8 0 1,0 10,22 Z M 10,22.72 A 7.28,7.28 0 1,1 10,37.28 A 7.28,7.28 0 1,1 10,22.72 Z" fill="url(#rb_c_rim_9)" fill-rule="evenodd"/>
+    <ellipse cx="8.88" cy="26.48" rx="4.32" ry="2.72" transform="rotate(-18 8.88 26.48)" fill="url(#rb_c_gloss_10)"/>
+    <ellipse cx="7.28" cy="26.32" rx="1.36" ry="0.88" transform="rotate(-28 7.28 26.32)" fill="#ffffff" fill-opacity="0.880"/>
+  </g>
+  <g id="hover">
+    <circle cx="29" cy="30" r="8" fill="url(#rb_h_body_11)"/>
+    <circle cx="29" cy="30" r="8" fill="url(#rb_h_depth_12)"/>
+    <circle cx="30.44" cy="32.24" r="4.64" fill="url(#rb_h_caustic_13)"/>
+    <path d="M 29,22 A 8,8 0 1,0 29,38 A 8,8 0 1,0 29,22 Z M 29,22.72 A 7.28,7.28 0 1,1 29,37.28 A 7.28,7.28 0 1,1 29,22.72 Z" fill="url(#rb_h_rim_14)" fill-rule="evenodd"/>
+    <ellipse cx="27.88" cy="26.48" rx="4.32" ry="2.72" transform="rotate(-18 27.88 26.48)" fill="url(#rb_h_gloss_15)"/>
+    <ellipse cx="26.28" cy="26.32" rx="1.36" ry="0.88" transform="rotate(-28 26.28 26.32)" fill="#ffffff" fill-opacity="0.950"/>
+  </g>
+  <g id="focus">
+    <circle cx="50" cy="30" r="10" fill="url(#rb_f_aura_16)"/>
+    <circle cx="50" cy="30" r="8" fill="url(#rb_f_body_17)"/>
+    <circle cx="50" cy="30" r="8" fill="url(#rb_f_depth_18)"/>
+    <circle cx="51.44" cy="32.24" r="4.64" fill="url(#rb_f_caustic_19)"/>
+    <path d="M 50,22 A 8,8 0 1,0 50,38 A 8,8 0 1,0 50,22 Z M 50,22.72 A 7.28,7.28 0 1,1 50,37.28 A 7.28,7.28 0 1,1 50,22.72 Z" fill="url(#rb_f_rim_20)" fill-rule="evenodd"/>
+    <ellipse cx="48.88" cy="26.48" rx="4.32" ry="2.72" transform="rotate(-18 48.88 26.48)" fill="url(#rb_f_gloss_21)"/>
+    <ellipse cx="47.28" cy="26.32" rx="1.36" ry="0.88" transform="rotate(-28 47.28 26.32)" fill="#ffffff" fill-opacity="0.880"/>
+  </g>
+  <g id="symbol">
+    <circle cx="30" cy="10" r="3.2" fill="url(#rb_s_body_22)"/>
+    <circle cx="30" cy="10" r="3.2" fill="url(#rb_s_depth_23)"/>
+    <circle cx="30.576" cy="10.896" r="1.856" fill="url(#rb_s_caustic_24)"/>
+    <path d="M 30,6.8 A 3.2,3.2 0 1,0 30,13.2 A 3.2,3.2 0 1,0 30,6.8 Z M 30,7.35 A 2.65,2.65 0 1,1 30,12.65 A 2.65,2.65 0 1,1 30,7.35 Z" fill="url(#rb_s_rim_25)" fill-rule="evenodd"/>
+    <ellipse cx="29.552" cy="8.592" rx="1.728" ry="1.088" transform="rotate(-18 29.552 8.592)" fill="url(#rb_s_gloss_26)"/>
+    <ellipse cx="28.912" cy="8.528" rx="0.6" ry="0.45" transform="rotate(-28 28.912 8.528)" fill="#ffffff" fill-opacity="0.880"/>
+  </g>
 </svg>

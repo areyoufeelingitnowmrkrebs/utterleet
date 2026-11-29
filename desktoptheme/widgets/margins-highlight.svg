@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="10" viewBox="0 0 15 10">
-  <rect id="fill" x="10" y="1" width="4" height="4" fill="#00ff00" fill-opacity="0.3"/>
-  <path id="bottomright" d="M 1,5 H 5 V 1 Z" fill="#00ff00" fill-opacity="0.3"/>
-  <path id="bottomleft" d="M 5,1 V 5 H 9 Z" fill="#00ff00" fill-opacity="0.3"/>
-  <path id="topleft" d="M 9,5 H 5 V 9 Z" fill="#00ff00" fill-opacity="0.3"/>
-  <path id="topright" d="M 5,9 V 5 H 1 Z" fill="#00ff00" fill-opacity="0.3"/>
+  <defs>
+    <linearGradient id="mh" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="9">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.500"/>
+      <stop offset="50%" stop-color="#00ff44" stop-opacity="0.340"/>
+      <stop offset="100%" stop-color="#006618" stop-opacity="0.380"/>
+    </linearGradient>
+  </defs>
+  <rect id="fill" x="10" y="1" width="4" height="4" fill="url(#mh)"/>
+  <path id="bottomright" d="M 1,5 H 5 V 1 Z" fill="url(#mh)"/>
+  <path id="bottomleft" d="M 5,1 V 5 H 9 Z" fill="url(#mh)"/>
+  <path id="topleft" d="M 9,5 H 5 V 9 Z" fill="url(#mh)"/>
+  <path id="topright" d="M 5,9 V 5 H 1 Z" fill="url(#mh)"/>
 </svg>

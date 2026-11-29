@@ -1,52 +1,376 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="76" height="66" viewBox="0 0 76 66">
+  <defs>
+    <radialGradient id="slh_vertical_body_1" gradientUnits="userSpaceOnUse" cx="12" cy="12" r="7.2" fx="9.552" fy="9.408">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.922"/>
+      <stop offset="38%" stop-color="#b8d4c4" stop-opacity="0.864"/>
+      <stop offset="76%" stop-color="#1b3326" stop-opacity="0.902"/>
+      <stop offset="100%" stop-color="#1b3326" stop-opacity="0.979"/>
+    </radialGradient>
+    <linearGradient id="slh_vertical_depth_2" gradientUnits="userSpaceOnUse" x1="12" y1="10.2" x2="12" y2="19.2">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="slh_vertical_caustic_3" gradientUnits="userSpaceOnUse" cx="13.44" cy="14.448" r="4.608">
+      <stop offset="0%" stop-color="#c8ffe0" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#b8d4c4" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#b8d4c4" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="slh_vertical_rim_4" gradientUnits="userSpaceOnUse" x1="12" y1="4.8" x2="12" y2="19.2">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
+      <stop offset="75%" stop-color="#88ffbb" stop-opacity="0.162"/>
+      <stop offset="100%" stop-color="#88ffbb" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="slh_vertical_gloss_5" gradientUnits="userSpaceOnUse" x1="10.92" y1="5.376" x2="12.72" y2="11.424">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="slv_vertical_aura_6" gradientUnits="userSpaceOnUse" cx="36" cy="12" r="12">
+      <stop offset="0%" stop-color="#00e832" stop-opacity="0.450"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <radialGradient id="slv_vertical_body_7" gradientUnits="userSpaceOnUse" cx="36" cy="12" r="7.2" fx="33.552" fy="9.408">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.884"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.829"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.866"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.940"/>
+    </radialGradient>
+    <linearGradient id="slv_vertical_depth_8" gradientUnits="userSpaceOnUse" x1="36" y1="10.2" x2="36" y2="19.2">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="slv_vertical_caustic_9" gradientUnits="userSpaceOnUse" cx="37.44" cy="14.448" r="4.608">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="slv_vertical_rim_10" gradientUnits="userSpaceOnUse" x1="36" y1="4.8" x2="36" y2="19.2">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.850"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.102"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.225"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.500"/>
+    </linearGradient>
+    <linearGradient id="slv_vertical_gloss_11" gradientUnits="userSpaceOnUse" x1="34.92" y1="5.376" x2="36.72" y2="11.424">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.880"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.246"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="slf_vertical_aura_12" gradientUnits="userSpaceOnUse" cx="60" cy="12" r="12">
+      <stop offset="0%" stop-color="#00e832" stop-opacity="0.450"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <radialGradient id="slf_vertical_body_13" gradientUnits="userSpaceOnUse" cx="60" cy="12" r="7.2" fx="57.552" fy="9.408">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.902"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.846"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.884"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.959"/>
+    </radialGradient>
+    <linearGradient id="slf_vertical_depth_14" gradientUnits="userSpaceOnUse" x1="60" y1="10.2" x2="60" y2="19.2">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="slf_vertical_caustic_15" gradientUnits="userSpaceOnUse" cx="61.44" cy="14.448" r="4.608">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="slf_vertical_rim_16" gradientUnits="userSpaceOnUse" x1="60" y1="4.8" x2="60" y2="19.2">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.162"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="slf_vertical_gloss_17" gradientUnits="userSpaceOnUse" x1="58.92" y1="5.376" x2="60.72" y2="11.424">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="slh_horizontal_body_18" gradientUnits="userSpaceOnUse" cx="12" cy="36" r="7.2" fx="9.552" fy="33.408">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.922"/>
+      <stop offset="38%" stop-color="#b8d4c4" stop-opacity="0.864"/>
+      <stop offset="76%" stop-color="#1b3326" stop-opacity="0.902"/>
+      <stop offset="100%" stop-color="#1b3326" stop-opacity="0.979"/>
+    </radialGradient>
+    <linearGradient id="slh_horizontal_depth_19" gradientUnits="userSpaceOnUse" x1="12" y1="34.2" x2="12" y2="43.2">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="slh_horizontal_caustic_20" gradientUnits="userSpaceOnUse" cx="13.44" cy="38.448" r="4.608">
+      <stop offset="0%" stop-color="#c8ffe0" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#b8d4c4" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#b8d4c4" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="slh_horizontal_rim_21" gradientUnits="userSpaceOnUse" x1="12" y1="28.8" x2="12" y2="43.2">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
+      <stop offset="75%" stop-color="#88ffbb" stop-opacity="0.162"/>
+      <stop offset="100%" stop-color="#88ffbb" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="slh_horizontal_gloss_22" gradientUnits="userSpaceOnUse" x1="10.92" y1="29.376" x2="12.72" y2="35.424">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="slv_horizontal_aura_23" gradientUnits="userSpaceOnUse" cx="36" cy="36" r="12">
+      <stop offset="0%" stop-color="#00e832" stop-opacity="0.450"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <radialGradient id="slv_horizontal_body_24" gradientUnits="userSpaceOnUse" cx="36" cy="36" r="7.2" fx="33.552" fy="33.408">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.884"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.829"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.866"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.940"/>
+    </radialGradient>
+    <linearGradient id="slv_horizontal_depth_25" gradientUnits="userSpaceOnUse" x1="36" y1="34.2" x2="36" y2="43.2">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="slv_horizontal_caustic_26" gradientUnits="userSpaceOnUse" cx="37.44" cy="38.448" r="4.608">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="slv_horizontal_rim_27" gradientUnits="userSpaceOnUse" x1="36" y1="28.8" x2="36" y2="43.2">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.850"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.102"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.225"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.500"/>
+    </linearGradient>
+    <linearGradient id="slv_horizontal_gloss_28" gradientUnits="userSpaceOnUse" x1="34.92" y1="29.376" x2="36.72" y2="35.424">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.880"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.246"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="slf_horizontal_aura_29" gradientUnits="userSpaceOnUse" cx="60" cy="36" r="12">
+      <stop offset="0%" stop-color="#00e832" stop-opacity="0.450"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <radialGradient id="slf_horizontal_body_30" gradientUnits="userSpaceOnUse" cx="60" cy="36" r="7.2" fx="57.552" fy="33.408">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.902"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.846"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.884"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.959"/>
+    </radialGradient>
+    <linearGradient id="slf_horizontal_depth_31" gradientUnits="userSpaceOnUse" x1="60" y1="34.2" x2="60" y2="43.2">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="slf_horizontal_caustic_32" gradientUnits="userSpaceOnUse" cx="61.44" cy="38.448" r="4.608">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="slf_horizontal_rim_33" gradientUnits="userSpaceOnUse" x1="60" y1="28.8" x2="60" y2="43.2">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.162"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="slf_horizontal_gloss_34" gradientUnits="userSpaceOnUse" x1="58.92" y1="29.376" x2="60.72" y2="35.424">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="gr_in_tg_35" gradientUnits="userSpaceOnUse" x1="0" y1="54.75" x2="0" y2="56.5">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.220"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.070"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="gr_in_bc_36" gradientUnits="userSpaceOnUse" x1="0" y1="64.25" x2="0" y2="62.5">
+      <stop offset="0%" stop-color="#00ff55" stop-opacity="0.090"/>
+      <stop offset="100%" stop-color="#00ff55" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="gr_in_tr_37" gradientUnits="userSpaceOnUse" x1="0" y1="54" x2="0" y2="57">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.480"/>
+      <stop offset="35%" stop-color="#000000" stop-opacity="0.312"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.120"/>
+    </linearGradient>
+    <linearGradient id="gr_in_lr_38" gradientUnits="userSpaceOnUse" x1="0" y1="59" x2="0" y2="60">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.120"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.102"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.182"/>
+    </linearGradient>
+    <linearGradient id="gr_in_br_39" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="65">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.182"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.280"/>
+    </linearGradient>
+    <linearGradient id="gr_hi_tg_40" gradientUnits="userSpaceOnUse" x1="0" y1="54.75" x2="0" y2="56.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.380"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.122"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="gr_hi_bc_41" gradientUnits="userSpaceOnUse" x1="0" y1="64.25" x2="0" y2="62.5">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#b8ffcc" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="gr_hi_tr_42" gradientUnits="userSpaceOnUse" x1="0" y1="54" x2="0" y2="57">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.780"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.507"/>
+      <stop offset="100%" stop-color="#a8ffc4" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="gr_hi_lr_43" gradientUnits="userSpaceOnUse" x1="0" y1="59" x2="0" y2="60">
+      <stop offset="0%" stop-color="#a8ffc4" stop-opacity="0.360"/>
+      <stop offset="50%" stop-color="#a8ffc4" stop-opacity="0.306"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.390"/>
+    </linearGradient>
+    <linearGradient id="gr_hi_br_44" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="65">
+      <stop offset="0%" stop-color="#00ff66" stop-opacity="0.390"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.600"/>
+    </linearGradient>
+  </defs>
+  <rect id="hint-tile-center" x="10" y="-24" width="12" height="12" rx="12" fill="#00ff00" />
+  <circle id="hint-handle-size" cx="49" cy="-17" r="10" fill="#ff0000" />
   <g id="vertical-slider-handle">
     <rect x="0" y="0" width="24" height="24" fill="none"/>
     <circle cx="12" cy="12" r="12" fill="none"/>
-    <circle cx="12" cy="12" r="7" fill="#ffffff"/>
+    <circle cx="12" cy="12" r="7.2" fill="url(#slh_vertical_body_1)"/>
+    <circle cx="12" cy="12" r="7.2" fill="url(#slh_vertical_depth_2)"/>
+    <circle cx="13.296" cy="14.016" r="4.176" fill="url(#slh_vertical_caustic_3)"/>
+    <path d="M 12,4.8 A 7.2,7.2 0 1,0 12,19.2 A 7.2,7.2 0 1,0 12,4.8 Z M 12,5.448 A 6.552,6.552 0 1,1 12,18.552 A 6.552,6.552 0 1,1 12,5.448 Z" fill="url(#slh_vertical_rim_4)" fill-rule="evenodd"/>
+    <ellipse cx="10.992" cy="8.832" rx="3.888" ry="2.448" transform="rotate(-18 10.992 8.832)" fill="url(#slh_vertical_gloss_5)"/>
+    <ellipse cx="9.552" cy="8.688" rx="1.224" ry="0.792" transform="rotate(-28 9.552 8.688)" fill="#ffffff" fill-opacity="0.880"/>
   </g>
   <g id="vertical-slider-hover">
-    <circle cx="36" cy="12" r="12" fill="#00ff00" fill-opacity="0.6"/>
     <rect x="24" y="0" width="24" height="24" fill="none"/>
-    <circle cx="36" cy="12" r="7" fill="#00ff00"/>
+    <circle cx="36" cy="12" r="12" fill="url(#slv_vertical_aura_6)"/>
+    <circle cx="36" cy="12" r="7.2" fill="url(#slv_vertical_body_7)"/>
+    <circle cx="36" cy="12" r="7.2" fill="url(#slv_vertical_depth_8)"/>
+    <circle cx="37.296" cy="14.016" r="4.176" fill="url(#slv_vertical_caustic_9)"/>
+    <path d="M 36,4.8 A 7.2,7.2 0 1,0 36,19.2 A 7.2,7.2 0 1,0 36,4.8 Z M 36,5.448 A 6.552,6.552 0 1,1 36,18.552 A 6.552,6.552 0 1,1 36,5.448 Z" fill="url(#slv_vertical_rim_10)" fill-rule="evenodd"/>
+    <ellipse cx="34.992" cy="8.832" rx="3.888" ry="2.448" transform="rotate(-18 34.992 8.832)" fill="url(#slv_vertical_gloss_11)"/>
+    <ellipse cx="33.552" cy="8.688" rx="1.224" ry="0.792" transform="rotate(-28 33.552 8.688)" fill="#ffffff" fill-opacity="0.950"/>
   </g>
   <g id="vertical-slider-focus">
-    <circle cx="60" cy="12" r="12" fill="#00ff00" fill-opacity="0.6"/>
     <rect x="48" y="0" width="24" height="24" fill="none"/>
-    <circle cx="60" cy="12" r="7" fill="#00ff00"/>
+    <circle cx="60" cy="12" r="12" fill="url(#slf_vertical_aura_12)"/>
+    <circle cx="60" cy="12" r="7.2" fill="url(#slf_vertical_body_13)"/>
+    <circle cx="60" cy="12" r="7.2" fill="url(#slf_vertical_depth_14)"/>
+    <circle cx="61.296" cy="14.016" r="4.176" fill="url(#slf_vertical_caustic_15)"/>
+    <path d="M 60,4.8 A 7.2,7.2 0 1,0 60,19.2 A 7.2,7.2 0 1,0 60,4.8 Z M 60,5.448 A 6.552,6.552 0 1,1 60,18.552 A 6.552,6.552 0 1,1 60,5.448 Z" fill="url(#slf_vertical_rim_16)" fill-rule="evenodd"/>
+    <ellipse cx="58.992" cy="8.832" rx="3.888" ry="2.448" transform="rotate(-18 58.992 8.832)" fill="url(#slf_vertical_gloss_17)"/>
+    <ellipse cx="57.552" cy="8.688" rx="1.224" ry="0.792" transform="rotate(-28 57.552 8.688)" fill="#ffffff" fill-opacity="0.880"/>
   </g>
-  <rect id="hint-tile-center" x="10" y="-24" width="12" height="12" rx="12" fill="#00ff00"/>
-  <circle id="hint-handle-size" cx="49" cy="-17" r="10" fill="#ff0000"/>
-  <path id="groove-topleft" d="M 4,54 A 3,3 0 0,0 1,57 H 4 Z" fill="#00ff00" fill-opacity="0.2"/>
-  <rect id="groove-center" x="6" y="59" width="3" height="1" fill="#00ff00" fill-opacity="0.2"/>
-  <rect id="groove-top" x="6" y="54" width="3" height="3" fill="#00ff00" fill-opacity="0.2"/>
-  <path id="groove-topright" d="M 11,54 A 3,3 0 0,1 14,57 H 11 Z" fill="#00ff00" fill-opacity="0.2"/>
-  <rect id="groove-left" x="1" y="59" width="3" height="1" fill="#00ff00" fill-opacity="0.2"/>
-  <rect id="groove-right" x="11" y="59" width="3" height="1" fill="#00ff00" fill-opacity="0.2"/>
-  <path id="groove-bottomleft" d="M 4,65 A 3,3 0 0,1 1,62 H 4 Z" fill="#00ff00" fill-opacity="0.2"/>
-  <path id="groove-bottomright" d="M 11,65 A 3,3 0 0,0 14,62 H 11 Z" fill="#00ff00" fill-opacity="0.2"/>
-  <rect id="groove-bottom" x="6" y="62" width="3" height="3" fill="#00ff00" fill-opacity="0.2"/>
-  <rect id="groove-highlight-top" x="21" y="54" width="3" height="3" fill="#00ff00"/>
-  <path id="groove-highlight-topleft" d="M 19,54 A 3,3 0 0,0 16,57 H 19 Z" fill="#00ff00"/>
-  <rect id="groove-highlight-center" x="21" y="59" width="3" height="1" fill="#00ff00"/>
-  <rect id="groove-highlight-left" x="16" y="59" width="3" height="1" fill="#00ff00"/>
-  <path id="groove-highlight-topright" d="M 26,54 A 3,3 0 0,1 29,57 H 26 Z" fill="#00ff00"/>
-  <path id="groove-highlight-bottomleft" d="M 19,65 A 3,3 0 0,1 16,62 H 19 Z" fill="#00ff00"/>
-  <path id="groove-highlight-bottomright" d="M 29,62 A 3,3 0 0,1 26,65 V 62 Z" fill="#00ff00"/>
-  <rect id="groove-highlight-bottom" x="21" y="62" width="3" height="3" fill="#00ff00"/>
-  <rect id="groove-highlight-right" x="26" y="59" width="3" height="1" fill="#00ff00"/>
   <g id="horizontal-slider-handle">
     <rect x="0" y="24" width="24" height="24" fill="none"/>
     <circle cx="12" cy="36" r="12" fill="none"/>
-    <circle cx="12" cy="36" r="7" fill="#ffffff"/>
+    <circle cx="12" cy="36" r="7.2" fill="url(#slh_horizontal_body_18)"/>
+    <circle cx="12" cy="36" r="7.2" fill="url(#slh_horizontal_depth_19)"/>
+    <circle cx="13.296" cy="38.016" r="4.176" fill="url(#slh_horizontal_caustic_20)"/>
+    <path d="M 12,28.8 A 7.2,7.2 0 1,0 12,43.2 A 7.2,7.2 0 1,0 12,28.8 Z M 12,29.448 A 6.552,6.552 0 1,1 12,42.552 A 6.552,6.552 0 1,1 12,29.448 Z" fill="url(#slh_horizontal_rim_21)" fill-rule="evenodd"/>
+    <ellipse cx="10.992" cy="32.832" rx="3.888" ry="2.448" transform="rotate(-18 10.992 32.832)" fill="url(#slh_horizontal_gloss_22)"/>
+    <ellipse cx="9.552" cy="32.688" rx="1.224" ry="0.792" transform="rotate(-28 9.552 32.688)" fill="#ffffff" fill-opacity="0.880"/>
   </g>
   <g id="horizontal-slider-hover">
-    <circle cx="36" cy="36" r="12" fill="#00ff00" fill-opacity="0.6"/>
     <rect x="24" y="24" width="24" height="24" fill="none"/>
-    <circle cx="36" cy="36" r="7" fill="#00ff00"/>
+    <circle cx="36" cy="36" r="12" fill="url(#slv_horizontal_aura_23)"/>
+    <circle cx="36" cy="36" r="7.2" fill="url(#slv_horizontal_body_24)"/>
+    <circle cx="36" cy="36" r="7.2" fill="url(#slv_horizontal_depth_25)"/>
+    <circle cx="37.296" cy="38.016" r="4.176" fill="url(#slv_horizontal_caustic_26)"/>
+    <path d="M 36,28.8 A 7.2,7.2 0 1,0 36,43.2 A 7.2,7.2 0 1,0 36,28.8 Z M 36,29.448 A 6.552,6.552 0 1,1 36,42.552 A 6.552,6.552 0 1,1 36,29.448 Z" fill="url(#slv_horizontal_rim_27)" fill-rule="evenodd"/>
+    <ellipse cx="34.992" cy="32.832" rx="3.888" ry="2.448" transform="rotate(-18 34.992 32.832)" fill="url(#slv_horizontal_gloss_28)"/>
+    <ellipse cx="33.552" cy="32.688" rx="1.224" ry="0.792" transform="rotate(-28 33.552 32.688)" fill="#ffffff" fill-opacity="0.950"/>
   </g>
   <g id="horizontal-slider-focus">
-    <circle cx="60" cy="36" r="12" fill="#00ff00" fill-opacity="0.6"/>
     <rect x="48" y="24" width="24" height="24" fill="none"/>
-    <circle cx="60" cy="36" r="7" fill="#00ff00"/>
+    <circle cx="60" cy="36" r="12" fill="url(#slf_horizontal_aura_29)"/>
+    <circle cx="60" cy="36" r="7.2" fill="url(#slf_horizontal_body_30)"/>
+    <circle cx="60" cy="36" r="7.2" fill="url(#slf_horizontal_depth_31)"/>
+    <circle cx="61.296" cy="38.016" r="4.176" fill="url(#slf_horizontal_caustic_32)"/>
+    <path d="M 60,28.8 A 7.2,7.2 0 1,0 60,43.2 A 7.2,7.2 0 1,0 60,28.8 Z M 60,29.448 A 6.552,6.552 0 1,1 60,42.552 A 6.552,6.552 0 1,1 60,29.448 Z" fill="url(#slf_horizontal_rim_33)" fill-rule="evenodd"/>
+    <ellipse cx="58.992" cy="32.832" rx="3.888" ry="2.448" transform="rotate(-18 58.992 32.832)" fill="url(#slf_horizontal_gloss_34)"/>
+    <ellipse cx="57.552" cy="32.688" rx="1.224" ry="0.792" transform="rotate(-28 57.552 32.688)" fill="#ffffff" fill-opacity="0.880"/>
+  </g>
+  <g id="groove-topleft">
+    <path d="M 4,54 H 4 V 57 H 1 V 57 A 3,3 0 0,1 4,54 Z" fill="#000000" fill-opacity="0.240"/>
+    <path d="M 1.75,56.5 V 57 A 2.25,2.25 0 0,1 4,54.75 H 4 V 56.5 Z" fill="url(#gr_in_tg_35)"/>
+    <path d="M 1,57 V 57 A 3,3 0 0,1 4,54 H 4 V 54.75 H 4 A 2.25,2.25 0 0,0 1.75,57 V 57 Z" fill="url(#gr_in_tr_37)" fill-rule="evenodd"/>
+  </g>
+  <g id="groove-topright">
+    <path d="M 11,54 H 11 A 3,3 0 0,1 14,57 V 57 H 11 Z" fill="#000000" fill-opacity="0.240"/>
+    <path d="M 11,54.75 H 11 A 2.25,2.25 0 0,1 13.25,57 V 56.5 H 11 Z" fill="url(#gr_in_tg_35)"/>
+    <path d="M 11,54 H 11 A 3,3 0 0,1 14,57 V 57 H 13.25 V 57 A 2.25,2.25 0 0,0 11,54.75 H 11 Z" fill="url(#gr_in_tr_37)" fill-rule="evenodd"/>
+  </g>
+  <g id="groove-bottomleft">
+    <path d="M 1,62 H 4 V 65 H 4 A 3,3 0 0,1 1,62 Z" fill="#000000" fill-opacity="0.240"/>
+    <path d="M 1.75,62.5 H 4 V 64.25 H 4 A 2.25,2.25 0 0,1 1.75,62 Z" fill="url(#gr_in_bc_36)"/>
+    <path d="M 1,62 H 1.75 V 62 A 2.25,2.25 0 0,0 4,64.25 H 4 V 65 H 4 A 3,3 0 0,1 1,62 Z" fill="url(#gr_in_br_39)" fill-rule="evenodd"/>
+  </g>
+  <g id="groove-bottomright">
+    <path d="M 11,62 H 14 V 62 A 3,3 0 0,1 11,65 H 11 Z" fill="#000000" fill-opacity="0.240"/>
+    <path d="M 11,62.5 H 13.25 V 62 A 2.25,2.25 0 0,1 11,64.25 H 11 Z" fill="url(#gr_in_bc_36)"/>
+    <path d="M 13.25,62 H 14 V 62 A 3,3 0 0,1 11,65 H 11 V 64.25 H 11 A 2.25,2.25 0 0,0 13.25,62 Z" fill="url(#gr_in_br_39)" fill-rule="evenodd"/>
+  </g>
+  <g id="groove-top">
+    <rect x="6" y="54" width="3" height="3" fill="#000000" fill-opacity="0.240"/>
+    <rect x="6" y="54.75" width="3" height="1.75" fill="url(#gr_in_tg_35)"/>
+    <rect x="6" y="54" width="3" height="0.75" fill="#000000" fill-opacity="0.480"/>
+  </g>
+  <g id="groove-bottom">
+    <rect x="6" y="62" width="3" height="3" fill="#000000" fill-opacity="0.240"/>
+    <rect x="6" y="62.5" width="3" height="1.75" fill="url(#gr_in_bc_36)"/>
+    <rect x="6" y="64.25" width="3" height="0.75" fill="#ffffff" fill-opacity="0.280"/>
+  </g>
+  <g id="groove-left">
+    <rect x="1" y="59" width="3" height="1" fill="#000000" fill-opacity="0.240"/>
+    <rect x="1" y="59" width="0.75" height="1" fill="url(#gr_in_lr_38)"/>
+  </g>
+  <g id="groove-right">
+    <rect x="11" y="59" width="3" height="1" fill="#000000" fill-opacity="0.240"/>
+    <rect x="13.25" y="59" width="0.75" height="1" fill="url(#gr_in_lr_38)"/>
+  </g>
+  <g id="groove-center">
+    <rect x="6" y="59" width="3" height="1" fill="#000000" fill-opacity="0.240"/>
+  </g>
+  <g id="groove-highlight-topleft">
+    <path d="M 19,54 H 19 V 57 H 16 V 57 A 3,3 0 0,1 19,54 Z" fill="#00e836" fill-opacity="0.500"/>
+    <path d="M 16.75,56.5 V 57 A 2.25,2.25 0 0,1 19,54.75 H 19 V 56.5 Z" fill="url(#gr_hi_tg_40)"/>
+    <path d="M 16,57 V 57 A 3,3 0 0,1 19,54 H 19 V 54.75 H 19 A 2.25,2.25 0 0,0 16.75,57 V 57 Z" fill="url(#gr_hi_tr_42)" fill-rule="evenodd"/>
+  </g>
+  <g id="groove-highlight-topright">
+    <path d="M 26,54 H 26 A 3,3 0 0,1 29,57 V 57 H 26 Z" fill="#00e836" fill-opacity="0.500"/>
+    <path d="M 26,54.75 H 26 A 2.25,2.25 0 0,1 28.25,57 V 56.5 H 26 Z" fill="url(#gr_hi_tg_40)"/>
+    <path d="M 26,54 H 26 A 3,3 0 0,1 29,57 V 57 H 28.25 V 57 A 2.25,2.25 0 0,0 26,54.75 H 26 Z" fill="url(#gr_hi_tr_42)" fill-rule="evenodd"/>
+  </g>
+  <g id="groove-highlight-bottomleft">
+    <path d="M 16,62 H 19 V 65 H 19 A 3,3 0 0,1 16,62 Z" fill="#00e836" fill-opacity="0.500"/>
+    <path d="M 16.75,62.5 H 19 V 64.25 H 19 A 2.25,2.25 0 0,1 16.75,62 Z" fill="url(#gr_hi_bc_41)"/>
+    <path d="M 16,62 H 16.75 V 62 A 2.25,2.25 0 0,0 19,64.25 H 19 V 65 H 19 A 3,3 0 0,1 16,62 Z" fill="url(#gr_hi_br_44)" fill-rule="evenodd"/>
+  </g>
+  <g id="groove-highlight-bottomright">
+    <path d="M 26,62 H 29 V 62 A 3,3 0 0,1 26,65 H 26 Z" fill="#00e836" fill-opacity="0.500"/>
+    <path d="M 26,62.5 H 28.25 V 62 A 2.25,2.25 0 0,1 26,64.25 H 26 Z" fill="url(#gr_hi_bc_41)"/>
+    <path d="M 28.25,62 H 29 V 62 A 3,3 0 0,1 26,65 H 26 V 64.25 H 26 A 2.25,2.25 0 0,0 28.25,62 Z" fill="url(#gr_hi_br_44)" fill-rule="evenodd"/>
+  </g>
+  <g id="groove-highlight-top">
+    <rect x="21" y="54" width="3" height="3" fill="#00e836" fill-opacity="0.500"/>
+    <rect x="21" y="54.75" width="3" height="1.75" fill="url(#gr_hi_tg_40)"/>
+    <rect x="21" y="54" width="3" height="0.75" fill="#ffffff" fill-opacity="0.780"/>
+  </g>
+  <g id="groove-highlight-bottom">
+    <rect x="21" y="62" width="3" height="3" fill="#00e836" fill-opacity="0.500"/>
+    <rect x="21" y="62.5" width="3" height="1.75" fill="url(#gr_hi_bc_41)"/>
+    <rect x="21" y="64.25" width="3" height="0.75" fill="#00ff66" fill-opacity="0.600"/>
+  </g>
+  <g id="groove-highlight-left">
+    <rect x="16" y="59" width="3" height="1" fill="#00e836" fill-opacity="0.500"/>
+    <rect x="16" y="59" width="0.75" height="1" fill="url(#gr_hi_lr_43)"/>
+  </g>
+  <g id="groove-highlight-right">
+    <rect x="26" y="59" width="3" height="1" fill="#00e836" fill-opacity="0.500"/>
+    <rect x="28.25" y="59" width="0.75" height="1" fill="url(#gr_hi_lr_43)"/>
+  </g>
+  <g id="groove-highlight-center">
+    <rect x="21" y="59" width="3" height="1" fill="#00e836" fill-opacity="0.500"/>
   </g>
 </svg>

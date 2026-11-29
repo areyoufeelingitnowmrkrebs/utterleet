@@ -1,56 +1,222 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 54 54">
-  <rect id="pressed-center" x="8" y="8" width="11" height="11" fill="#00ff00" fill-opacity="0.2"/>
-  <rect id="pressed-right" x="19" y="8" width="8" height="11" fill="#00ff00" fill-opacity="0.2"/>
-  <rect id="pressed-top" x="8" y="0" width="11" height="8" fill="#00ff00" fill-opacity="0.2"/>
-  <rect id="pressed-left" x="0" y="8" width="8" height="11" fill="#00ff00" fill-opacity="0.2"/>
-  <rect id="pressed-bottom" x="8" y="19" width="11" height="8" fill="#00ff00" fill-opacity="0.2"/>
-  <path id="pressed-topleft" d="M 8,0 A 8,8 0 0,0 0,8 H 8 Z" fill="#00ff00" fill-opacity="0.2"/>
-  <path id="pressed-topright" d="M 19,0 V 8 H 27 A 8,8 0 0,0 19,0 Z" fill="#00ff00" fill-opacity="0.2"/>
-  <path id="pressed-bottomleft" d="M 0,19 A 8,8 0 0,0 8,27 V 19 Z" fill="#00ff00" fill-opacity="0.2"/>
-  <path id="pressed-bottomright" d="M 19,19 V 27 A 8,8 0 0,0 27,19 Z" fill="#00ff00" fill-opacity="0.2"/>
-  <rect id="hover-center" x="35" y="8" width="11" height="11" fill="#00ff00" fill-opacity="0.6"/>
-  <rect id="hover-right" x="46" y="8" width="8" height="11" fill="#00ff00" fill-opacity="0.6"/>
-  <rect id="hover-top" x="35" y="0" width="11" height="8" fill="#00ff00" fill-opacity="0.6"/>
-  <rect id="hover-left" x="27" y="8" width="8" height="11" fill="#00ff00" fill-opacity="0.6"/>
-  <rect id="hover-bottom" x="35" y="19" width="11" height="8" fill="#00ff00" fill-opacity="0.6"/>
-  <path id="hover-topleft" d="M 35,0 A 8,8 0 0,0 27,8 H 35 Z" fill="#00ff00" fill-opacity="0.6"/>
-  <path id="hover-topright" d="M 46,0 V 8 H 54 A 8,8 0 0,0 46,0 Z" fill="#00ff00" fill-opacity="0.6"/>
-  <path id="hover-bottomleft" d="M 27,19 A 8,8 0 0,0 35,27 V 19 Z" fill="#00ff00" fill-opacity="0.6"/>
-  <path id="hover-bottomright" d="M 46,19 V 27 A 8,8 0 0,0 54,19 Z" fill="#00ff00" fill-opacity="0.6"/>
-  <rect id="normal-center" x="8" y="35" width="11" height="11" fill="none"/>
-  <rect id="normal-right" x="19" y="35" width="8" height="11" fill="none"/>
-  <rect id="normal-top" x="8" y="27" width="11" height="8" fill="none"/>
-  <rect id="normal-left" x="0" y="35" width="8" height="11" fill="none"/>
-  <rect id="normal-bottom" x="8" y="46" width="11" height="8" fill="none"/>
-  <path id="normal-topleft" d="M 0,35 H 8 V 27 A 8,8 0 0,0 0,35 Z" fill="none"/>
-  <path id="normal-topright" d="M 19,27 V 35 H 27 A 8,8 0 0,0 19,27 Z" fill="none"/>
-  <path id="normal-bottomright" d="M 19,46 V 54 A 8,8 0 0,0 27,46 Z" fill="none"/>
-  <path id="normal-bottomleft" d="M 0,46 A 8,8 0 0,0 8,54 V 46 Z" fill="none"/>
-  <rect id="section-center" x="35" y="35" width="11" height="11" fill="#000000" fill-opacity="0.1"/>
-  <rect id="section-right" x="46" y="35" width="8" height="11" fill="#000000" fill-opacity="0.1"/>
-  <rect id="section-top" x="35" y="27" width="11" height="8" fill="#000000" fill-opacity="0.1"/>
-  <rect id="section-left" x="27" y="35" width="8" height="11" fill="#000000" fill-opacity="0.1"/>
-  <rect id="section-bottom" x="35" y="46" width="11" height="8" fill="#000000" fill-opacity="0.1"/>
-  <path id="section-topleft" d="M 27,35 H 35 V 27 A 8,8 0 0,0 27,35 Z" fill="#000000" fill-opacity="0.1"/>
-  <path id="section-topright" d="M 46,27 V 35 H 54 A 8,8 0 0,0 46,27 Z" fill="#000000" fill-opacity="0.1"/>
-  <path id="section-bottomright" d="M 46,46 V 54 A 8,8 0 0,0 54,46 Z" fill="#000000" fill-opacity="0.1"/>
-  <path id="section-bottomleft" d="M 27,46 A 8,8 0 0,0 35,54 V 46 Z" fill="#000000" fill-opacity="0.1"/>
+  <defs>
+    <linearGradient id="li_pressed_tg_1" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="5.64">
+      <stop offset="0%" stop-color="#002208" stop-opacity="0.220"/>
+      <stop offset="55%" stop-color="#002208" stop-opacity="0.070"/>
+      <stop offset="100%" stop-color="#002208" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="li_pressed_bc_2" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="22.32">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.200"/>
+      <stop offset="100%" stop-color="#b8ffcc" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="li_pressed_tr_3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="8">
+      <stop offset="0%" stop-color="#002206" stop-opacity="0.480"/>
+      <stop offset="35%" stop-color="#002206" stop-opacity="0.312"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.240"/>
+    </linearGradient>
+    <linearGradient id="li_pressed_lr_4" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="19">
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.240"/>
+      <stop offset="50%" stop-color="#00ff44" stop-opacity="0.204"/>
+      <stop offset="100%" stop-color="#c8ffe0" stop-opacity="0.338"/>
+    </linearGradient>
+    <linearGradient id="li_pressed_br_5" gradientUnits="userSpaceOnUse" x1="0" y1="19" x2="0" y2="27">
+      <stop offset="0%" stop-color="#c8ffe0" stop-opacity="0.338"/>
+      <stop offset="100%" stop-color="#c8ffe0" stop-opacity="0.520"/>
+    </linearGradient>
+    <linearGradient id="li_hover_tg_6" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="5.64">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.380"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.122"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="li_hover_bc_7" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="22.32">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#b8ffcc" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="li_hover_tr_8" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="8">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.780"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.507"/>
+      <stop offset="100%" stop-color="#a8ffc4" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="li_hover_lr_9" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="19">
+      <stop offset="0%" stop-color="#a8ffc4" stop-opacity="0.360"/>
+      <stop offset="50%" stop-color="#a8ffc4" stop-opacity="0.306"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.390"/>
+    </linearGradient>
+    <linearGradient id="li_hover_br_10" gradientUnits="userSpaceOnUse" x1="0" y1="19" x2="0" y2="27">
+      <stop offset="0%" stop-color="#00ff66" stop-opacity="0.390"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.600"/>
+    </linearGradient>
+    <linearGradient id="li_section_tg_11" gradientUnits="userSpaceOnUse" x1="0" y1="28" x2="0" y2="32.64">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.200"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.064"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="li_section_bc_12" gradientUnits="userSpaceOnUse" x1="0" y1="53" x2="0" y2="49.32">
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.110"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="li_section_tr_13" gradientUnits="userSpaceOnUse" x1="0" y1="27" x2="0" y2="35">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.400"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.260"/>
+      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.140"/>
+    </linearGradient>
+    <linearGradient id="li_section_lr_14" gradientUnits="userSpaceOnUse" x1="0" y1="35" x2="0" y2="46">
+      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.140"/>
+      <stop offset="50%" stop-color="#b8ffd0" stop-opacity="0.119"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.182"/>
+    </linearGradient>
+    <linearGradient id="li_section_br_15" gradientUnits="userSpaceOnUse" x1="0" y1="46" x2="0" y2="54">
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.182"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.280"/>
+    </linearGradient>
+  </defs>
+  <rect id="normal-center" x="8" y="35" width="11" height="11" fill="none" />
+  <rect id="normal-right" x="19" y="35" width="8" height="11" fill="none" />
+  <rect id="normal-top" x="8" y="27" width="11" height="8" fill="none" />
+  <rect id="normal-left" x="0" y="35" width="8" height="11" fill="none" />
+  <rect id="normal-bottom" x="8" y="46" width="11" height="8" fill="none" />
+  <path id="normal-topleft" d="M 0,35 H 8 V 27 A 8,8 0 0,0 0,35 Z" fill="none" />
+  <path id="normal-topright" d="M 19,27 V 35 H 27 A 8,8 0 0,0 19,27 Z" fill="none" />
+  <path id="normal-bottomright" d="M 19,46 V 54 A 8,8 0 0,0 27,46 Z" fill="none" />
+  <path id="normal-bottomleft" d="M 0,46 A 8,8 0 0,0 8,54 V 46 Z" fill="none" />
+  <rect id="hint-tile-center" x="26" y="68" width="2" height="2" rx="2" fill="#00ff00" />
+  <rect id="pressed-hint-top-margin" x="12" y="0" width="2" height="3" fill="#ff00ff" />
+  <rect id="pressed-hint-bottom-margin" x="12" y="24" width="2" height="3" fill="#ff00ff" />
+  <rect id="pressed-hint-left-margin" x="0" y="12" width="4" height="2" fill="#ff00ff" />
+  <rect id="pressed-hint-right-margin" x="23" y="12" width="4" height="2" fill="#ff00ff" />
+  <rect id="normal-hint-left-margin" x="0" y="39" width="4" height="2" fill="#ff00ff" />
+  <rect id="normal-hint-top-margin" x="12" y="27" width="2" height="3" fill="#ff00ff" />
+  <rect id="normal-hint-bottom-margin" x="12" y="51" width="2" height="3" fill="#ff00ff" />
+  <rect id="normal-hint-right-margin" x="23" y="39" width="4" height="2" fill="#ff00ff" />
+  <rect id="section-hint-top-margin" x="39" y="27" width="2" height="4" fill="#ff00ff" />
+  <rect id="section-hint-left-margin" x="27" y="39" width="4" height="2" fill="#ff00ff" />
+  <rect id="section-hint-right-margin" x="50" y="39" width="4" height="2" fill="#ff00ff" />
+  <rect id="section-hint-bottom-margin" x="39" y="50" width="2" height="4" fill="#ff00ff" />
+  <rect id="hint-stretch-borders" x="-2" y="-2" width="2" height="2" rx="2" fill="#00ff00" />
   <g id="separator">
-    <rect x="6" y="59" width="40" height="1" fill="none"/>
-    <rect x="6" y="59" width="40" height="1" fill="none"/>
+    <rect x="6" y="59" width="40" height="1" fill="#00ff44" fill-opacity="0.22"/>
   </g>
-  <rect id="hint-tile-center" x="26" y="68" width="2" height="2" rx="2" fill="#00ff00"/>
-  <rect id="pressed-hint-top-margin" x="12" y="0" width="2" height="3" fill="#ff00ff"/>
-  <rect id="pressed-hint-bottom-margin" x="12" y="24" width="2" height="3" fill="#ff00ff"/>
-  <rect id="pressed-hint-left-margin" x="0" y="12" width="4" height="2" fill="#ff00ff"/>
-  <rect id="pressed-hint-right-margin" x="23" y="12" width="4" height="2" fill="#ff00ff"/>
-  <rect id="normal-hint-left-margin" x="0" y="39" width="4" height="2" fill="#ff00ff"/>
-  <rect id="normal-hint-top-margin" x="12" y="27" width="2" height="3" fill="#ff00ff"/>
-  <rect id="normal-hint-bottom-margin" x="12" y="51" width="2" height="3" fill="#ff00ff"/>
-  <rect id="normal-hint-right-margin" x="23" y="39" width="4" height="2" fill="#ff00ff"/>
-  <rect id="section-hint-top-margin" x="39" y="27" width="2" height="4" fill="#ff00ff"/>
-  <rect id="section-hint-left-margin" x="27" y="39" width="4" height="2" fill="#ff00ff"/>
-  <rect id="section-hint-right-margin" x="50" y="39" width="4" height="2" fill="#ff00ff"/>
-  <rect id="section-hint-bottom-margin" x="39" y="50" width="2" height="4" fill="#ff00ff"/>
-  <rect id="hint-stretch-borders" x="-2" y="-2" width="2" height="2" rx="2" fill="#00ff00"/>
+  <g id="pressed-topleft">
+    <path d="M 8,0 H 8 V 8 H 0 V 8 A 8,8 0 0,1 8,0 Z" fill="#00991f" fill-opacity="0.220"/>
+    <path d="M 1,5.64 V 8 A 7,7 0 0,1 8,1 H 8 V 5.64 Z" fill="url(#li_pressed_tg_1)"/>
+    <path d="M 0,8 V 8 A 8,8 0 0,1 8,0 H 8 V 1 H 8 A 7,7 0 0,0 1,8 V 8 Z" fill="url(#li_pressed_tr_3)" fill-rule="evenodd"/>
+  </g>
+  <g id="pressed-topright">
+    <path d="M 19,0 H 19 A 8,8 0 0,1 27,8 V 8 H 19 Z" fill="#00991f" fill-opacity="0.220"/>
+    <path d="M 19,1 H 19 A 7,7 0 0,1 26,8 V 5.64 H 19 Z" fill="url(#li_pressed_tg_1)"/>
+    <path d="M 19,0 H 19 A 8,8 0 0,1 27,8 V 8 H 26 V 8 A 7,7 0 0,0 19,1 H 19 Z" fill="url(#li_pressed_tr_3)" fill-rule="evenodd"/>
+  </g>
+  <g id="pressed-bottomleft">
+    <path d="M 0,19 H 8 V 27 H 8 A 8,8 0 0,1 0,19 Z" fill="#00991f" fill-opacity="0.220"/>
+    <path d="M 1,22.32 H 8 V 26 H 8 A 7,7 0 0,1 1,19 Z" fill="url(#li_pressed_bc_2)"/>
+    <path d="M 0,19 H 1 V 19 A 7,7 0 0,0 8,26 H 8 V 27 H 8 A 8,8 0 0,1 0,19 Z" fill="url(#li_pressed_br_5)" fill-rule="evenodd"/>
+  </g>
+  <g id="pressed-bottomright">
+    <path d="M 19,19 H 27 V 19 A 8,8 0 0,1 19,27 H 19 Z" fill="#00991f" fill-opacity="0.220"/>
+    <path d="M 19,22.32 H 26 V 19 A 7,7 0 0,1 19,26 H 19 Z" fill="url(#li_pressed_bc_2)"/>
+    <path d="M 26,19 H 27 V 19 A 8,8 0 0,1 19,27 H 19 V 26 H 19 A 7,7 0 0,0 26,19 Z" fill="url(#li_pressed_br_5)" fill-rule="evenodd"/>
+  </g>
+  <g id="pressed-top">
+    <rect x="8" y="0" width="11" height="8" fill="#00991f" fill-opacity="0.220"/>
+    <rect x="8" y="1" width="11" height="4.64" fill="url(#li_pressed_tg_1)"/>
+    <rect x="8" y="0" width="11" height="1" fill="#002206" fill-opacity="0.480"/>
+  </g>
+  <g id="pressed-bottom">
+    <rect x="8" y="19" width="11" height="8" fill="#00991f" fill-opacity="0.220"/>
+    <rect x="8" y="22.32" width="11" height="3.68" fill="url(#li_pressed_bc_2)"/>
+    <rect x="8" y="26" width="11" height="1" fill="#c8ffe0" fill-opacity="0.520"/>
+  </g>
+  <g id="pressed-left">
+    <rect x="0" y="8" width="8" height="11" fill="#00991f" fill-opacity="0.220"/>
+    <rect x="0" y="8" width="1" height="11" fill="url(#li_pressed_lr_4)"/>
+  </g>
+  <g id="pressed-right">
+    <rect x="19" y="8" width="8" height="11" fill="#00991f" fill-opacity="0.220"/>
+    <rect x="26" y="8" width="1" height="11" fill="url(#li_pressed_lr_4)"/>
+  </g>
+  <g id="pressed-center">
+    <rect x="8" y="8" width="11" height="11" fill="#00991f" fill-opacity="0.220"/>
+  </g>
+  <g id="hover-topleft">
+    <path d="M 35,0 H 35 V 8 H 27 V 8 A 8,8 0 0,1 35,0 Z" fill="#00e836" fill-opacity="0.500"/>
+    <path d="M 28,5.64 V 8 A 7,7 0 0,1 35,1 H 35 V 5.64 Z" fill="url(#li_hover_tg_6)"/>
+    <path d="M 27,8 V 8 A 8,8 0 0,1 35,0 H 35 V 1 H 35 A 7,7 0 0,0 28,8 V 8 Z" fill="url(#li_hover_tr_8)" fill-rule="evenodd"/>
+  </g>
+  <g id="hover-topright">
+    <path d="M 46,0 H 46 A 8,8 0 0,1 54,8 V 8 H 46 Z" fill="#00e836" fill-opacity="0.500"/>
+    <path d="M 46,1 H 46 A 7,7 0 0,1 53,8 V 5.64 H 46 Z" fill="url(#li_hover_tg_6)"/>
+    <path d="M 46,0 H 46 A 8,8 0 0,1 54,8 V 8 H 53 V 8 A 7,7 0 0,0 46,1 H 46 Z" fill="url(#li_hover_tr_8)" fill-rule="evenodd"/>
+  </g>
+  <g id="hover-bottomleft">
+    <path d="M 27,19 H 35 V 27 H 35 A 8,8 0 0,1 27,19 Z" fill="#00e836" fill-opacity="0.500"/>
+    <path d="M 28,22.32 H 35 V 26 H 35 A 7,7 0 0,1 28,19 Z" fill="url(#li_hover_bc_7)"/>
+    <path d="M 27,19 H 28 V 19 A 7,7 0 0,0 35,26 H 35 V 27 H 35 A 8,8 0 0,1 27,19 Z" fill="url(#li_hover_br_10)" fill-rule="evenodd"/>
+  </g>
+  <g id="hover-bottomright">
+    <path d="M 46,19 H 54 V 19 A 8,8 0 0,1 46,27 H 46 Z" fill="#00e836" fill-opacity="0.500"/>
+    <path d="M 46,22.32 H 53 V 19 A 7,7 0 0,1 46,26 H 46 Z" fill="url(#li_hover_bc_7)"/>
+    <path d="M 53,19 H 54 V 19 A 8,8 0 0,1 46,27 H 46 V 26 H 46 A 7,7 0 0,0 53,19 Z" fill="url(#li_hover_br_10)" fill-rule="evenodd"/>
+  </g>
+  <g id="hover-top">
+    <rect x="35" y="0" width="11" height="8" fill="#00e836" fill-opacity="0.500"/>
+    <rect x="35" y="1" width="11" height="4.64" fill="url(#li_hover_tg_6)"/>
+    <rect x="35" y="0" width="11" height="1" fill="#ffffff" fill-opacity="0.780"/>
+  </g>
+  <g id="hover-bottom">
+    <rect x="35" y="19" width="11" height="8" fill="#00e836" fill-opacity="0.500"/>
+    <rect x="35" y="22.32" width="11" height="3.68" fill="url(#li_hover_bc_7)"/>
+    <rect x="35" y="26" width="11" height="1" fill="#00ff66" fill-opacity="0.600"/>
+  </g>
+  <g id="hover-left">
+    <rect x="27" y="8" width="8" height="11" fill="#00e836" fill-opacity="0.500"/>
+    <rect x="27" y="8" width="1" height="11" fill="url(#li_hover_lr_9)"/>
+  </g>
+  <g id="hover-right">
+    <rect x="46" y="8" width="8" height="11" fill="#00e836" fill-opacity="0.500"/>
+    <rect x="53" y="8" width="1" height="11" fill="url(#li_hover_lr_9)"/>
+  </g>
+  <g id="hover-center">
+    <rect x="35" y="8" width="11" height="11" fill="#00e836" fill-opacity="0.500"/>
+  </g>
+  <g id="section-topleft">
+    <path d="M 35,27 H 35 V 35 H 27 V 35 A 8,8 0 0,1 35,27 Z" fill="#050b07" fill-opacity="0.180"/>
+    <path d="M 28,32.64 V 35 A 7,7 0 0,1 35,28 H 35 V 32.64 Z" fill="url(#li_section_tg_11)"/>
+    <path d="M 27,35 V 35 A 8,8 0 0,1 35,27 H 35 V 28 H 35 A 7,7 0 0,0 28,35 V 35 Z" fill="url(#li_section_tr_13)" fill-rule="evenodd"/>
+  </g>
+  <g id="section-topright">
+    <path d="M 46,27 H 46 A 8,8 0 0,1 54,35 V 35 H 46 Z" fill="#050b07" fill-opacity="0.180"/>
+    <path d="M 46,28 H 46 A 7,7 0 0,1 53,35 V 32.64 H 46 Z" fill="url(#li_section_tg_11)"/>
+    <path d="M 46,27 H 46 A 8,8 0 0,1 54,35 V 35 H 53 V 35 A 7,7 0 0,0 46,28 H 46 Z" fill="url(#li_section_tr_13)" fill-rule="evenodd"/>
+  </g>
+  <g id="section-bottomleft">
+    <path d="M 27,46 H 35 V 54 H 35 A 8,8 0 0,1 27,46 Z" fill="#050b07" fill-opacity="0.180"/>
+    <path d="M 28,49.32 H 35 V 53 H 35 A 7,7 0 0,1 28,46 Z" fill="url(#li_section_bc_12)"/>
+    <path d="M 27,46 H 28 V 46 A 7,7 0 0,0 35,53 H 35 V 54 H 35 A 8,8 0 0,1 27,46 Z" fill="url(#li_section_br_15)" fill-rule="evenodd"/>
+  </g>
+  <g id="section-bottomright">
+    <path d="M 46,46 H 54 V 46 A 8,8 0 0,1 46,54 H 46 Z" fill="#050b07" fill-opacity="0.180"/>
+    <path d="M 46,49.32 H 53 V 46 A 7,7 0 0,1 46,53 H 46 Z" fill="url(#li_section_bc_12)"/>
+    <path d="M 53,46 H 54 V 46 A 8,8 0 0,1 46,54 H 46 V 53 H 46 A 7,7 0 0,0 53,46 Z" fill="url(#li_section_br_15)" fill-rule="evenodd"/>
+  </g>
+  <g id="section-top">
+    <rect x="35" y="27" width="11" height="8" fill="#050b07" fill-opacity="0.180"/>
+    <rect x="35" y="28" width="11" height="4.64" fill="url(#li_section_tg_11)"/>
+    <rect x="35" y="27" width="11" height="1" fill="#ffffff" fill-opacity="0.400"/>
+  </g>
+  <g id="section-bottom">
+    <rect x="35" y="46" width="11" height="8" fill="#050b07" fill-opacity="0.180"/>
+    <rect x="35" y="49.32" width="11" height="3.68" fill="url(#li_section_bc_12)"/>
+    <rect x="35" y="53" width="11" height="1" fill="#00ff44" fill-opacity="0.280"/>
+  </g>
+  <g id="section-left">
+    <rect x="27" y="35" width="8" height="11" fill="#050b07" fill-opacity="0.180"/>
+    <rect x="27" y="35" width="1" height="11" fill="url(#li_section_lr_14)"/>
+  </g>
+  <g id="section-right">
+    <rect x="46" y="35" width="8" height="11" fill="#050b07" fill-opacity="0.180"/>
+    <rect x="53" y="35" width="1" height="11" fill="url(#li_section_lr_14)"/>
+  </g>
+  <g id="section-center">
+    <rect x="35" y="35" width="11" height="11" fill="#050b07" fill-opacity="0.180"/>
+  </g>
 </svg>

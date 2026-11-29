@@ -1,107 +1,175 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="78" viewBox="0 0 72 78">
-  <g id="hover-top">
-    <rect id="active-top-2-9-1" x="12" y="2" width="12" height="12" fill="#00ff00" fill-opacity="0.4"/>
-    <rect x="12" y="0" width="12" height="2" rx="2" ry="6" fill="none"/>
-  </g>
-  <rect id="hover-center" x="12" y="14" width="12" height="12" fill="#00ff00" fill-opacity="0.4"/>
-  <g id="hover-bottom">
-    <rect id="active-bottom-1-3-7" x="12" y="26" width="12" height="12" fill="#00ff00" fill-opacity="0.4"/>
-    <rect x="12" y="38" width="12" height="1" rx="2" ry="7" fill="none"/>
-  </g>
-  <g id="hover-right">
-    <rect id="active-right-7-1-9" x="24" y="14" width="12" height="12" fill="#00ff00" fill-opacity="0.4"/>
-  </g>
-  <g id="hover-left">
-    <rect id="active-left-2-9-6" x="0" y="14" width="12" height="12" fill="#00ff00" fill-opacity="0.4"/>
-  </g>
-  <g id="hover-topleft">
-    <path id="active-topleft-2-1-6" d="M 0,14 A 12,12 0 0,1 12,2 V 14 Z" fill="#00ff00" fill-opacity="0.4"/>
-    <rect x="0" y="0" width="12" height="14" rx="5" fill="none"/>
-  </g>
-  <g id="hover-topright">
-    <path d="M 24,2 A 12,12 0 0,1 36,14 H 24 Z" fill="#00ff00" fill-opacity="0.4"/>
-    <rect x="24" y="0" width="12" height="14" rx="5" fill="none"/>
-  </g>
-  <g id="hover-bottomright">
-    <path d="M 36,26 A 12,12 0 0,1 24,38 V 26 Z" fill="#00ff00" fill-opacity="0.4"/>
-    <rect x="24" y="26" width="12" height="13" rx="5" fill="none"/>
-  </g>
-  <g id="hover-bottomleft">
-    <path d="M 12,38 A 12,12 0 0,1 0,26 H 12 Z" fill="#00ff00" fill-opacity="0.4"/>
-    <rect x="0" y="26" width="12" height="13" rx="5" fill="none"/>
-  </g>
-  <g id="pressed-top">
-    <rect id="active-top-2-9-2" x="48" y="2" width="12" height="12" fill="#00ff00" fill-opacity="0.6"/>
-    <rect x="48" y="0" width="12" height="2" rx="2" ry="5" fill="none"/>
-  </g>
-  <rect id="pressed-center" x="48" y="14" width="12" height="12" fill="#00ff00" fill-opacity="0.6"/>
-  <g id="pressed-bottom">
-    <rect id="active-bottom-1-3-75" x="48" y="26" width="12" height="12" fill="#00ff00" fill-opacity="0.6"/>
-    <rect x="48" y="38" width="12" height="1" rx="2" ry="7" fill="none"/>
-  </g>
-  <g id="pressed-right">
-    <rect id="active-right-7-1-2" x="60" y="14" width="12" height="12" fill="#00ff00" fill-opacity="0.6"/>
-  </g>
-  <g id="pressed-left">
-    <rect id="active-left-2-9-8" x="36" y="14" width="12" height="12" fill="#00ff00" fill-opacity="0.6"/>
-  </g>
-  <g id="pressed-topleft">
-    <path id="active-topleft-2-1-7" d="M 36,14 A 12,12 0 0,1 48,2 V 14 Z" fill="#00ff00" fill-opacity="0.6"/>
-    <rect x="36" y="0" width="12" height="14" rx="5" fill="none"/>
-  </g>
-  <g id="pressed-topright">
-    <path d="M 60,2 A 12,12 0 0,1 72,14 H 60 Z" fill="#00ff00" fill-opacity="0.6"/>
-    <rect x="60" y="0" width="12" height="14" rx="5" fill="none"/>
-  </g>
-  <g id="pressed-bottomright">
-    <path d="M 72,26 A 12,12 0 0,1 60,38 V 26 Z" fill="#00ff00" fill-opacity="0.6"/>
-    <rect x="60" y="26" width="12" height="13" rx="5" fill="none"/>
-  </g>
-  <g id="pressed-bottomleft">
-    <path d="M 48,38 A 12,12 0 0,1 36,26 H 48 Z" fill="#00ff00" fill-opacity="0.6"/>
-    <rect x="36" y="26" width="12" height="13" rx="5" fill="none"/>
-  </g>
+  <defs>
+    <linearGradient id="mb_hover_tg_1" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="9.96">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.300"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.096"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="mb_hover_bc_2" gradientUnits="userSpaceOnUse" x1="0" y1="37" x2="0" y2="31.48">
+      <stop offset="0%" stop-color="#80ffaa" stop-opacity="0.180"/>
+      <stop offset="100%" stop-color="#80ffaa" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="mb_hover_tr_3" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="14">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.660"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.429"/>
+      <stop offset="100%" stop-color="#88ffb0" stop-opacity="0.280"/>
+    </linearGradient>
+    <linearGradient id="mb_hover_lr_4" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="26">
+      <stop offset="0%" stop-color="#88ffb0" stop-opacity="0.280"/>
+      <stop offset="50%" stop-color="#88ffb0" stop-opacity="0.238"/>
+      <stop offset="100%" stop-color="#00ff55" stop-opacity="0.338"/>
+    </linearGradient>
+    <linearGradient id="mb_hover_br_5" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="38">
+      <stop offset="0%" stop-color="#00ff55" stop-opacity="0.338"/>
+      <stop offset="100%" stop-color="#00ff55" stop-opacity="0.520"/>
+    </linearGradient>
+    <linearGradient id="mb_pressed_tg_6" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="9.96">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.380"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.122"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="mb_pressed_bc_7" gradientUnits="userSpaceOnUse" x1="0" y1="37" x2="0" y2="31.48">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#b8ffcc" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="mb_pressed_tr_8" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="14">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.780"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.507"/>
+      <stop offset="100%" stop-color="#a8ffc4" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="mb_pressed_lr_9" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="26">
+      <stop offset="0%" stop-color="#a8ffc4" stop-opacity="0.360"/>
+      <stop offset="50%" stop-color="#a8ffc4" stop-opacity="0.306"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.390"/>
+    </linearGradient>
+    <linearGradient id="mb_pressed_br_10" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="38">
+      <stop offset="0%" stop-color="#00ff66" stop-opacity="0.390"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.600"/>
+    </linearGradient>
+  </defs>
   <g id="normal-top">
-    <rect id="active-top-2-9" x="12" y="41" width="12" height="12" fill="none"/>
-    <rect x="12" y="39" width="12" height="2" rx="2" ry="6" fill="none"/>
+    <rect id="active-top-2-9" x="12" y="41" width="12" height="12" fill="none" />
+    <rect x="12" y="39" width="12" height="2" rx="2" ry="6" fill="none" />
   </g>
-  <rect id="normal-center" x="12" y="53" width="12" height="12" fill="none"/>
+  <rect id="normal-center" x="12" y="53" width="12" height="12" fill="none" />
   <g id="normal-bottom">
-    <rect id="active-bottom-1-3" x="12" y="65" width="12" height="12" fill="none"/>
-    <rect x="12" y="77" width="12" height="1" rx="2" ry="7" fill="none"/>
+    <rect id="active-bottom-1-3" x="12" y="65" width="12" height="12" fill="none" />
+    <rect x="12" y="77" width="12" height="1" rx="2" ry="7" fill="none" />
   </g>
   <g id="normal-right">
-    <rect id="active-right-7-1" x="24" y="53" width="12" height="12" fill="none"/>
+    <rect id="active-right-7-1" x="24" y="53" width="12" height="12" fill="none" />
   </g>
   <g id="normal-left">
-    <rect id="active-left-2-9" x="0" y="53" width="12" height="12" fill="none"/>
+    <rect id="active-left-2-9" x="0" y="53" width="12" height="12" fill="none" />
   </g>
   <g id="normal-topleft">
-    <path id="active-topleft-2-1" d="M 0,53 A 12,12 0 0,1 12,41 V 53 Z" fill="none"/>
-    <rect x="0" y="39" width="12" height="14" rx="5" fill="none"/>
+    <path id="active-topleft-2-1" d="M 0,53 A 12,12 0 0,1 12,41 V 53 Z" fill="none" />
+    <rect x="0" y="39" width="12" height="14" rx="5" fill="none" />
   </g>
   <g id="normal-topright">
-    <path d="M 24,41 A 12,12 0 0,1 36,53 H 24 Z" fill="none"/>
-    <rect x="24" y="39" width="12" height="14" rx="5" fill="none"/>
+    <path d="M 24,41 A 12,12 0 0,1 36,53 H 24 Z" fill="none" />
+    <rect x="24" y="39" width="12" height="14" rx="5" fill="none" />
   </g>
   <g id="normal-bottomright">
-    <path d="M 36,65 A 12,12 0 0,1 24,77 V 65 Z" fill="none"/>
-    <rect x="24" y="65" width="12" height="13" rx="5" fill="none"/>
+    <path d="M 36,65 A 12,12 0 0,1 24,77 V 65 Z" fill="none" />
+    <rect x="24" y="65" width="12" height="13" rx="5" fill="none" />
   </g>
   <g id="normal-bottomleft">
-    <path d="M 12,77 A 12,12 0 0,1 0,65 H 12 Z" fill="none"/>
-    <rect x="0" y="65" width="12" height="13" rx="5" fill="none"/>
+    <path d="M 12,77 A 12,12 0 0,1 0,65 H 12 Z" fill="none" />
+    <rect x="0" y="65" width="12" height="13" rx="5" fill="none" />
   </g>
-  <rect id="normal-hint-top-margin" x="17" y="39" width="3" height="3" fill="#ff00ff"/>
-  <rect id="normal-hint-bottom-margin" x="17" y="75" width="3" height="3" fill="#ff00ff"/>
-  <rect id="normal-hint-left-margin" x="0" y="57" width="8" height="3" fill="#ff00ff"/>
-  <rect id="normal-hint-right-margin" x="29" y="57" width="7" height="3" fill="#ff00ff"/>
-  <rect id="hover-hint-top-margin" x="17" y="0" width="2" height="3" fill="#ff00ff"/>
-  <rect id="hover-hint-bottom-margin" x="17" y="36" width="3" height="3" fill="#ff00ff"/>
-  <rect id="hover-hint-left-margin" x="0" y="18" width="8" height="3" fill="#ff00ff"/>
-  <rect id="hover-hint-right-margin" x="29" y="18" width="7" height="3" fill="#ff00ff"/>
-  <rect id="pressed-hint-top-margin" x="53" y="0" width="3" height="3" fill="#ff00ff"/>
-  <rect id="pressed-hint-bottom-margin" x="53" y="36" width="3" height="3" fill="#ff00ff"/>
-  <rect id="pressed-hint-left-margin" x="36" y="18" width="8" height="3" fill="#ff00ff"/>
-  <rect id="pressed-hint-right-margin" x="65" y="18" width="7" height="3" fill="#ff00ff"/>
+  <rect id="normal-hint-top-margin" x="17" y="39" width="3" height="3" fill="#ff00ff" />
+  <rect id="normal-hint-bottom-margin" x="17" y="75" width="3" height="3" fill="#ff00ff" />
+  <rect id="normal-hint-left-margin" x="0" y="57" width="8" height="3" fill="#ff00ff" />
+  <rect id="normal-hint-right-margin" x="29" y="57" width="7" height="3" fill="#ff00ff" />
+  <rect id="hover-hint-top-margin" x="17" y="0" width="2" height="3" fill="#ff00ff" />
+  <rect id="hover-hint-bottom-margin" x="17" y="36" width="3" height="3" fill="#ff00ff" />
+  <rect id="hover-hint-left-margin" x="0" y="18" width="8" height="3" fill="#ff00ff" />
+  <rect id="hover-hint-right-margin" x="29" y="18" width="7" height="3" fill="#ff00ff" />
+  <rect id="pressed-hint-top-margin" x="53" y="0" width="3" height="3" fill="#ff00ff" />
+  <rect id="pressed-hint-bottom-margin" x="53" y="36" width="3" height="3" fill="#ff00ff" />
+  <rect id="pressed-hint-left-margin" x="36" y="18" width="8" height="3" fill="#ff00ff" />
+  <rect id="pressed-hint-right-margin" x="65" y="18" width="7" height="3" fill="#ff00ff" />
+  <g id="hover-topleft">
+    <path d="M 12,2 H 12 V 14 H 0 V 14 A 12,12 0 0,1 12,2 Z" fill="#00d82e" fill-opacity="0.360"/>
+    <path d="M 1,9.96 V 14 A 11,11 0 0,1 12,3 H 12 V 9.96 Z" fill="url(#mb_hover_tg_1)"/>
+    <path d="M 0,14 V 14 A 12,12 0 0,1 12,2 H 12 V 3 H 12 A 11,11 0 0,0 1,14 V 14 Z" fill="url(#mb_hover_tr_3)" fill-rule="evenodd"/>
+  </g>
+  <g id="hover-topright">
+    <path d="M 24,2 H 24 A 12,12 0 0,1 36,14 V 14 H 24 Z" fill="#00d82e" fill-opacity="0.360"/>
+    <path d="M 24,3 H 24 A 11,11 0 0,1 35,14 V 9.96 H 24 Z" fill="url(#mb_hover_tg_1)"/>
+    <path d="M 24,2 H 24 A 12,12 0 0,1 36,14 V 14 H 35 V 14 A 11,11 0 0,0 24,3 H 24 Z" fill="url(#mb_hover_tr_3)" fill-rule="evenodd"/>
+  </g>
+  <g id="hover-bottomleft">
+    <path d="M 0,26 H 12 V 38 H 12 A 12,12 0 0,1 0,26 Z" fill="#00d82e" fill-opacity="0.360"/>
+    <path d="M 1,31.48 H 12 V 37 H 12 A 11,11 0 0,1 1,26 Z" fill="url(#mb_hover_bc_2)"/>
+    <path d="M 0,26 H 1 V 26 A 11,11 0 0,0 12,37 H 12 V 38 H 12 A 12,12 0 0,1 0,26 Z" fill="url(#mb_hover_br_5)" fill-rule="evenodd"/>
+  </g>
+  <g id="hover-bottomright">
+    <path d="M 24,26 H 36 V 26 A 12,12 0 0,1 24,38 H 24 Z" fill="#00d82e" fill-opacity="0.360"/>
+    <path d="M 24,31.48 H 35 V 26 A 11,11 0 0,1 24,37 H 24 Z" fill="url(#mb_hover_bc_2)"/>
+    <path d="M 35,26 H 36 V 26 A 12,12 0 0,1 24,38 H 24 V 37 H 24 A 11,11 0 0,0 35,26 Z" fill="url(#mb_hover_br_5)" fill-rule="evenodd"/>
+  </g>
+  <g id="hover-top">
+    <rect x="12" y="2" width="12" height="12" fill="#00d82e" fill-opacity="0.360"/>
+    <rect x="12" y="3" width="12" height="6.96" fill="url(#mb_hover_tg_1)"/>
+    <rect x="12" y="2" width="12" height="1" fill="#ffffff" fill-opacity="0.660"/>
+  </g>
+  <g id="hover-bottom">
+    <rect x="12" y="26" width="12" height="12" fill="#00d82e" fill-opacity="0.360"/>
+    <rect x="12" y="31.48" width="12" height="5.52" fill="url(#mb_hover_bc_2)"/>
+    <rect x="12" y="37" width="12" height="1" fill="#00ff55" fill-opacity="0.520"/>
+  </g>
+  <g id="hover-left">
+    <rect x="0" y="14" width="12" height="12" fill="#00d82e" fill-opacity="0.360"/>
+    <rect x="0" y="14" width="1" height="12" fill="url(#mb_hover_lr_4)"/>
+  </g>
+  <g id="hover-right">
+    <rect x="24" y="14" width="12" height="12" fill="#00d82e" fill-opacity="0.360"/>
+    <rect x="35" y="14" width="1" height="12" fill="url(#mb_hover_lr_4)"/>
+  </g>
+  <g id="hover-center">
+    <rect x="12" y="14" width="12" height="12" fill="#00d82e" fill-opacity="0.360"/>
+  </g>
+  <g id="pressed-topleft">
+    <path d="M 48,2 H 48 V 14 H 36 V 14 A 12,12 0 0,1 48,2 Z" fill="#00e836" fill-opacity="0.500"/>
+    <path d="M 37,9.96 V 14 A 11,11 0 0,1 48,3 H 48 V 9.96 Z" fill="url(#mb_pressed_tg_6)"/>
+    <path d="M 36,14 V 14 A 12,12 0 0,1 48,2 H 48 V 3 H 48 A 11,11 0 0,0 37,14 V 14 Z" fill="url(#mb_pressed_tr_8)" fill-rule="evenodd"/>
+  </g>
+  <g id="pressed-topright">
+    <path d="M 60,2 H 60 A 12,12 0 0,1 72,14 V 14 H 60 Z" fill="#00e836" fill-opacity="0.500"/>
+    <path d="M 60,3 H 60 A 11,11 0 0,1 71,14 V 9.96 H 60 Z" fill="url(#mb_pressed_tg_6)"/>
+    <path d="M 60,2 H 60 A 12,12 0 0,1 72,14 V 14 H 71 V 14 A 11,11 0 0,0 60,3 H 60 Z" fill="url(#mb_pressed_tr_8)" fill-rule="evenodd"/>
+  </g>
+  <g id="pressed-bottomleft">
+    <path d="M 36,26 H 48 V 38 H 48 A 12,12 0 0,1 36,26 Z" fill="#00e836" fill-opacity="0.500"/>
+    <path d="M 37,31.48 H 48 V 37 H 48 A 11,11 0 0,1 37,26 Z" fill="url(#mb_pressed_bc_7)"/>
+    <path d="M 36,26 H 37 V 26 A 11,11 0 0,0 48,37 H 48 V 38 H 48 A 12,12 0 0,1 36,26 Z" fill="url(#mb_pressed_br_10)" fill-rule="evenodd"/>
+  </g>
+  <g id="pressed-bottomright">
+    <path d="M 60,26 H 72 V 26 A 12,12 0 0,1 60,38 H 60 Z" fill="#00e836" fill-opacity="0.500"/>
+    <path d="M 60,31.48 H 71 V 26 A 11,11 0 0,1 60,37 H 60 Z" fill="url(#mb_pressed_bc_7)"/>
+    <path d="M 71,26 H 72 V 26 A 12,12 0 0,1 60,38 H 60 V 37 H 60 A 11,11 0 0,0 71,26 Z" fill="url(#mb_pressed_br_10)" fill-rule="evenodd"/>
+  </g>
+  <g id="pressed-top">
+    <rect x="48" y="2" width="12" height="12" fill="#00e836" fill-opacity="0.500"/>
+    <rect x="48" y="3" width="12" height="6.96" fill="url(#mb_pressed_tg_6)"/>
+    <rect x="48" y="2" width="12" height="1" fill="#ffffff" fill-opacity="0.780"/>
+  </g>
+  <g id="pressed-bottom">
+    <rect x="48" y="26" width="12" height="12" fill="#00e836" fill-opacity="0.500"/>
+    <rect x="48" y="31.48" width="12" height="5.52" fill="url(#mb_pressed_bc_7)"/>
+    <rect x="48" y="37" width="12" height="1" fill="#00ff66" fill-opacity="0.600"/>
+  </g>
+  <g id="pressed-left">
+    <rect x="36" y="14" width="12" height="12" fill="#00e836" fill-opacity="0.500"/>
+    <rect x="36" y="14" width="1" height="12" fill="url(#mb_pressed_lr_9)"/>
+  </g>
+  <g id="pressed-right">
+    <rect x="60" y="14" width="12" height="12" fill="#00e836" fill-opacity="0.500"/>
+    <rect x="71" y="14" width="1" height="12" fill="url(#mb_pressed_lr_9)"/>
+  </g>
+  <g id="pressed-center">
+    <rect x="48" y="14" width="12" height="12" fill="#00e836" fill-opacity="0.500"/>
+  </g>
 </svg>

@@ -1,54 +1,436 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="ab_normal_body_1" gradientUnits="userSpaceOnUse" cx="16" cy="16" r="13" fx="11.58" fy="11.32">
+      <stop offset="0%" stop-color="#2a3b30" stop-opacity="0.269"/>
+      <stop offset="38%" stop-color="#0c140f" stop-opacity="0.252"/>
+      <stop offset="76%" stop-color="#000000" stop-opacity="0.263"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.286"/>
+    </radialGradient>
+    <linearGradient id="ab_normal_depth_2" gradientUnits="userSpaceOnUse" x1="16" y1="12.75" x2="16" y2="29">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.400"/>
+    </linearGradient>
+    <radialGradient id="ab_normal_caustic_3" gradientUnits="userSpaceOnUse" cx="18.6" cy="20.42" r="8.32">
+      <stop offset="0%" stop-color="#00ff55" stop-opacity="0.260"/>
+      <stop offset="55%" stop-color="#0c140f" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#0c140f" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="ab_normal_rim_4" gradientUnits="userSpaceOnUse" x1="16" y1="3" x2="16" y2="29">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.058"/>
+      <stop offset="75%" stop-color="#00ff44" stop-opacity="0.099"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.220"/>
+    </linearGradient>
+    <linearGradient id="ab_normal_gloss_5" gradientUnits="userSpaceOnUse" x1="14.05" y1="4.04" x2="17.3" y2="14.96">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.134"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="ab_22-22-normal_body_6" gradientUnits="userSpaceOnUse" cx="51" cy="16" r="9" fx="47.94" fy="12.76">
+      <stop offset="0%" stop-color="#2a3b30" stop-opacity="0.269"/>
+      <stop offset="38%" stop-color="#0c140f" stop-opacity="0.252"/>
+      <stop offset="76%" stop-color="#000000" stop-opacity="0.263"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.286"/>
+    </radialGradient>
+    <linearGradient id="ab_22-22-normal_depth_7" gradientUnits="userSpaceOnUse" x1="51" y1="13.75" x2="51" y2="25">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.400"/>
+    </linearGradient>
+    <radialGradient id="ab_22-22-normal_caustic_8" gradientUnits="userSpaceOnUse" cx="52.8" cy="19.06" r="5.76">
+      <stop offset="0%" stop-color="#00ff55" stop-opacity="0.260"/>
+      <stop offset="55%" stop-color="#0c140f" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#0c140f" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="ab_22-22-normal_rim_9" gradientUnits="userSpaceOnUse" x1="51" y1="7" x2="51" y2="25">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.058"/>
+      <stop offset="75%" stop-color="#00ff44" stop-opacity="0.099"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.220"/>
+    </linearGradient>
+    <linearGradient id="ab_22-22-normal_gloss_10" gradientUnits="userSpaceOnUse" x1="49.65" y1="7.72" x2="51.9" y2="15.28">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.134"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="ab_16-16-normal_body_11" gradientUnits="userSpaceOnUse" cx="76" cy="16" r="7" fx="73.62" fy="13.48">
+      <stop offset="0%" stop-color="#2a3b30" stop-opacity="0.269"/>
+      <stop offset="38%" stop-color="#0c140f" stop-opacity="0.252"/>
+      <stop offset="76%" stop-color="#000000" stop-opacity="0.263"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.286"/>
+    </radialGradient>
+    <linearGradient id="ab_16-16-normal_depth_12" gradientUnits="userSpaceOnUse" x1="76" y1="14.25" x2="76" y2="23">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.220"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.400"/>
+    </linearGradient>
+    <radialGradient id="ab_16-16-normal_caustic_13" gradientUnits="userSpaceOnUse" cx="77.4" cy="18.38" r="4.48">
+      <stop offset="0%" stop-color="#00ff55" stop-opacity="0.260"/>
+      <stop offset="55%" stop-color="#0c140f" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#0c140f" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="ab_16-16-normal_rim_14" gradientUnits="userSpaceOnUse" x1="76" y1="9" x2="76" y2="23">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.058"/>
+      <stop offset="75%" stop-color="#00ff44" stop-opacity="0.099"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.220"/>
+    </linearGradient>
+    <linearGradient id="ab_16-16-normal_gloss_15" gradientUnits="userSpaceOnUse" x1="74.95" y1="9.56" x2="76.7" y2="15.44">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.480"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.134"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="ab_hover_body_16" gradientUnits="userSpaceOnUse" cx="16" cy="48" r="13" fx="11.58" fy="43.32">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.866"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.811"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.848"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.920"/>
+    </radialGradient>
+    <linearGradient id="ab_hover_depth_17" gradientUnits="userSpaceOnUse" x1="16" y1="44.75" x2="16" y2="61">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="ab_hover_caustic_18" gradientUnits="userSpaceOnUse" cx="18.6" cy="52.42" r="8.32">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="ab_hover_rim_19" gradientUnits="userSpaceOnUse" x1="16" y1="35" x2="16" y2="61">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.850"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.102"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.225"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.500"/>
+    </linearGradient>
+    <linearGradient id="ab_hover_gloss_20" gradientUnits="userSpaceOnUse" x1="14.05" y1="36.04" x2="17.3" y2="46.96">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.880"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.246"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="ab_22-22-hover_body_21" gradientUnits="userSpaceOnUse" cx="51" cy="48" r="9" fx="47.94" fy="44.76">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.866"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.811"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.848"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.920"/>
+    </radialGradient>
+    <linearGradient id="ab_22-22-hover_depth_22" gradientUnits="userSpaceOnUse" x1="51" y1="45.75" x2="51" y2="57">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="ab_22-22-hover_caustic_23" gradientUnits="userSpaceOnUse" cx="52.8" cy="51.06" r="5.76">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="ab_22-22-hover_rim_24" gradientUnits="userSpaceOnUse" x1="51" y1="39" x2="51" y2="57">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.850"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.102"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.225"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.500"/>
+    </linearGradient>
+    <linearGradient id="ab_22-22-hover_gloss_25" gradientUnits="userSpaceOnUse" x1="49.65" y1="39.72" x2="51.9" y2="47.28">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.880"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.246"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="ab_16-16-hover_body_26" gradientUnits="userSpaceOnUse" cx="76" cy="48" r="7" fx="73.62" fy="45.48">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.866"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.811"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.848"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.920"/>
+    </radialGradient>
+    <linearGradient id="ab_16-16-hover_depth_27" gradientUnits="userSpaceOnUse" x1="76" y1="46.25" x2="76" y2="55">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="ab_16-16-hover_caustic_28" gradientUnits="userSpaceOnUse" cx="77.4" cy="50.38" r="4.48">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="ab_16-16-hover_rim_29" gradientUnits="userSpaceOnUse" x1="76" y1="41" x2="76" y2="55">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.850"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.102"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.225"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.500"/>
+    </linearGradient>
+    <linearGradient id="ab_16-16-hover_gloss_30" gradientUnits="userSpaceOnUse" x1="74.95" y1="41.56" x2="76.7" y2="47.44">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.880"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.246"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="ab_focus_body_31" gradientUnits="userSpaceOnUse" cx="16" cy="80" r="13" fx="11.58" fy="75.32">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.883"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.828"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.865"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.938"/>
+    </radialGradient>
+    <linearGradient id="ab_focus_depth_32" gradientUnits="userSpaceOnUse" x1="16" y1="76.75" x2="16" y2="93">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="ab_focus_caustic_33" gradientUnits="userSpaceOnUse" cx="18.6" cy="84.42" r="8.32">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="ab_focus_rim_34" gradientUnits="userSpaceOnUse" x1="16" y1="67" x2="16" y2="93">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.162"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="ab_focus_gloss_35" gradientUnits="userSpaceOnUse" x1="14.05" y1="68.04" x2="17.3" y2="78.96">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="ab_22-22-focus_body_36" gradientUnits="userSpaceOnUse" cx="51" cy="80" r="9" fx="47.94" fy="76.76">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.883"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.828"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.865"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.938"/>
+    </radialGradient>
+    <linearGradient id="ab_22-22-focus_depth_37" gradientUnits="userSpaceOnUse" x1="51" y1="77.75" x2="51" y2="89">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="ab_22-22-focus_caustic_38" gradientUnits="userSpaceOnUse" cx="52.8" cy="83.06" r="5.76">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="ab_22-22-focus_rim_39" gradientUnits="userSpaceOnUse" x1="51" y1="71" x2="51" y2="89">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.162"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="ab_22-22-focus_gloss_40" gradientUnits="userSpaceOnUse" x1="49.65" y1="71.72" x2="51.9" y2="79.28">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="ab_16-16-focus_body_41" gradientUnits="userSpaceOnUse" cx="76" cy="80" r="7" fx="73.62" fy="77.48">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.883"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.828"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.865"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.938"/>
+    </radialGradient>
+    <linearGradient id="ab_16-16-focus_depth_42" gradientUnits="userSpaceOnUse" x1="76" y1="78.25" x2="76" y2="87">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="ab_16-16-focus_caustic_43" gradientUnits="userSpaceOnUse" cx="77.4" cy="82.38" r="4.48">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="ab_16-16-focus_rim_44" gradientUnits="userSpaceOnUse" x1="76" y1="73" x2="76" y2="87">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.086"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.162"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.360"/>
+    </linearGradient>
+    <linearGradient id="ab_16-16-focus_gloss_45" gradientUnits="userSpaceOnUse" x1="74.95" y1="73.56" x2="76.7" y2="79.44">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.800"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.224"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="ab_pressed_body_46" gradientUnits="userSpaceOnUse" cx="16" cy="112" r="13" fx="11.58" fy="107.32">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.866"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.811"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.848"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.920"/>
+    </radialGradient>
+    <linearGradient id="ab_pressed_depth_47" gradientUnits="userSpaceOnUse" x1="16" y1="108.75" x2="16" y2="125">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="ab_pressed_caustic_48" gradientUnits="userSpaceOnUse" cx="18.6" cy="116.42" r="8.32">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="ab_pressed_rim_49" gradientUnits="userSpaceOnUse" x1="16" y1="99" x2="16" y2="125">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.780"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.094"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.203"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.450"/>
+    </linearGradient>
+    <linearGradient id="ab_pressed_gloss_50" gradientUnits="userSpaceOnUse" x1="14.05" y1="100.04" x2="17.3" y2="110.96">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.202"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="ab_22-22-pressed_body_51" gradientUnits="userSpaceOnUse" cx="51" cy="112" r="9" fx="47.94" fy="108.76">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.866"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.811"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.848"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.920"/>
+    </radialGradient>
+    <linearGradient id="ab_22-22-pressed_depth_52" gradientUnits="userSpaceOnUse" x1="51" y1="109.75" x2="51" y2="121">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="ab_22-22-pressed_caustic_53" gradientUnits="userSpaceOnUse" cx="52.8" cy="115.06" r="5.76">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="ab_22-22-pressed_rim_54" gradientUnits="userSpaceOnUse" x1="51" y1="103" x2="51" y2="121">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.780"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.094"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.203"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.450"/>
+    </linearGradient>
+    <linearGradient id="ab_22-22-pressed_gloss_55" gradientUnits="userSpaceOnUse" x1="49.65" y1="103.72" x2="51.9" y2="111.28">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.202"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <radialGradient id="ab_16-16-pressed_body_56" gradientUnits="userSpaceOnUse" cx="76" cy="112" r="7" fx="73.62" fy="109.48">
+      <stop offset="0%" stop-color="#b8ffcc" stop-opacity="0.866"/>
+      <stop offset="38%" stop-color="#00e832" stop-opacity="0.811"/>
+      <stop offset="76%" stop-color="#00380e" stop-opacity="0.848"/>
+      <stop offset="100%" stop-color="#00380e" stop-opacity="0.920"/>
+    </radialGradient>
+    <linearGradient id="ab_16-16-pressed_depth_57" gradientUnits="userSpaceOnUse" x1="76" y1="110.25" x2="76" y2="119">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.000"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.140"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.340"/>
+    </linearGradient>
+    <radialGradient id="ab_16-16-pressed_caustic_58" gradientUnits="userSpaceOnUse" cx="77.4" cy="114.38" r="4.48">
+      <stop offset="0%" stop-color="#66ff99" stop-opacity="0.620"/>
+      <stop offset="55%" stop-color="#00e832" stop-opacity="0.240"/>
+      <stop offset="100%" stop-color="#00e832" stop-opacity="0.000"/>
+    </radialGradient>
+    <linearGradient id="ab_16-16-pressed_rim_59" gradientUnits="userSpaceOnUse" x1="76" y1="105" x2="76" y2="119">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.780"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.094"/>
+      <stop offset="75%" stop-color="#00ff66" stop-opacity="0.203"/>
+      <stop offset="100%" stop-color="#00ff66" stop-opacity="0.450"/>
+    </linearGradient>
+    <linearGradient id="ab_16-16-pressed_gloss_60" gradientUnits="userSpaceOnUse" x1="74.95" y1="105.56" x2="76.7" y2="111.44">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.720"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.202"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
   <g id="normal">
     <rect x="0" y="0" width="32" height="32" fill="none"/>
-    <circle cx="16" cy="16" r="13" fill="#000000" fill-opacity="0.1"/>
+    <circle cx="16" cy="16" r="13" fill="url(#ab_normal_body_1)"/>
+    <circle cx="16" cy="16" r="13" fill="url(#ab_normal_depth_2)"/>
+    <circle cx="18.34" cy="19.64" r="7.54" fill="url(#ab_normal_caustic_3)"/>
+    <path d="M 16,3 A 13,13 0 1,0 16,29 A 13,13 0 1,0 16,3 Z M 16,4.15 A 11.85,11.85 0 1,1 16,27.85 A 11.85,11.85 0 1,1 16,4.15 Z" fill="url(#ab_normal_rim_4)" fill-rule="evenodd"/>
+    <ellipse cx="14.18" cy="10.28" rx="7.02" ry="4.42" transform="rotate(-18 14.18 10.28)" fill="url(#ab_normal_gloss_5)"/>
+    <ellipse cx="11.58" cy="10.02" rx="2.21" ry="1.43" transform="rotate(-28 11.58 10.02)" fill="#ffffff" fill-opacity="0.560"/>
   </g>
   <g id="22-22-normal">
     <rect x="40" y="5" width="22" height="22" fill="none"/>
-    <circle cx="51" cy="16" r="9" fill="#000000" fill-opacity="0.1"/>
+    <circle cx="51" cy="16" r="9" fill="url(#ab_22-22-normal_body_6)"/>
+    <circle cx="51" cy="16" r="9" fill="url(#ab_22-22-normal_depth_7)"/>
+    <circle cx="52.62" cy="18.52" r="5.22" fill="url(#ab_22-22-normal_caustic_8)"/>
+    <path d="M 51,7 A 9,9 0 1,0 51,25 A 9,9 0 1,0 51,7 Z M 51,7.81 A 8.19,8.19 0 1,1 51,24.19 A 8.19,8.19 0 1,1 51,7.81 Z" fill="url(#ab_22-22-normal_rim_9)" fill-rule="evenodd"/>
+    <ellipse cx="49.74" cy="12.04" rx="4.86" ry="3.06" transform="rotate(-18 49.74 12.04)" fill="url(#ab_22-22-normal_gloss_10)"/>
+    <ellipse cx="47.94" cy="11.86" rx="1.53" ry="0.99" transform="rotate(-28 47.94 11.86)" fill="#ffffff" fill-opacity="0.560"/>
   </g>
   <g id="16-16-normal">
     <rect x="68" y="8" width="16" height="16" fill="none"/>
-    <circle cx="76" cy="16" r="7" fill="#000000" fill-opacity="0.1"/>
+    <circle cx="76" cy="16" r="7" fill="url(#ab_16-16-normal_body_11)"/>
+    <circle cx="76" cy="16" r="7" fill="url(#ab_16-16-normal_depth_12)"/>
+    <circle cx="77.26" cy="17.96" r="4.06" fill="url(#ab_16-16-normal_caustic_13)"/>
+    <path d="M 76,9 A 7,7 0 1,0 76,23 A 7,7 0 1,0 76,9 Z M 76,9.63 A 6.37,6.37 0 1,1 76,22.37 A 6.37,6.37 0 1,1 76,9.63 Z" fill="url(#ab_16-16-normal_rim_14)" fill-rule="evenodd"/>
+    <ellipse cx="75.02" cy="12.92" rx="3.78" ry="2.38" transform="rotate(-18 75.02 12.92)" fill="url(#ab_16-16-normal_gloss_15)"/>
+    <ellipse cx="73.62" cy="12.78" rx="1.19" ry="0.77" transform="rotate(-28 73.62 12.78)" fill="#ffffff" fill-opacity="0.560"/>
   </g>
   <g id="hover">
     <rect x="0" y="32" width="32" height="32" fill="none"/>
-    <path d="M 16,35 A 13,13 0 0,0 3,48 A 13,13 0 0,0 3,49 A 13,13 0 0,1 16,36 A 13,13 0 0,1 29,48 A 13,13 0 0,0 16,35 Z" fill="none"/>
-    <circle cx="16" cy="48" r="13" fill="#00ff00" fill-opacity="0.8"/>
+    <circle cx="16" cy="48" r="13" fill="url(#ab_hover_body_16)"/>
+    <circle cx="16" cy="48" r="13" fill="url(#ab_hover_depth_17)"/>
+    <circle cx="18.34" cy="51.64" r="7.54" fill="url(#ab_hover_caustic_18)"/>
+    <path d="M 16,35 A 13,13 0 1,0 16,61 A 13,13 0 1,0 16,35 Z M 16,36.15 A 11.85,11.85 0 1,1 16,59.85 A 11.85,11.85 0 1,1 16,36.15 Z" fill="url(#ab_hover_rim_19)" fill-rule="evenodd"/>
+    <ellipse cx="14.18" cy="42.28" rx="7.02" ry="4.42" transform="rotate(-18 14.18 42.28)" fill="url(#ab_hover_gloss_20)"/>
+    <ellipse cx="11.58" cy="42.02" rx="2.21" ry="1.43" transform="rotate(-28 11.58 42.02)" fill="#ffffff" fill-opacity="0.950"/>
   </g>
   <g id="22-22-hover">
     <rect x="40" y="37" width="22" height="22" fill="none"/>
-    <path d="M 51,39 A 9,9 0 0,0 42,48 A 9,9 0 0,1 51,40 A 9,9 0 0,1 60,48 A 9,9 0 0,0 51,39 Z" fill="none"/>
-    <circle cx="51" cy="48" r="9" fill="#00ff00" fill-opacity="0.8"/>
+    <circle cx="51" cy="48" r="9" fill="url(#ab_22-22-hover_body_21)"/>
+    <circle cx="51" cy="48" r="9" fill="url(#ab_22-22-hover_depth_22)"/>
+    <circle cx="52.62" cy="50.52" r="5.22" fill="url(#ab_22-22-hover_caustic_23)"/>
+    <path d="M 51,39 A 9,9 0 1,0 51,57 A 9,9 0 1,0 51,39 Z M 51,39.81 A 8.19,8.19 0 1,1 51,56.19 A 8.19,8.19 0 1,1 51,39.81 Z" fill="url(#ab_22-22-hover_rim_24)" fill-rule="evenodd"/>
+    <ellipse cx="49.74" cy="44.04" rx="4.86" ry="3.06" transform="rotate(-18 49.74 44.04)" fill="url(#ab_22-22-hover_gloss_25)"/>
+    <ellipse cx="47.94" cy="43.86" rx="1.53" ry="0.99" transform="rotate(-28 47.94 43.86)" fill="#ffffff" fill-opacity="0.950"/>
   </g>
   <g id="16-16-hover">
     <rect x="68" y="40" width="16" height="16" fill="none"/>
-    <circle cx="76" cy="48" r="7" fill="#00ff00" fill-opacity="0.8"/>
+    <circle cx="76" cy="48" r="7" fill="url(#ab_16-16-hover_body_26)"/>
+    <circle cx="76" cy="48" r="7" fill="url(#ab_16-16-hover_depth_27)"/>
+    <circle cx="77.26" cy="49.96" r="4.06" fill="url(#ab_16-16-hover_caustic_28)"/>
+    <path d="M 76,41 A 7,7 0 1,0 76,55 A 7,7 0 1,0 76,41 Z M 76,41.63 A 6.37,6.37 0 1,1 76,54.37 A 6.37,6.37 0 1,1 76,41.63 Z" fill="url(#ab_16-16-hover_rim_29)" fill-rule="evenodd"/>
+    <ellipse cx="75.02" cy="44.92" rx="3.78" ry="2.38" transform="rotate(-18 75.02 44.92)" fill="url(#ab_16-16-hover_gloss_30)"/>
+    <ellipse cx="73.62" cy="44.78" rx="1.19" ry="0.77" transform="rotate(-28 73.62 44.78)" fill="#ffffff" fill-opacity="0.950"/>
   </g>
   <g id="focus">
     <rect x="0" y="64" width="32" height="32" fill="none"/>
-    <path d="M 16,67 A 13,13 0 0,0 3,80 A 13,13 0 0,0 3,81 A 13,13 0 0,1 16,68 A 13,13 0 0,1 29,80 A 13,13 0 0,0 16,67 Z" fill="none"/>
-    <circle cx="16" cy="80" r="13" fill="#00ff00" fill-opacity="0.6"/>
+    <circle cx="16" cy="80" r="13" fill="url(#ab_focus_body_31)"/>
+    <circle cx="16" cy="80" r="13" fill="url(#ab_focus_depth_32)"/>
+    <circle cx="18.34" cy="83.64" r="7.54" fill="url(#ab_focus_caustic_33)"/>
+    <path d="M 16,67 A 13,13 0 1,0 16,93 A 13,13 0 1,0 16,67 Z M 16,68.15 A 11.85,11.85 0 1,1 16,91.85 A 11.85,11.85 0 1,1 16,68.15 Z" fill="url(#ab_focus_rim_34)" fill-rule="evenodd"/>
+    <ellipse cx="14.18" cy="74.28" rx="7.02" ry="4.42" transform="rotate(-18 14.18 74.28)" fill="url(#ab_focus_gloss_35)"/>
+    <ellipse cx="11.58" cy="74.02" rx="2.21" ry="1.43" transform="rotate(-28 11.58 74.02)" fill="#ffffff" fill-opacity="0.880"/>
   </g>
   <g id="22-22-focus">
     <rect x="40" y="69" width="22" height="22" fill="none"/>
-    <path d="M 51,71 A 9,9 0 0,0 42,80 A 9,9 0 0,1 51,72 A 9,9 0 0,1 60,80 A 9,9 0 0,0 51,71 Z" fill="none"/>
-    <circle cx="51" cy="80" r="9" fill="#00ff00" fill-opacity="0.6"/>
+    <circle cx="51" cy="80" r="9" fill="url(#ab_22-22-focus_body_36)"/>
+    <circle cx="51" cy="80" r="9" fill="url(#ab_22-22-focus_depth_37)"/>
+    <circle cx="52.62" cy="82.52" r="5.22" fill="url(#ab_22-22-focus_caustic_38)"/>
+    <path d="M 51,71 A 9,9 0 1,0 51,89 A 9,9 0 1,0 51,71 Z M 51,71.81 A 8.19,8.19 0 1,1 51,88.19 A 8.19,8.19 0 1,1 51,71.81 Z" fill="url(#ab_22-22-focus_rim_39)" fill-rule="evenodd"/>
+    <ellipse cx="49.74" cy="76.04" rx="4.86" ry="3.06" transform="rotate(-18 49.74 76.04)" fill="url(#ab_22-22-focus_gloss_40)"/>
+    <ellipse cx="47.94" cy="75.86" rx="1.53" ry="0.99" transform="rotate(-28 47.94 75.86)" fill="#ffffff" fill-opacity="0.880"/>
   </g>
   <g id="16-16-focus">
     <rect x="68" y="72" width="16" height="16" fill="none"/>
-    <circle cx="76" cy="80" r="7" fill="#00ff00" fill-opacity="0.6"/>
+    <circle cx="76" cy="80" r="7" fill="url(#ab_16-16-focus_body_41)"/>
+    <circle cx="76" cy="80" r="7" fill="url(#ab_16-16-focus_depth_42)"/>
+    <circle cx="77.26" cy="81.96" r="4.06" fill="url(#ab_16-16-focus_caustic_43)"/>
+    <path d="M 76,73 A 7,7 0 1,0 76,87 A 7,7 0 1,0 76,73 Z M 76,73.63 A 6.37,6.37 0 1,1 76,86.37 A 6.37,6.37 0 1,1 76,73.63 Z" fill="url(#ab_16-16-focus_rim_44)" fill-rule="evenodd"/>
+    <ellipse cx="75.02" cy="76.92" rx="3.78" ry="2.38" transform="rotate(-18 75.02 76.92)" fill="url(#ab_16-16-focus_gloss_45)"/>
+    <ellipse cx="73.62" cy="76.78" rx="1.19" ry="0.77" transform="rotate(-28 73.62 76.78)" fill="#ffffff" fill-opacity="0.880"/>
   </g>
   <g id="pressed">
     <rect x="0" y="96" width="32" height="32" fill="none"/>
-    <circle cx="16" cy="112" r="13" fill="#00ff00" fill-opacity="0.4"/>
+    <circle cx="16" cy="112" r="13" fill="url(#ab_pressed_body_46)"/>
+    <circle cx="16" cy="112" r="13" fill="url(#ab_pressed_depth_47)"/>
+    <circle cx="18.34" cy="115.64" r="7.54" fill="url(#ab_pressed_caustic_48)"/>
+    <path d="M 16,99 A 13,13 0 1,0 16,125 A 13,13 0 1,0 16,99 Z M 16,100.15 A 11.85,11.85 0 1,1 16,123.85 A 11.85,11.85 0 1,1 16,100.15 Z" fill="url(#ab_pressed_rim_49)" fill-rule="evenodd"/>
+    <ellipse cx="14.18" cy="106.28" rx="7.02" ry="4.42" transform="rotate(-18 14.18 106.28)" fill="url(#ab_pressed_gloss_50)"/>
+    <ellipse cx="11.58" cy="106.02" rx="2.21" ry="1.43" transform="rotate(-28 11.58 106.02)" fill="#ffffff" fill-opacity="0.800"/>
   </g>
   <g id="22-22-pressed">
     <rect x="40" y="101" width="22" height="22" fill="none"/>
-    <circle cx="51" cy="112" r="9" fill="#00ff00" fill-opacity="0.4"/>
+    <circle cx="51" cy="112" r="9" fill="url(#ab_22-22-pressed_body_51)"/>
+    <circle cx="51" cy="112" r="9" fill="url(#ab_22-22-pressed_depth_52)"/>
+    <circle cx="52.62" cy="114.52" r="5.22" fill="url(#ab_22-22-pressed_caustic_53)"/>
+    <path d="M 51,103 A 9,9 0 1,0 51,121 A 9,9 0 1,0 51,103 Z M 51,103.81 A 8.19,8.19 0 1,1 51,120.19 A 8.19,8.19 0 1,1 51,103.81 Z" fill="url(#ab_22-22-pressed_rim_54)" fill-rule="evenodd"/>
+    <ellipse cx="49.74" cy="108.04" rx="4.86" ry="3.06" transform="rotate(-18 49.74 108.04)" fill="url(#ab_22-22-pressed_gloss_55)"/>
+    <ellipse cx="47.94" cy="107.86" rx="1.53" ry="0.99" transform="rotate(-28 47.94 107.86)" fill="#ffffff" fill-opacity="0.800"/>
   </g>
   <g id="16-16-pressed">
     <rect x="68" y="104" width="16" height="16" fill="none"/>
-    <circle cx="76" cy="112" r="7" fill="#00ff00" fill-opacity="0.4"/>
+    <circle cx="76" cy="112" r="7" fill="url(#ab_16-16-pressed_body_56)"/>
+    <circle cx="76" cy="112" r="7" fill="url(#ab_16-16-pressed_depth_57)"/>
+    <circle cx="77.26" cy="113.96" r="4.06" fill="url(#ab_16-16-pressed_caustic_58)"/>
+    <path d="M 76,105 A 7,7 0 1,0 76,119 A 7,7 0 1,0 76,105 Z M 76,105.63 A 6.37,6.37 0 1,1 76,118.37 A 6.37,6.37 0 1,1 76,105.63 Z" fill="url(#ab_16-16-pressed_rim_59)" fill-rule="evenodd"/>
+    <ellipse cx="75.02" cy="108.92" rx="3.78" ry="2.38" transform="rotate(-18 75.02 108.92)" fill="url(#ab_16-16-pressed_gloss_60)"/>
+    <ellipse cx="73.62" cy="108.78" rx="1.19" ry="0.77" transform="rotate(-28 73.62 108.78)" fill="#ffffff" fill-opacity="0.800"/>
   </g>
 </svg>

@@ -1,16 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
-  <rect id="hint-tile-center" x="-2" y="-2" width="2" height="2" rx="2" fill="#00ff00"/>
-  <rect id="center" x="4" y="4" width="32" height="32" fill="#000000" fill-opacity="0.1"/>
-  <rect id="right" x="36" y="4" width="4" height="32" fill="#000000" fill-opacity="0.1"/>
-  <rect id="top" x="4" y="0" width="32" height="4" fill="#000000" fill-opacity="0.1"/>
-  <rect id="left" x="0" y="4" width="4" height="32" fill="#000000" fill-opacity="0.1"/>
-  <rect id="bottom" x="4" y="36" width="32" height="4" fill="#000000" fill-opacity="0.1"/>
-  <rect id="topleft" x="0" y="0" width="4" height="4" fill="#000000" fill-opacity="0.1"/>
-  <rect id="topright" x="36" y="0" width="4" height="4" fill="#000000" fill-opacity="0.1"/>
-  <rect id="bottomright" x="36" y="36" width="4" height="4" fill="#000000" fill-opacity="0.1"/>
-  <rect id="bottomleft" x="0" y="36" width="4" height="4" fill="#000000" fill-opacity="0.1"/>
-  <rect id="hint-top-margin" x="20" y="0" width="2" height="4" fill="#ff00ff"/>
-  <rect id="hint-left-margin" x="0" y="18" width="4" height="2" fill="#ff00ff"/>
-  <rect id="hint-bottom-margin" x="20" y="36" width="2" height="4" fill="#ff00ff"/>
-  <rect id="hint-right-margin" x="36" y="18" width="4" height="2" fill="#ff00ff"/>
+  <defs>
+    <linearGradient id="surf_tg_1" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="3.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.200"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.064"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="surf_bc_2" gradientUnits="userSpaceOnUse" x1="0" y1="39" x2="0" y2="36.5">
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.110"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
+    </linearGradient>
+    <linearGradient id="surf_tr_3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="4">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.400"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.260"/>
+      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.140"/>
+    </linearGradient>
+    <linearGradient id="surf_lr_4" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="36">
+      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.140"/>
+      <stop offset="50%" stop-color="#b8ffd0" stop-opacity="0.119"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.182"/>
+    </linearGradient>
+    <linearGradient id="surf_br_5" gradientUnits="userSpaceOnUse" x1="0" y1="36" x2="0" y2="40">
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.182"/>
+      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.280"/>
+    </linearGradient>
+  </defs>
+  <rect id="hint-tile-center" x="-2" y="-2" width="2" height="2" rx="2" fill="#00ff00" />
+  <rect id="hint-top-margin" x="20" y="0" width="2" height="4" fill="#ff00ff" />
+  <rect id="hint-left-margin" x="0" y="18" width="4" height="2" fill="#ff00ff" />
+  <rect id="hint-bottom-margin" x="20" y="36" width="2" height="4" fill="#ff00ff" />
+  <rect id="hint-right-margin" x="36" y="18" width="4" height="2" fill="#ff00ff" />
+  <g id="topleft">
+    <path d="M 0,0 H 4 V 4 H 0 Z" fill="#050b07" fill-opacity="0.180"/>
+    <path d="M 1,1 H 4 V 3.5 H 1 Z" fill="url(#surf_tg_1)"/>
+    <path d="M 0,0 H 4 V 1 H 1 V 4 H 0 Z" fill="url(#surf_tr_3)" fill-rule="evenodd"/>
+  </g>
+  <g id="topright">
+    <path d="M 36,0 H 40 V 4 H 36 Z" fill="#050b07" fill-opacity="0.180"/>
+    <path d="M 36,1 H 39 V 3.5 H 36 Z" fill="url(#surf_tg_1)"/>
+    <path d="M 36,0 H 40 V 4 H 39 V 1 H 36 Z" fill="url(#surf_tr_3)" fill-rule="evenodd"/>
+  </g>
+  <g id="bottomleft">
+    <path d="M 0,36 H 4 V 40 H 0 Z" fill="#050b07" fill-opacity="0.180"/>
+    <path d="M 1,36.5 H 4 V 39 H 1 Z" fill="url(#surf_bc_2)"/>
+    <path d="M 0,36 H 1 V 39 H 4 V 40 H 0 Z" fill="url(#surf_br_5)" fill-rule="evenodd"/>
+  </g>
+  <g id="bottomright">
+    <path d="M 36,36 H 40 V 40 H 36 Z" fill="#050b07" fill-opacity="0.180"/>
+    <path d="M 36,36.5 H 39 V 39 H 36 Z" fill="url(#surf_bc_2)"/>
+    <path d="M 39,36 H 40 V 40 H 36 V 39 H 39 Z" fill="url(#surf_br_5)" fill-rule="evenodd"/>
+  </g>
+  <g id="top">
+    <rect x="4" y="0" width="32" height="4" fill="#050b07" fill-opacity="0.180"/>
+    <rect x="4" y="1" width="32" height="2.5" fill="url(#surf_tg_1)"/>
+    <rect x="4" y="0" width="32" height="1" fill="#ffffff" fill-opacity="0.400"/>
+  </g>
+  <g id="bottom">
+    <rect x="4" y="36" width="32" height="4" fill="#050b07" fill-opacity="0.180"/>
+    <rect x="4" y="36.5" width="32" height="2.5" fill="url(#surf_bc_2)"/>
+    <rect x="4" y="39" width="32" height="1" fill="#00ff44" fill-opacity="0.280"/>
+  </g>
+  <g id="left">
+    <rect x="0" y="4" width="4" height="32" fill="#050b07" fill-opacity="0.180"/>
+    <rect x="0" y="4" width="1" height="32" fill="url(#surf_lr_4)"/>
+  </g>
+  <g id="right">
+    <rect x="36" y="4" width="4" height="32" fill="#050b07" fill-opacity="0.180"/>
+    <rect x="39" y="4" width="1" height="32" fill="url(#surf_lr_4)"/>
+  </g>
+  <g id="center">
+    <rect x="4" y="4" width="32" height="32" fill="#050b07" fill-opacity="0.180"/>
+  </g>
 </svg>
