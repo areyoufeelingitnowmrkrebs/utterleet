@@ -1,54 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs>
     <radialGradient id="ab_normal_cb_1" gradientUnits="userSpaceOnUse" cx="16" cy="16" r="13">
-      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="55%" stop-color="#b8ffd0" stop-opacity="0.029"/>
-      <stop offset="82%" stop-color="#b8ffd0" stop-opacity="0.132"/>
-      <stop offset="95%" stop-color="#b8ffd0" stop-opacity="0.216"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.240"/>
+      <stop offset="57.7%" stop-color="#d8ffe8" stop-opacity="0.000"/>
+      <stop offset="81.0%" stop-color="#d8ffe8" stop-opacity="0.038"/>
+      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.095"/>
     </radialGradient>
     <linearGradient id="ab_normal_ctg_2" gradientUnits="userSpaceOnUse" x1="16" y1="3" x2="16" y2="18.6">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.121"/>
-      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.050"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.055"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.020"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
     </linearGradient>
     <linearGradient id="ab_normal_cbc_3" gradientUnits="userSpaceOnUse" x1="16" y1="29" x2="16" y2="14.7">
-      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.060"/>
-      <stop offset="40%" stop-color="#00ff44" stop-opacity="0.017"/>
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.052"/>
+      <stop offset="40%" stop-color="#00ff44" stop-opacity="0.016"/>
       <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
     </linearGradient>
     <radialGradient id="ab_22-22-normal_cb_4" gradientUnits="userSpaceOnUse" cx="51" cy="16" r="9">
-      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="55%" stop-color="#b8ffd0" stop-opacity="0.029"/>
-      <stop offset="82%" stop-color="#b8ffd0" stop-opacity="0.132"/>
-      <stop offset="95%" stop-color="#b8ffd0" stop-opacity="0.216"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.240"/>
+      <stop offset="38.9%" stop-color="#d8ffe8" stop-opacity="0.000"/>
+      <stop offset="72.5%" stop-color="#d8ffe8" stop-opacity="0.038"/>
+      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.095"/>
     </radialGradient>
     <linearGradient id="ab_22-22-normal_ctg_5" gradientUnits="userSpaceOnUse" x1="51" y1="7" x2="51" y2="17.8">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.121"/>
-      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.050"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.055"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.020"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
     </linearGradient>
     <linearGradient id="ab_22-22-normal_cbc_6" gradientUnits="userSpaceOnUse" x1="51" y1="25" x2="51" y2="15.1">
-      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.060"/>
-      <stop offset="40%" stop-color="#00ff44" stop-opacity="0.017"/>
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.052"/>
+      <stop offset="40%" stop-color="#00ff44" stop-opacity="0.016"/>
       <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
     </linearGradient>
     <radialGradient id="ab_16-16-normal_cb_7" gradientUnits="userSpaceOnUse" cx="76" cy="16" r="7">
-      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="55%" stop-color="#b8ffd0" stop-opacity="0.029"/>
-      <stop offset="82%" stop-color="#b8ffd0" stop-opacity="0.132"/>
-      <stop offset="95%" stop-color="#b8ffd0" stop-opacity="0.216"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.240"/>
+      <stop offset="21.4%" stop-color="#d8ffe8" stop-opacity="0.000"/>
+      <stop offset="64.6%" stop-color="#d8ffe8" stop-opacity="0.038"/>
+      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.095"/>
     </radialGradient>
     <linearGradient id="ab_16-16-normal_ctg_8" gradientUnits="userSpaceOnUse" x1="76" y1="9" x2="76" y2="17.4">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.121"/>
-      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.050"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.055"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.020"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
     </linearGradient>
     <linearGradient id="ab_16-16-normal_cbc_9" gradientUnits="userSpaceOnUse" x1="76" y1="23" x2="76" y2="15.3">
-      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.060"/>
-      <stop offset="40%" stop-color="#00ff44" stop-opacity="0.017"/>
+      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.052"/>
+      <stop offset="40%" stop-color="#00ff44" stop-opacity="0.016"/>
       <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
     </linearGradient>
     <radialGradient id="ab_hover_cb_10" gradientUnits="userSpaceOnUse" cx="16" cy="48" r="13">
