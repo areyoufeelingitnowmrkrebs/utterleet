@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 440 440">
-  <g id="yakuake">
-    <rect x="0" y="0" width="440" height="440" fill="none"/>
-    <path d="M 120,60 A 60,60 0 0,0 60,120 V 320 A 60,60 0 0,0 120,380 H 320 A 60,60 0 0,0 380,320 V 120 A 60,60 0 0,0 320,60 Z M 129,149 L 200,220 L 129,291 L 115,277 L 172,220 L 115,163 Z M 200,280 H 300 V 300 H 200 Z" fill="#ffffff"/>
-  </g>
-</svg>

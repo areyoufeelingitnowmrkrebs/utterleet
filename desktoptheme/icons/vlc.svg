@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 440 440">
-  <g id="vlc">
-    <path d="M 198,60 A 20,20 0 0,0 178,75 L 105,340 H 126 L 198,80 H 242 L 314,340 H 335 L 262,75 A 20,20 0 0,0 242,60 Z" fill="#ffffff"/>
-    <rect x="60" y="340" width="320" height="40" rx="20" fill="#ffffff"/>
-    <path d="M 180,120 H 260 L 280,180 H 160 Z" fill="#ffffff"/>
-    <path d="M 150,240 H 290 L 310,300 H 130 Z" fill="#ffffff"/>
-    <rect x="0" y="0" width="440" height="440" fill="none"/>
-  </g>
-</svg>

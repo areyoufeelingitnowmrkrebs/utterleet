@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="16" viewBox="0 0 640 320">
-  <path id="mobile-task-switcher" d="M 82,40 A 42,42 0 0,0 40,82 V 238 A 42,42 0 0,0 82,280 H 238 A 42,42 0 0,0 280,238 V 82 A 42,42 0 0,0 238,40 Z M 87,65 H 234 A 21,21 0 0,1 255,86 V 234 A 21,21 0 0,1 234,255 H 87 A 21,21 0 0,1 65,234 V 86 A 21,21 0 0,1 87,65 Z" fill="#ffffff"/>
-  <path id="mobile-close-app" d="M 372,52 L 588,268 M 372,268 L 588,52" fill="#ffffff" stroke="#ffffff" stroke-width="24"/>
-</svg>
