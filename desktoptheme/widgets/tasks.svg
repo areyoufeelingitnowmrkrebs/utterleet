@@ -1,349 +1,349 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="136" height="120" viewBox="0 0 136 120">
   <defs>
     <linearGradient id="tk_north-focus_bt_1" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="2">
-      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="74%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="92%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="92%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </linearGradient>
     <linearGradient id="tk_north-focus_bb_2" gradientUnits="userSpaceOnUse" x1="0" y1="27" x2="0" y2="33">
-      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="74%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="92%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="92%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </linearGradient>
     <linearGradient id="tk_north-focus_bl_3" gradientUnits="userSpaceOnUse" x1="35" y1="0" x2="29" y2="0">
-      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="74%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="92%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="92%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </linearGradient>
     <linearGradient id="tk_north-focus_br_4" gradientUnits="userSpaceOnUse" x1="55" y1="0" x2="61" y2="0">
-      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="74%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="92%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="92%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </linearGradient>
     <linearGradient id="tk_north-focus_tg_5" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="8">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.120"/>
-      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.079"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.029"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.115"/>
+      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.076"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.028"/>
       <stop offset="84%" stop-color="#ffffff" stop-opacity="0.006"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
     </linearGradient>
     <linearGradient id="tk_north-focus_bc_6" gradientUnits="userSpaceOnUse" x1="0" y1="33" x2="0" y2="27">
-      <stop offset="0%" stop-color="#80ffaa" stop-opacity="0.150"/>
-      <stop offset="28%" stop-color="#80ffaa" stop-opacity="0.080"/>
-      <stop offset="65%" stop-color="#80ffaa" stop-opacity="0.019"/>
-      <stop offset="100%" stop-color="#80ffaa" stop-opacity="0.000"/>
+      <stop offset="0%" stop-color="#e0e0e0" stop-opacity="0.090"/>
+      <stop offset="28%" stop-color="#e0e0e0" stop-opacity="0.048"/>
+      <stop offset="65%" stop-color="#e0e0e0" stop-opacity="0.012"/>
+      <stop offset="100%" stop-color="#e0e0e0" stop-opacity="0.000"/>
     </linearGradient>
     <radialGradient id="tk_north-focus_cb_topleft_7" gradientUnits="userSpaceOnUse" cx="43" cy="16" r="14">
-      <stop offset="57.1%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="88.9%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="96.6%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="57.1%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="88.9%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="96.6%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </radialGradient>
     <radialGradient id="tk_north-focus_cb_topright_8" gradientUnits="userSpaceOnUse" cx="47" cy="16" r="14">
-      <stop offset="57.1%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="88.9%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="96.6%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="57.1%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="88.9%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="96.6%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </radialGradient>
     <radialGradient id="tk_north-focus_cb_bottomleft_9" gradientUnits="userSpaceOnUse" cx="43" cy="19" r="14">
-      <stop offset="57.1%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="88.9%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="96.6%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="57.1%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="88.9%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="96.6%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </radialGradient>
     <radialGradient id="tk_north-focus_cb_bottomright_10" gradientUnits="userSpaceOnUse" cx="47" cy="19" r="14">
-      <stop offset="57.1%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="88.9%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="96.6%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="57.1%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="88.9%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="96.6%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </radialGradient>
     <linearGradient id="tk_north-progress_bt_11" gradientUnits="userSpaceOnUse" x1="0" y1="48" x2="0" y2="42">
-      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="74%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="92%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="92%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </linearGradient>
     <linearGradient id="tk_north-progress_bb_12" gradientUnits="userSpaceOnUse" x1="0" y1="67" x2="0" y2="73">
-      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="74%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="92%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="92%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </linearGradient>
     <linearGradient id="tk_north-progress_bl_13" gradientUnits="userSpaceOnUse" x1="35" y1="0" x2="29" y2="0">
-      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="74%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="92%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="92%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </linearGradient>
     <linearGradient id="tk_north-progress_br_14" gradientUnits="userSpaceOnUse" x1="55" y1="0" x2="61" y2="0">
-      <stop offset="0%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="74%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="92%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="74%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="92%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </linearGradient>
     <linearGradient id="tk_north-progress_tg_15" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="0" y2="48">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.120"/>
-      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.079"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.029"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.115"/>
+      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.076"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.028"/>
       <stop offset="84%" stop-color="#ffffff" stop-opacity="0.006"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
     </linearGradient>
     <linearGradient id="tk_north-progress_bc_16" gradientUnits="userSpaceOnUse" x1="0" y1="73" x2="0" y2="67">
-      <stop offset="0%" stop-color="#80ffaa" stop-opacity="0.150"/>
-      <stop offset="28%" stop-color="#80ffaa" stop-opacity="0.080"/>
-      <stop offset="65%" stop-color="#80ffaa" stop-opacity="0.019"/>
-      <stop offset="100%" stop-color="#80ffaa" stop-opacity="0.000"/>
+      <stop offset="0%" stop-color="#e0e0e0" stop-opacity="0.090"/>
+      <stop offset="28%" stop-color="#e0e0e0" stop-opacity="0.048"/>
+      <stop offset="65%" stop-color="#e0e0e0" stop-opacity="0.012"/>
+      <stop offset="100%" stop-color="#e0e0e0" stop-opacity="0.000"/>
     </linearGradient>
     <radialGradient id="tk_north-progress_cb_topleft_17" gradientUnits="userSpaceOnUse" cx="43" cy="56" r="14">
-      <stop offset="57.1%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="88.9%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="96.6%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="57.1%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="88.9%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="96.6%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </radialGradient>
     <radialGradient id="tk_north-progress_cb_topright_18" gradientUnits="userSpaceOnUse" cx="47" cy="56" r="14">
-      <stop offset="57.1%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="88.9%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="96.6%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="57.1%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="88.9%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="96.6%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </radialGradient>
     <radialGradient id="tk_north-progress_cb_bottomleft_19" gradientUnits="userSpaceOnUse" cx="43" cy="59" r="14">
-      <stop offset="57.1%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="88.9%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="96.6%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="57.1%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="88.9%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="96.6%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </radialGradient>
     <radialGradient id="tk_north-progress_cb_bottomright_20" gradientUnits="userSpaceOnUse" cx="47" cy="59" r="14">
-      <stop offset="57.1%" stop-color="#b8ffd0" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#b8ffd0" stop-opacity="0.028"/>
-      <stop offset="88.9%" stop-color="#b8ffd0" stop-opacity="0.102"/>
-      <stop offset="96.6%" stop-color="#b8ffd0" stop-opacity="0.193"/>
-      <stop offset="100%" stop-color="#b8ffd0" stop-opacity="0.220"/>
+      <stop offset="57.1%" stop-color="#ffffff" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#ffffff" stop-opacity="0.024"/>
+      <stop offset="88.9%" stop-color="#ffffff" stop-opacity="0.088"/>
+      <stop offset="96.6%" stop-color="#ffffff" stop-opacity="0.166"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.190"/>
     </radialGradient>
     <linearGradient id="tk_north-attention_bt_21" gradientUnits="userSpaceOnUse" x1="0" y1="91" x2="0" y2="85">
-      <stop offset="0%" stop-color="#ffb84d" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#ffb84d" stop-opacity="0.033"/>
-      <stop offset="74%" stop-color="#ffb84d" stop-opacity="0.120"/>
-      <stop offset="92%" stop-color="#ffb84d" stop-opacity="0.228"/>
-      <stop offset="100%" stop-color="#ffb84d" stop-opacity="0.260"/>
+      <stop offset="0%" stop-color="#ffd080" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#ffd080" stop-opacity="0.028"/>
+      <stop offset="74%" stop-color="#ffd080" stop-opacity="0.102"/>
+      <stop offset="92%" stop-color="#ffd080" stop-opacity="0.193"/>
+      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.220"/>
     </linearGradient>
     <linearGradient id="tk_north-attention_bb_22" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="116">
-      <stop offset="0%" stop-color="#ffb84d" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#ffb84d" stop-opacity="0.033"/>
-      <stop offset="74%" stop-color="#ffb84d" stop-opacity="0.120"/>
-      <stop offset="92%" stop-color="#ffb84d" stop-opacity="0.228"/>
-      <stop offset="100%" stop-color="#ffb84d" stop-opacity="0.260"/>
+      <stop offset="0%" stop-color="#ffd080" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#ffd080" stop-opacity="0.028"/>
+      <stop offset="74%" stop-color="#ffd080" stop-opacity="0.102"/>
+      <stop offset="92%" stop-color="#ffd080" stop-opacity="0.193"/>
+      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.220"/>
     </linearGradient>
     <linearGradient id="tk_north-attention_bl_23" gradientUnits="userSpaceOnUse" x1="35" y1="0" x2="29" y2="0">
-      <stop offset="0%" stop-color="#ffb84d" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#ffb84d" stop-opacity="0.033"/>
-      <stop offset="74%" stop-color="#ffb84d" stop-opacity="0.120"/>
-      <stop offset="92%" stop-color="#ffb84d" stop-opacity="0.228"/>
-      <stop offset="100%" stop-color="#ffb84d" stop-opacity="0.260"/>
+      <stop offset="0%" stop-color="#ffd080" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#ffd080" stop-opacity="0.028"/>
+      <stop offset="74%" stop-color="#ffd080" stop-opacity="0.102"/>
+      <stop offset="92%" stop-color="#ffd080" stop-opacity="0.193"/>
+      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.220"/>
     </linearGradient>
     <linearGradient id="tk_north-attention_br_24" gradientUnits="userSpaceOnUse" x1="55" y1="0" x2="61" y2="0">
-      <stop offset="0%" stop-color="#ffb84d" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#ffb84d" stop-opacity="0.033"/>
-      <stop offset="74%" stop-color="#ffb84d" stop-opacity="0.120"/>
-      <stop offset="92%" stop-color="#ffb84d" stop-opacity="0.228"/>
-      <stop offset="100%" stop-color="#ffb84d" stop-opacity="0.260"/>
+      <stop offset="0%" stop-color="#ffd080" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#ffd080" stop-opacity="0.028"/>
+      <stop offset="74%" stop-color="#ffd080" stop-opacity="0.102"/>
+      <stop offset="92%" stop-color="#ffd080" stop-opacity="0.193"/>
+      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.220"/>
     </linearGradient>
     <linearGradient id="tk_north-attention_tg_25" gradientUnits="userSpaceOnUse" x1="0" y1="85" x2="0" y2="91">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.120"/>
-      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.079"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.029"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.115"/>
+      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.076"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.028"/>
       <stop offset="84%" stop-color="#ffffff" stop-opacity="0.006"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
     </linearGradient>
     <linearGradient id="tk_north-attention_bc_26" gradientUnits="userSpaceOnUse" x1="0" y1="116" x2="0" y2="110">
-      <stop offset="0%" stop-color="#ffd080" stop-opacity="0.150"/>
-      <stop offset="28%" stop-color="#ffd080" stop-opacity="0.080"/>
-      <stop offset="65%" stop-color="#ffd080" stop-opacity="0.019"/>
-      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.000"/>
+      <stop offset="0%" stop-color="#ffe0a0" stop-opacity="0.110"/>
+      <stop offset="28%" stop-color="#ffe0a0" stop-opacity="0.058"/>
+      <stop offset="65%" stop-color="#ffe0a0" stop-opacity="0.014"/>
+      <stop offset="100%" stop-color="#ffe0a0" stop-opacity="0.000"/>
     </linearGradient>
     <radialGradient id="tk_north-attention_cb_topleft_27" gradientUnits="userSpaceOnUse" cx="43" cy="99" r="14">
-      <stop offset="57.1%" stop-color="#ffb84d" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#ffb84d" stop-opacity="0.033"/>
-      <stop offset="88.9%" stop-color="#ffb84d" stop-opacity="0.120"/>
-      <stop offset="96.6%" stop-color="#ffb84d" stop-opacity="0.228"/>
-      <stop offset="100%" stop-color="#ffb84d" stop-opacity="0.260"/>
+      <stop offset="57.1%" stop-color="#ffd080" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#ffd080" stop-opacity="0.028"/>
+      <stop offset="88.9%" stop-color="#ffd080" stop-opacity="0.102"/>
+      <stop offset="96.6%" stop-color="#ffd080" stop-opacity="0.193"/>
+      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.220"/>
     </radialGradient>
     <radialGradient id="tk_north-attention_cb_topright_28" gradientUnits="userSpaceOnUse" cx="47" cy="99" r="14">
-      <stop offset="57.1%" stop-color="#ffb84d" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#ffb84d" stop-opacity="0.033"/>
-      <stop offset="88.9%" stop-color="#ffb84d" stop-opacity="0.120"/>
-      <stop offset="96.6%" stop-color="#ffb84d" stop-opacity="0.228"/>
-      <stop offset="100%" stop-color="#ffb84d" stop-opacity="0.260"/>
+      <stop offset="57.1%" stop-color="#ffd080" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#ffd080" stop-opacity="0.028"/>
+      <stop offset="88.9%" stop-color="#ffd080" stop-opacity="0.102"/>
+      <stop offset="96.6%" stop-color="#ffd080" stop-opacity="0.193"/>
+      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.220"/>
     </radialGradient>
     <radialGradient id="tk_north-attention_cb_bottomleft_29" gradientUnits="userSpaceOnUse" cx="43" cy="102" r="14">
-      <stop offset="57.1%" stop-color="#ffb84d" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#ffb84d" stop-opacity="0.033"/>
-      <stop offset="88.9%" stop-color="#ffb84d" stop-opacity="0.120"/>
-      <stop offset="96.6%" stop-color="#ffb84d" stop-opacity="0.228"/>
-      <stop offset="100%" stop-color="#ffb84d" stop-opacity="0.260"/>
+      <stop offset="57.1%" stop-color="#ffd080" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#ffd080" stop-opacity="0.028"/>
+      <stop offset="88.9%" stop-color="#ffd080" stop-opacity="0.102"/>
+      <stop offset="96.6%" stop-color="#ffd080" stop-opacity="0.193"/>
+      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.220"/>
     </radialGradient>
     <radialGradient id="tk_north-attention_cb_bottomright_30" gradientUnits="userSpaceOnUse" cx="47" cy="102" r="14">
-      <stop offset="57.1%" stop-color="#ffb84d" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#ffb84d" stop-opacity="0.033"/>
-      <stop offset="88.9%" stop-color="#ffb84d" stop-opacity="0.120"/>
-      <stop offset="96.6%" stop-color="#ffb84d" stop-opacity="0.228"/>
-      <stop offset="100%" stop-color="#ffb84d" stop-opacity="0.260"/>
+      <stop offset="57.1%" stop-color="#ffd080" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#ffd080" stop-opacity="0.028"/>
+      <stop offset="88.9%" stop-color="#ffd080" stop-opacity="0.102"/>
+      <stop offset="96.6%" stop-color="#ffd080" stop-opacity="0.193"/>
+      <stop offset="100%" stop-color="#ffd080" stop-opacity="0.220"/>
     </radialGradient>
     <linearGradient id="tk_north-normal_bt_31" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="124">
-      <stop offset="0%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#d8ffe8" stop-opacity="0.011"/>
-      <stop offset="74%" stop-color="#d8ffe8" stop-opacity="0.042"/>
-      <stop offset="92%" stop-color="#d8ffe8" stop-opacity="0.079"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.090"/>
+      <stop offset="0%" stop-color="#e6e6e6" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#e6e6e6" stop-opacity="0.015"/>
+      <stop offset="74%" stop-color="#e6e6e6" stop-opacity="0.055"/>
+      <stop offset="92%" stop-color="#e6e6e6" stop-opacity="0.105"/>
+      <stop offset="100%" stop-color="#e6e6e6" stop-opacity="0.120"/>
     </linearGradient>
     <linearGradient id="tk_north-normal_bb_32" gradientUnits="userSpaceOnUse" x1="0" y1="149" x2="0" y2="155">
-      <stop offset="0%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#d8ffe8" stop-opacity="0.011"/>
-      <stop offset="74%" stop-color="#d8ffe8" stop-opacity="0.042"/>
-      <stop offset="92%" stop-color="#d8ffe8" stop-opacity="0.079"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.090"/>
+      <stop offset="0%" stop-color="#e6e6e6" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#e6e6e6" stop-opacity="0.015"/>
+      <stop offset="74%" stop-color="#e6e6e6" stop-opacity="0.055"/>
+      <stop offset="92%" stop-color="#e6e6e6" stop-opacity="0.105"/>
+      <stop offset="100%" stop-color="#e6e6e6" stop-opacity="0.120"/>
     </linearGradient>
     <linearGradient id="tk_north-normal_bl_33" gradientUnits="userSpaceOnUse" x1="35" y1="0" x2="29" y2="0">
-      <stop offset="0%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#d8ffe8" stop-opacity="0.011"/>
-      <stop offset="74%" stop-color="#d8ffe8" stop-opacity="0.042"/>
-      <stop offset="92%" stop-color="#d8ffe8" stop-opacity="0.079"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.090"/>
+      <stop offset="0%" stop-color="#e6e6e6" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#e6e6e6" stop-opacity="0.015"/>
+      <stop offset="74%" stop-color="#e6e6e6" stop-opacity="0.055"/>
+      <stop offset="92%" stop-color="#e6e6e6" stop-opacity="0.105"/>
+      <stop offset="100%" stop-color="#e6e6e6" stop-opacity="0.120"/>
     </linearGradient>
     <linearGradient id="tk_north-normal_br_34" gradientUnits="userSpaceOnUse" x1="55" y1="0" x2="61" y2="0">
-      <stop offset="0%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#d8ffe8" stop-opacity="0.011"/>
-      <stop offset="74%" stop-color="#d8ffe8" stop-opacity="0.042"/>
-      <stop offset="92%" stop-color="#d8ffe8" stop-opacity="0.079"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.090"/>
+      <stop offset="0%" stop-color="#e6e6e6" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#e6e6e6" stop-opacity="0.015"/>
+      <stop offset="74%" stop-color="#e6e6e6" stop-opacity="0.055"/>
+      <stop offset="92%" stop-color="#e6e6e6" stop-opacity="0.105"/>
+      <stop offset="100%" stop-color="#e6e6e6" stop-opacity="0.120"/>
     </linearGradient>
     <linearGradient id="tk_north-normal_tg_35" gradientUnits="userSpaceOnUse" x1="0" y1="124" x2="0" y2="130">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.055"/>
-      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.036"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.013"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.065"/>
+      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.043"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.016"/>
       <stop offset="84%" stop-color="#ffffff" stop-opacity="0.003"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
     </linearGradient>
     <linearGradient id="tk_north-normal_bc_36" gradientUnits="userSpaceOnUse" x1="0" y1="155" x2="0" y2="149">
-      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.052"/>
-      <stop offset="28%" stop-color="#00ff44" stop-opacity="0.028"/>
-      <stop offset="65%" stop-color="#00ff44" stop-opacity="0.007"/>
-      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
+      <stop offset="0%" stop-color="#cccccc" stop-opacity="0.045"/>
+      <stop offset="28%" stop-color="#cccccc" stop-opacity="0.024"/>
+      <stop offset="65%" stop-color="#cccccc" stop-opacity="0.006"/>
+      <stop offset="100%" stop-color="#cccccc" stop-opacity="0.000"/>
     </linearGradient>
     <radialGradient id="tk_north-normal_cb_topleft_37" gradientUnits="userSpaceOnUse" cx="43" cy="138" r="14">
-      <stop offset="57.1%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#d8ffe8" stop-opacity="0.011"/>
-      <stop offset="88.9%" stop-color="#d8ffe8" stop-opacity="0.042"/>
-      <stop offset="96.6%" stop-color="#d8ffe8" stop-opacity="0.079"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.090"/>
+      <stop offset="57.1%" stop-color="#e6e6e6" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#e6e6e6" stop-opacity="0.015"/>
+      <stop offset="88.9%" stop-color="#e6e6e6" stop-opacity="0.055"/>
+      <stop offset="96.6%" stop-color="#e6e6e6" stop-opacity="0.105"/>
+      <stop offset="100%" stop-color="#e6e6e6" stop-opacity="0.120"/>
     </radialGradient>
     <radialGradient id="tk_north-normal_cb_topright_38" gradientUnits="userSpaceOnUse" cx="47" cy="138" r="14">
-      <stop offset="57.1%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#d8ffe8" stop-opacity="0.011"/>
-      <stop offset="88.9%" stop-color="#d8ffe8" stop-opacity="0.042"/>
-      <stop offset="96.6%" stop-color="#d8ffe8" stop-opacity="0.079"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.090"/>
+      <stop offset="57.1%" stop-color="#e6e6e6" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#e6e6e6" stop-opacity="0.015"/>
+      <stop offset="88.9%" stop-color="#e6e6e6" stop-opacity="0.055"/>
+      <stop offset="96.6%" stop-color="#e6e6e6" stop-opacity="0.105"/>
+      <stop offset="100%" stop-color="#e6e6e6" stop-opacity="0.120"/>
     </radialGradient>
     <radialGradient id="tk_north-normal_cb_bottomleft_39" gradientUnits="userSpaceOnUse" cx="43" cy="141" r="14">
-      <stop offset="57.1%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#d8ffe8" stop-opacity="0.011"/>
-      <stop offset="88.9%" stop-color="#d8ffe8" stop-opacity="0.042"/>
-      <stop offset="96.6%" stop-color="#d8ffe8" stop-opacity="0.079"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.090"/>
+      <stop offset="57.1%" stop-color="#e6e6e6" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#e6e6e6" stop-opacity="0.015"/>
+      <stop offset="88.9%" stop-color="#e6e6e6" stop-opacity="0.055"/>
+      <stop offset="96.6%" stop-color="#e6e6e6" stop-opacity="0.105"/>
+      <stop offset="100%" stop-color="#e6e6e6" stop-opacity="0.120"/>
     </radialGradient>
     <radialGradient id="tk_north-normal_cb_bottomright_40" gradientUnits="userSpaceOnUse" cx="47" cy="141" r="14">
-      <stop offset="57.1%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#d8ffe8" stop-opacity="0.011"/>
-      <stop offset="88.9%" stop-color="#d8ffe8" stop-opacity="0.042"/>
-      <stop offset="96.6%" stop-color="#d8ffe8" stop-opacity="0.079"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.090"/>
+      <stop offset="57.1%" stop-color="#e6e6e6" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#e6e6e6" stop-opacity="0.015"/>
+      <stop offset="88.9%" stop-color="#e6e6e6" stop-opacity="0.055"/>
+      <stop offset="96.6%" stop-color="#e6e6e6" stop-opacity="0.105"/>
+      <stop offset="100%" stop-color="#e6e6e6" stop-opacity="0.120"/>
     </radialGradient>
     <linearGradient id="tk_north-minimized_bt_41" gradientUnits="userSpaceOnUse" x1="0" y1="170" x2="0" y2="164">
-      <stop offset="0%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#d8ffe8" stop-opacity="0.007"/>
-      <stop offset="74%" stop-color="#d8ffe8" stop-opacity="0.028"/>
-      <stop offset="92%" stop-color="#d8ffe8" stop-opacity="0.052"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.060"/>
+      <stop offset="0%" stop-color="#d8d8d8" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#d8d8d8" stop-opacity="0.010"/>
+      <stop offset="74%" stop-color="#d8d8d8" stop-opacity="0.037"/>
+      <stop offset="92%" stop-color="#d8d8d8" stop-opacity="0.070"/>
+      <stop offset="100%" stop-color="#d8d8d8" stop-opacity="0.080"/>
     </linearGradient>
     <linearGradient id="tk_north-minimized_bb_42" gradientUnits="userSpaceOnUse" x1="0" y1="189" x2="0" y2="195">
-      <stop offset="0%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#d8ffe8" stop-opacity="0.007"/>
-      <stop offset="74%" stop-color="#d8ffe8" stop-opacity="0.028"/>
-      <stop offset="92%" stop-color="#d8ffe8" stop-opacity="0.052"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.060"/>
+      <stop offset="0%" stop-color="#d8d8d8" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#d8d8d8" stop-opacity="0.010"/>
+      <stop offset="74%" stop-color="#d8d8d8" stop-opacity="0.037"/>
+      <stop offset="92%" stop-color="#d8d8d8" stop-opacity="0.070"/>
+      <stop offset="100%" stop-color="#d8d8d8" stop-opacity="0.080"/>
     </linearGradient>
     <linearGradient id="tk_north-minimized_bl_43" gradientUnits="userSpaceOnUse" x1="35" y1="0" x2="29" y2="0">
-      <stop offset="0%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#d8ffe8" stop-opacity="0.007"/>
-      <stop offset="74%" stop-color="#d8ffe8" stop-opacity="0.028"/>
-      <stop offset="92%" stop-color="#d8ffe8" stop-opacity="0.052"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.060"/>
+      <stop offset="0%" stop-color="#d8d8d8" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#d8d8d8" stop-opacity="0.010"/>
+      <stop offset="74%" stop-color="#d8d8d8" stop-opacity="0.037"/>
+      <stop offset="92%" stop-color="#d8d8d8" stop-opacity="0.070"/>
+      <stop offset="100%" stop-color="#d8d8d8" stop-opacity="0.080"/>
     </linearGradient>
     <linearGradient id="tk_north-minimized_br_44" gradientUnits="userSpaceOnUse" x1="55" y1="0" x2="61" y2="0">
-      <stop offset="0%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="42%" stop-color="#d8ffe8" stop-opacity="0.007"/>
-      <stop offset="74%" stop-color="#d8ffe8" stop-opacity="0.028"/>
-      <stop offset="92%" stop-color="#d8ffe8" stop-opacity="0.052"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.060"/>
+      <stop offset="0%" stop-color="#d8d8d8" stop-opacity="0.000"/>
+      <stop offset="42%" stop-color="#d8d8d8" stop-opacity="0.010"/>
+      <stop offset="74%" stop-color="#d8d8d8" stop-opacity="0.037"/>
+      <stop offset="92%" stop-color="#d8d8d8" stop-opacity="0.070"/>
+      <stop offset="100%" stop-color="#d8d8d8" stop-opacity="0.080"/>
     </linearGradient>
     <linearGradient id="tk_north-minimized_tg_45" gradientUnits="userSpaceOnUse" x1="0" y1="164" x2="0" y2="170">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.035"/>
-      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.023"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.008"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.045"/>
+      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.030"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.011"/>
       <stop offset="84%" stop-color="#ffffff" stop-opacity="0.002"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.000"/>
     </linearGradient>
     <linearGradient id="tk_north-minimized_bc_46" gradientUnits="userSpaceOnUse" x1="0" y1="195" x2="0" y2="189">
-      <stop offset="0%" stop-color="#00ff44" stop-opacity="0.032"/>
-      <stop offset="28%" stop-color="#00ff44" stop-opacity="0.017"/>
-      <stop offset="65%" stop-color="#00ff44" stop-opacity="0.004"/>
-      <stop offset="100%" stop-color="#00ff44" stop-opacity="0.000"/>
+      <stop offset="0%" stop-color="#c0c0c0" stop-opacity="0.032"/>
+      <stop offset="28%" stop-color="#c0c0c0" stop-opacity="0.017"/>
+      <stop offset="65%" stop-color="#c0c0c0" stop-opacity="0.004"/>
+      <stop offset="100%" stop-color="#c0c0c0" stop-opacity="0.000"/>
     </linearGradient>
     <radialGradient id="tk_north-minimized_cb_topleft_47" gradientUnits="userSpaceOnUse" cx="43" cy="178" r="14">
-      <stop offset="57.1%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#d8ffe8" stop-opacity="0.007"/>
-      <stop offset="88.9%" stop-color="#d8ffe8" stop-opacity="0.028"/>
-      <stop offset="96.6%" stop-color="#d8ffe8" stop-opacity="0.052"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.060"/>
+      <stop offset="57.1%" stop-color="#d8d8d8" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#d8d8d8" stop-opacity="0.010"/>
+      <stop offset="88.9%" stop-color="#d8d8d8" stop-opacity="0.037"/>
+      <stop offset="96.6%" stop-color="#d8d8d8" stop-opacity="0.070"/>
+      <stop offset="100%" stop-color="#d8d8d8" stop-opacity="0.080"/>
     </radialGradient>
     <radialGradient id="tk_north-minimized_cb_topright_48" gradientUnits="userSpaceOnUse" cx="47" cy="178" r="14">
-      <stop offset="57.1%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#d8ffe8" stop-opacity="0.007"/>
-      <stop offset="88.9%" stop-color="#d8ffe8" stop-opacity="0.028"/>
-      <stop offset="96.6%" stop-color="#d8ffe8" stop-opacity="0.052"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.060"/>
+      <stop offset="57.1%" stop-color="#d8d8d8" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#d8d8d8" stop-opacity="0.010"/>
+      <stop offset="88.9%" stop-color="#d8d8d8" stop-opacity="0.037"/>
+      <stop offset="96.6%" stop-color="#d8d8d8" stop-opacity="0.070"/>
+      <stop offset="100%" stop-color="#d8d8d8" stop-opacity="0.080"/>
     </radialGradient>
     <radialGradient id="tk_north-minimized_cb_bottomleft_49" gradientUnits="userSpaceOnUse" cx="43" cy="181" r="14">
-      <stop offset="57.1%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#d8ffe8" stop-opacity="0.007"/>
-      <stop offset="88.9%" stop-color="#d8ffe8" stop-opacity="0.028"/>
-      <stop offset="96.6%" stop-color="#d8ffe8" stop-opacity="0.052"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.060"/>
+      <stop offset="57.1%" stop-color="#d8d8d8" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#d8d8d8" stop-opacity="0.010"/>
+      <stop offset="88.9%" stop-color="#d8d8d8" stop-opacity="0.037"/>
+      <stop offset="96.6%" stop-color="#d8d8d8" stop-opacity="0.070"/>
+      <stop offset="100%" stop-color="#d8d8d8" stop-opacity="0.080"/>
     </radialGradient>
     <radialGradient id="tk_north-minimized_cb_bottomright_50" gradientUnits="userSpaceOnUse" cx="47" cy="181" r="14">
-      <stop offset="57.1%" stop-color="#d8ffe8" stop-opacity="0.000"/>
-      <stop offset="75.1%" stop-color="#d8ffe8" stop-opacity="0.007"/>
-      <stop offset="88.9%" stop-color="#d8ffe8" stop-opacity="0.028"/>
-      <stop offset="96.6%" stop-color="#d8ffe8" stop-opacity="0.052"/>
-      <stop offset="100%" stop-color="#d8ffe8" stop-opacity="0.060"/>
+      <stop offset="57.1%" stop-color="#d8d8d8" stop-opacity="0.000"/>
+      <stop offset="75.1%" stop-color="#d8d8d8" stop-opacity="0.010"/>
+      <stop offset="88.9%" stop-color="#d8d8d8" stop-opacity="0.037"/>
+      <stop offset="96.6%" stop-color="#d8d8d8" stop-opacity="0.070"/>
+      <stop offset="100%" stop-color="#d8d8d8" stop-opacity="0.080"/>
     </radialGradient>
     <linearGradient id="tk_focus-bottom_51" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ccffe0" stop-opacity="0.940"/>
@@ -775,86 +775,86 @@
     <rect x="43" y="99" width="4" height="3" fill="#ff8000" fill-opacity="0.420"/>
   </g>
   <g id="north-normal-topleft">
-    <path d="M 43,124 H 43 V 138 H 29 V 138 A 14,14 0 0,1 43,124 Z" fill="#d8ffe8" fill-opacity="0.080"/>
+    <path d="M 43,124 H 43 V 138 H 29 V 138 A 14,14 0 0,1 43,124 Z" fill="#ffffff" fill-opacity="0.070"/>
     <path d="M 43,124 H 43 V 138 H 29 V 138 A 14,14 0 0,1 43,124 Z" fill="url(#tk_north-normal_cb_topleft_37)"/>
     <path d="M 43,124 H 43 V 138 H 29 V 138 A 14,14 0 0,1 43,124 Z" fill="url(#tk_north-normal_tg_35)"/>
   </g>
   <g id="north-normal-topright">
-    <path d="M 47,124 H 47 A 14,14 0 0,1 61,138 V 138 H 47 Z" fill="#d8ffe8" fill-opacity="0.080"/>
+    <path d="M 47,124 H 47 A 14,14 0 0,1 61,138 V 138 H 47 Z" fill="#ffffff" fill-opacity="0.070"/>
     <path d="M 47,124 H 47 A 14,14 0 0,1 61,138 V 138 H 47 Z" fill="url(#tk_north-normal_cb_topright_38)"/>
     <path d="M 47,124 H 47 A 14,14 0 0,1 61,138 V 138 H 47 Z" fill="url(#tk_north-normal_tg_35)"/>
   </g>
   <g id="north-normal-bottomleft">
-    <path d="M 29,141 H 43 V 155 H 43 A 14,14 0 0,1 29,141 Z" fill="#d8ffe8" fill-opacity="0.080"/>
+    <path d="M 29,141 H 43 V 155 H 43 A 14,14 0 0,1 29,141 Z" fill="#ffffff" fill-opacity="0.070"/>
     <path d="M 29,141 H 43 V 155 H 43 A 14,14 0 0,1 29,141 Z" fill="url(#tk_north-normal_cb_bottomleft_39)"/>
     <path d="M 29,141 H 43 V 155 H 43 A 14,14 0 0,1 29,141 Z" fill="url(#tk_north-normal_bc_36)"/>
   </g>
   <g id="north-normal-bottomright">
-    <path d="M 47,141 H 61 V 141 A 14,14 0 0,1 47,155 H 47 Z" fill="#d8ffe8" fill-opacity="0.080"/>
+    <path d="M 47,141 H 61 V 141 A 14,14 0 0,1 47,155 H 47 Z" fill="#ffffff" fill-opacity="0.070"/>
     <path d="M 47,141 H 61 V 141 A 14,14 0 0,1 47,155 H 47 Z" fill="url(#tk_north-normal_cb_bottomright_40)"/>
     <path d="M 47,141 H 61 V 141 A 14,14 0 0,1 47,155 H 47 Z" fill="url(#tk_north-normal_bc_36)"/>
   </g>
   <g id="north-normal-top">
-    <rect x="43" y="124" width="4" height="14" fill="#d8ffe8" fill-opacity="0.080"/>
+    <rect x="43" y="124" width="4" height="14" fill="#ffffff" fill-opacity="0.070"/>
     <rect x="43" y="124" width="4" height="14" fill="url(#tk_north-normal_bt_31)"/>
     <rect x="43" y="124" width="4" height="14" fill="url(#tk_north-normal_tg_35)"/>
   </g>
   <g id="north-normal-bottom">
-    <rect x="43" y="141" width="4" height="14" fill="#d8ffe8" fill-opacity="0.080"/>
+    <rect x="43" y="141" width="4" height="14" fill="#ffffff" fill-opacity="0.070"/>
     <rect x="43" y="141" width="4" height="14" fill="url(#tk_north-normal_bb_32)"/>
     <rect x="43" y="141" width="4" height="14" fill="url(#tk_north-normal_bc_36)"/>
   </g>
   <g id="north-normal-left">
-    <rect x="29" y="138" width="14" height="3" fill="#d8ffe8" fill-opacity="0.080"/>
+    <rect x="29" y="138" width="14" height="3" fill="#ffffff" fill-opacity="0.070"/>
     <rect x="29" y="138" width="14" height="3" fill="url(#tk_north-normal_bl_33)"/>
   </g>
   <g id="north-normal-right">
-    <rect x="47" y="138" width="14" height="3" fill="#d8ffe8" fill-opacity="0.080"/>
+    <rect x="47" y="138" width="14" height="3" fill="#ffffff" fill-opacity="0.070"/>
     <rect x="47" y="138" width="14" height="3" fill="url(#tk_north-normal_br_34)"/>
   </g>
   <g id="north-normal-center">
-    <rect x="43" y="138" width="4" height="3" fill="#d8ffe8" fill-opacity="0.080"/>
+    <rect x="43" y="138" width="4" height="3" fill="#ffffff" fill-opacity="0.070"/>
   </g>
   <g id="north-minimized-topleft">
-    <path d="M 43,164 H 43 V 178 H 29 V 178 A 14,14 0 0,1 43,164 Z" fill="#d8ffe8" fill-opacity="0.040"/>
+    <path d="M 43,164 H 43 V 178 H 29 V 178 A 14,14 0 0,1 43,164 Z" fill="#ffffff" fill-opacity="0.035"/>
     <path d="M 43,164 H 43 V 178 H 29 V 178 A 14,14 0 0,1 43,164 Z" fill="url(#tk_north-minimized_cb_topleft_47)"/>
     <path d="M 43,164 H 43 V 178 H 29 V 178 A 14,14 0 0,1 43,164 Z" fill="url(#tk_north-minimized_tg_45)"/>
   </g>
   <g id="north-minimized-topright">
-    <path d="M 47,164 H 47 A 14,14 0 0,1 61,178 V 178 H 47 Z" fill="#d8ffe8" fill-opacity="0.040"/>
+    <path d="M 47,164 H 47 A 14,14 0 0,1 61,178 V 178 H 47 Z" fill="#ffffff" fill-opacity="0.035"/>
     <path d="M 47,164 H 47 A 14,14 0 0,1 61,178 V 178 H 47 Z" fill="url(#tk_north-minimized_cb_topright_48)"/>
     <path d="M 47,164 H 47 A 14,14 0 0,1 61,178 V 178 H 47 Z" fill="url(#tk_north-minimized_tg_45)"/>
   </g>
   <g id="north-minimized-bottomleft">
-    <path d="M 29,181 H 43 V 195 H 43 A 14,14 0 0,1 29,181 Z" fill="#d8ffe8" fill-opacity="0.040"/>
+    <path d="M 29,181 H 43 V 195 H 43 A 14,14 0 0,1 29,181 Z" fill="#ffffff" fill-opacity="0.035"/>
     <path d="M 29,181 H 43 V 195 H 43 A 14,14 0 0,1 29,181 Z" fill="url(#tk_north-minimized_cb_bottomleft_49)"/>
     <path d="M 29,181 H 43 V 195 H 43 A 14,14 0 0,1 29,181 Z" fill="url(#tk_north-minimized_bc_46)"/>
   </g>
   <g id="north-minimized-bottomright">
-    <path d="M 47,181 H 61 V 181 A 14,14 0 0,1 47,195 H 47 Z" fill="#d8ffe8" fill-opacity="0.040"/>
+    <path d="M 47,181 H 61 V 181 A 14,14 0 0,1 47,195 H 47 Z" fill="#ffffff" fill-opacity="0.035"/>
     <path d="M 47,181 H 61 V 181 A 14,14 0 0,1 47,195 H 47 Z" fill="url(#tk_north-minimized_cb_bottomright_50)"/>
     <path d="M 47,181 H 61 V 181 A 14,14 0 0,1 47,195 H 47 Z" fill="url(#tk_north-minimized_bc_46)"/>
   </g>
   <g id="north-minimized-top">
-    <rect x="43" y="164" width="4" height="14" fill="#d8ffe8" fill-opacity="0.040"/>
+    <rect x="43" y="164" width="4" height="14" fill="#ffffff" fill-opacity="0.035"/>
     <rect x="43" y="164" width="4" height="14" fill="url(#tk_north-minimized_bt_41)"/>
     <rect x="43" y="164" width="4" height="14" fill="url(#tk_north-minimized_tg_45)"/>
   </g>
   <g id="north-minimized-bottom">
-    <rect x="43" y="181" width="4" height="14" fill="#d8ffe8" fill-opacity="0.040"/>
+    <rect x="43" y="181" width="4" height="14" fill="#ffffff" fill-opacity="0.035"/>
     <rect x="43" y="181" width="4" height="14" fill="url(#tk_north-minimized_bb_42)"/>
     <rect x="43" y="181" width="4" height="14" fill="url(#tk_north-minimized_bc_46)"/>
   </g>
   <g id="north-minimized-left">
-    <rect x="29" y="178" width="14" height="3" fill="#d8ffe8" fill-opacity="0.040"/>
+    <rect x="29" y="178" width="14" height="3" fill="#ffffff" fill-opacity="0.035"/>
     <rect x="29" y="178" width="14" height="3" fill="url(#tk_north-minimized_bl_43)"/>
   </g>
   <g id="north-minimized-right">
-    <rect x="47" y="178" width="14" height="3" fill="#d8ffe8" fill-opacity="0.040"/>
+    <rect x="47" y="178" width="14" height="3" fill="#ffffff" fill-opacity="0.035"/>
     <rect x="47" y="178" width="14" height="3" fill="url(#tk_north-minimized_br_44)"/>
   </g>
   <g id="north-minimized-center">
-    <rect x="43" y="178" width="4" height="3" fill="#d8ffe8" fill-opacity="0.040"/>
+    <rect x="43" y="178" width="4" height="3" fill="#ffffff" fill-opacity="0.035"/>
   </g>
   <g id="focus-top">
     <rect id="active-top-2" x="8" y="8" width="10" height="6" fill="none" />
